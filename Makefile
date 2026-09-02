@@ -59,7 +59,8 @@ PACKAGE_DIRS := \
 	packages/CNN-Code-Converter \
 	packages/CNN-PC-Tracer \
 	packages/CNN-Compiler \
-	packages/CNN-DRAM-Data-Gen
+	packages/CNN-DRAM-Data-Gen \
+	packages/CasHMC-DLL
 
 
 # RISC-V cross toolchain prefix. Debian/Ubuntu's apt package installs
@@ -131,7 +132,7 @@ check-tools:
 	@{ \
 		echo "Tool check @ $$(date)"; \
 		ok=1; \
-		for t in git g++ curl python3 sed $(CROSS)-gcc $(CROSS)-objdump vsim; do \
+		for t in git g++ curl python3 sed x86_64-w64-mingw32-gcc $(CROSS)-gcc $(CROSS)-objdump vsim; do \
 			if command -v "$$t" >/dev/null 2>&1; then \
 				echo "  [OK]      $$t -> $$(command -v $$t)"; \
 			else \
@@ -169,11 +170,12 @@ install-tools:
 			sudo apt-get install -y \
 				build-essential g++ gcc git curl \
 				python3 python3-pip python3-venv python3-numpy \
+				mingw-w64 \
 				gcc-riscv64-unknown-elf || \
 				echo "apt-get install failed or was declined; install the packages above manually."; \
 		else \
 			echo ">>> No apt-get on this system."; \
-			echo "    Install manually: a C/C++ toolchain (gcc/g++), git, curl, python3+pip,"; \
+			echo "    Install manually: a C/C++ toolchain (gcc/g++), mingw-w64, git, curl, python3+pip,"; \
 			echo "    and a riscv32-unknown-elf-gcc / riscv32-unknown-elf-objdump toolchain"; \
 			echo "    (e.g. the xPack GNU RISC-V Embedded GCC distribution)."; \
 		fi; \
