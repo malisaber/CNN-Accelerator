@@ -1,6 +1,6 @@
 warnings.log
 software/ 
-report/ 
+
 build/ 
 DDGS/ 
 dram-data/ 
@@ -9,5 +9,5 @@ transcript
 *.rar
 *.ini
 *.do
-
+*.log
 
