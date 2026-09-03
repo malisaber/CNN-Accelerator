@@ -90,6 +90,31 @@ architecture Behavioral of SIM_SYSTEM is
 		OGM_2VCU_MD_out_rdy				:	OUT	std_logic);
 	END	COMPONENT;
 	--------------------------------------------------------------------------
+	COMPONENT	Semi_serializer_CasHMC
+	GENERIC(
+		BASE_ADDRESS					:	INTEGER			:=	my_to_uint(X"00000000");
+		ENDx_ADDRESS					:	INTEGER			:=	my_to_uint(X"00000000");
+		handler_id						:	INTEGER			:=	0);
+	PORT(
+		clk								:	IN	std_logic;
+		rst								:	IN	std_logic;
+		--	To Vault Controller 
+		--	OCM	Memory	(to out of chip memory controller)
+		------	Out Gate	to Memory Controller Unit
+		OGM_2VCU_req					:	IN	std_logic;
+		OGM_2VCU_grant					:	OUT	std_logic;
+		OGM_2VCU_done					:	OUT	std_logic;
+		OGM_2VCU_wait					:	OUT	std_logic;
+		OGM_2VCU_read					:	IN	std_logic;
+		OGM_2VCU_write					:	IN	std_logic;
+		OGM_2VCU_Add					:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
+		OGM_2VCU_Cnt					:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in					:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		OGM_2VCU_MD_in_rdy				:	IN	std_logic;
+		OGM_2VCU_MD_out					:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		OGM_2VCU_MD_out_rdy				:	OUT	std_logic);
+	END	COMPONENT;
+	--------------------------------------------------------------------------
 	--------------------------------------------------------------------------
 	--		SIGNALS
 	--------------------------------------------------------------------------
@@ -165,31 +190,63 @@ BEGIN
 		OGM_2VCU_MD_out					=>	OGM_2VCU_MD_in,
 		OGM_2VCU_MD_out_rdy				=>	OGM_2VCU_MD_in_rdy);
 	--------------------------------------------------------------------------
-	SEMI_SERIALIZER_GEN_ROW				:	FOR	r	IN	3	DOWNTO	0	GENERATE
-		SEMI_SERIALIZER_GEN_COL			:	FOR	c	IN	3	DOWNTO	0	GENERATE
-			semi_ser					:	Semi_serializer
-			GENERIC	MAP(
-				BASE_ADDRESS			=>	1,
-				ENDx_ADDRESS			=>	1,
-				handler_id				=>	4*r+c)
-			PORT	MAP(
-				clk						=>	clk,
-				rst						=>	rst,
-				--	To Vault Controller 
-				--	OCM	Memory	(to out of chip memory controller)
-				------	Out Gate	to Memory Controller Unit
-				OGM_2VCU_req			=>	OGM_2VCU_req			(r,c),
-				OGM_2VCU_grant			=>	OGM_2VCU_grant			(r,c),
-				OGM_2VCU_done			=>	OGM_2VCU_done			(r,c),
-				OGM_2VCU_wait			=>	OGM_2VCU_wait			(r,c),
-				OGM_2VCU_read			=>	OGM_2VCU_read			(r,c),
-				OGM_2VCU_write			=>	OGM_2VCU_write			(r,c),
-				OGM_2VCU_Add			=>	OGM_2VCU_Add			(r,c),
-				OGM_2VCU_Cnt			=>	OGM_2VCU_Cnt			(r,c),
-				OGM_2VCU_MD_in			=>	OGM_2VCU_MD_in			(r,c),
-				OGM_2VCU_MD_in_rdy		=>	OGM_2VCU_MD_in_rdy		(r,c),
-				OGM_2VCU_MD_out			=>	OGM_2VCU_MD_out			(r,c),
-				OGM_2VCU_MD_out_rdy		=>	OGM_2VCU_MD_out_rdy		(r,c));
+	SEMI_SERIALIZER_GEN_ROW				:	FOR	r	IN	3	DOWNTO	0							GENERATE
+		SEMI_SERIALIZER_GEN_COL			:	FOR	c	IN	3	DOWNTO	0							GENERATE
+
+			-- Generating the raw    semi mem interface
+			SEMI_MEM_IF_GEN_Raw			:	IF P_SEMI_MEM_IF_in_use = P_SEMI_MEM_IF_USE_Raw		GENERATE
+				semi_ser					:	Semi_serializer
+				GENERIC	MAP(
+					BASE_ADDRESS			=>	1,
+					ENDx_ADDRESS			=>	1,
+					handler_id				=>	4*r+c)
+				PORT	MAP(
+					clk						=>	clk,
+					rst						=>	rst,
+					--	To Vault Controller 
+					--	OCM	Memory	(to out of chip memory controller)
+					------	Out Gate	to Memory Controller Unit
+					OGM_2VCU_req			=>	OGM_2VCU_req			(r,c),
+					OGM_2VCU_grant			=>	OGM_2VCU_grant			(r,c),
+					OGM_2VCU_done			=>	OGM_2VCU_done			(r,c),
+					OGM_2VCU_wait			=>	OGM_2VCU_wait			(r,c),
+					OGM_2VCU_read			=>	OGM_2VCU_read			(r,c),
+					OGM_2VCU_write			=>	OGM_2VCU_write			(r,c),
+					OGM_2VCU_Add			=>	OGM_2VCU_Add			(r,c),
+					OGM_2VCU_Cnt			=>	OGM_2VCU_Cnt			(r,c),
+					OGM_2VCU_MD_in			=>	OGM_2VCU_MD_in			(r,c),
+					OGM_2VCU_MD_in_rdy		=>	OGM_2VCU_MD_in_rdy		(r,c),
+					OGM_2VCU_MD_out			=>	OGM_2VCU_MD_out			(r,c),
+					OGM_2VCU_MD_out_rdy		=>	OGM_2VCU_MD_out_rdy		(r,c));
+			END GENERATE;
+			
+			-- Generating the CasHMC semi mem interface
+			SEMI_MEM_IF_GEN_CasHMC		:	IF P_SEMI_MEM_IF_in_use = P_SEMI_MEM_IF_USE_CasHMC	GENERATE
+				semi_ser					:	Semi_serializer_CasHMC
+				GENERIC	MAP(
+					BASE_ADDRESS			=>	1,
+					ENDx_ADDRESS			=>	1,
+					handler_id				=>	4*r+c)
+				PORT	MAP(
+					clk						=>	clk,
+					rst						=>	rst,
+					--	To Vault Controller 
+					--	OCM	Memory	(to out of chip memory controller)
+					------	Out Gate	to Memory Controller Unit
+					OGM_2VCU_req			=>	OGM_2VCU_req			(r,c),
+					OGM_2VCU_grant			=>	OGM_2VCU_grant			(r,c),
+					OGM_2VCU_done			=>	OGM_2VCU_done			(r,c),
+					OGM_2VCU_wait			=>	OGM_2VCU_wait			(r,c),
+					OGM_2VCU_read			=>	OGM_2VCU_read			(r,c),
+					OGM_2VCU_write			=>	OGM_2VCU_write			(r,c),
+					OGM_2VCU_Add			=>	OGM_2VCU_Add			(r,c),
+					OGM_2VCU_Cnt			=>	OGM_2VCU_Cnt			(r,c),
+					OGM_2VCU_MD_in			=>	OGM_2VCU_MD_in			(r,c),
+					OGM_2VCU_MD_in_rdy		=>	OGM_2VCU_MD_in_rdy		(r,c),
+					OGM_2VCU_MD_out			=>	OGM_2VCU_MD_out			(r,c),
+					OGM_2VCU_MD_out_rdy		=>	OGM_2VCU_MD_out_rdy		(r,c));
+			END GENERATE;
+
 		END GENERATE;
 	END GENERATE;
 	--------------------------------------------------------------------------

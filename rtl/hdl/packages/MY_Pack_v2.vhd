@@ -5,16 +5,21 @@ USE IEEE.math_real.ALL;
 USE std.textio.ALL;
 --USE work.my_pack_v2.ALL;
  
- 
+
+
 package MY_Pack_v2	IS
 	TYPE		P_uProcessor_type				IS	(P_USE_BIRISC, P_USE_AFTAB);
-	
 	CONSTANT	P_uProcessor_in_use				:	P_uProcessor_type	:=	P_USE_BIRISC;
 	
 
 	TYPE		P_TRX_type						IS	(P_HW, P_SW, P_BOTH);
 	CONSTANT	P_TRX_in_use					:	P_TRX_type			:=	P_SW;
 	
+
+	TYPE		P_SEMI_MEM_IF_type				IS	(P_SEMI_MEM_IF_USE_Raw, P_SEMI_MEM_IF_USE_CasHMC);
+	CONSTANT	P_SEMI_MEM_IF_in_use			:	P_SEMI_MEM_IF_type	:=	P_SEMI_MEM_IF_USE_CasHMC;
+
+
 	-- Main Memory Size, 
 	CONSTANT	P_Main_MEMx_LINE_COUNT			:	INTEGER	:=	16#10000#; -- 0 to 10000
 	
