@@ -59,8 +59,7 @@ PACKAGE_DIRS := \
 	packages/CNN-Code-Converter \
 	packages/CNN-PC-Tracer \
 	packages/CNN-Compiler \
-	packages/CNN-DRAM-Data-Gen \
-	packages/CasHMC-DLL
+	packages/CNN-DRAM-Data-Gen 
 
 
 # RISC-V cross toolchain prefix. Debian/Ubuntu's apt package installs
@@ -341,7 +340,7 @@ firmware: check-run-vars check-run-tools packages
 
 	@mkdir -p $(DDG_DIR)/ID $(DDG_DIR)/WD $(SOFTWARE_DIR) $(DRAM_DIR) $(BUILD_DIR) $(MEM_INIT_DIR) $(DUMP_DIR)
 	
-	@echo ">>> [1/5] DRAM input/weight data generation (IDG/WDG -> $(DDG_DIR)/)"
+	@echo ">>> [1/6] DRAM input/weight data generation (IDG/WDG -> $(DDG_DIR)/)"
 	$(call LOG,01-idg-wdg,\
 		find $(DRAM_INPUTS) -type f -name "*.npy" -print0 | \
 		xargs -0 -P $(JOBS) -I {} sh -c '\
@@ -359,7 +358,7 @@ firmware: check-run-vars check-run-tools packages
 		' sh {} \
 	)
 
-	@echo ">>> [2/5] CNN-Compiler ($(NETWORK) -> $(SOFTWARE_DIR)/, dump in $(DUMP_DIR)/)"
+	@echo ">>> [2/6] CNN-Compiler ($(NETWORK) -> $(SOFTWARE_DIR)/, dump in $(DUMP_DIR)/)"
 	$(call LOG,02-cnn-compiler,\
 		packages/CNN-Compiler/build/CNN-Compiler \
 			-p $(REPORTS) \
@@ -372,7 +371,7 @@ firmware: check-run-vars check-run-tools packages
 			$$(find "$(DDG_DIR)/ID" -type f -name '*.bin' | sort -V | sed 's/^/-i /') \
 			$$(find "$(DDG_DIR)/WD" -type f -name '*.bin' | sort -V | sed 's/^/-w /'))
 	
-	@echo ">>> [3/5] Cross-compiling $(SOFTWARE_DIR)/ for CORE=$(CORE) ($(CROSS)-gcc -> $(BUILD_DIR)/)"
+	@echo ">>> [3/6] Cross-compiling $(SOFTWARE_DIR)/ for CORE=$(CORE) ($(CROSS)-gcc -> $(BUILD_DIR)/)"
 	$(call LOG,03-riscv-compile,\
 		$(CROSS)-gcc \
 			-mabi=ilp32 \
@@ -395,15 +394,15 @@ firmware: check-run-vars check-run-tools packages
 			-lm $(SOFTWARE_DIR)/src/*.cpp $(BOOT_DIR)/$(CORE)/crt0.boot_M.S \
 			-o $(BUILD_DIR)/main.elf )
 	$(call LOG,03-riscv-compile-text, $(CROSS)-objdump -s -l --inlines $(BUILD_DIR)/main.elf > $(BUILD_DIR)/text.txt)
-	$(call LOG,03-riscv-compile-text, $(CROSS)-objdump -d -l --inlines $(BUILD_DIR)/main.elf > $(BUILD_DIR)/code.txt)
+	$(call LOG,03-riscv-compile-code, $(CROSS)-objdump -d -l --inlines $(BUILD_DIR)/main.elf > $(BUILD_DIR)/code.txt)
 	
-	@echo ">>> [4/5] Text-Converter ($(BUILD_DIR)/text.txt -> $(MEM_INIT_DIR)/)"
+	@echo ">>> [4/6] Text-Converter ($(BUILD_DIR)/text.txt -> $(MEM_INIT_DIR)/)"
 	$(call LOG,04-text-converter,\
 		packages/CNN-Text-Converter/build/Text-Converter \
 			-i $(BUILD_DIR)/text.txt \
 			-o $(MEM_INIT_DIR))
 	
-	@echo ">>> [5/5] Selecting CORE=$(CORE) in rtl/hdl/packages/MY_Pack_v2.vhd"
+	@echo ">>> [5/6] Selecting CORE=$(CORE) in rtl/hdl/packages/MY_Pack_v2.vhd"
 	$(call LOG,05-core-select,\
 		case "$(CORE)" in \
 			aftab)   NEWVAL=P_USE_AFTAB ;; \
@@ -414,6 +413,14 @@ firmware: check-run-vars check-run-tools packages
 			rtl/hdl/packages/MY_Pack_v2.vhd; \
 		grep -n "P_uProcessor_in_use" rtl/hdl/packages/MY_Pack_v2.vhd)
 	
+	@echo ">>> [6/6] Generatign dynamic libraries for HMC simulation"
+	$(call LOG,06-library-generation,\
+		cd packages/CasHMC-DLL &&\
+		$(MAKE) dll &&\
+		$(MAKE) so &&\
+		cp ConfigDRAM.ini ../../rtl/ConfigDRAM.ini &&\
+		cp ConfigSim.ini  ../../rtl/ConfigSim.ini )
+
 	@echo ">>> done: firmware in $(BUILD_DIR)/, memory-init files in $(MEM_INIT_DIR)/, logs in $(REPORT_DIR)/"
 
 

@@ -260,7 +260,8 @@ $(BUILD_DIR) $(LOG_DIR) $(REPORT_DIR):
 clean:
 	rm -rf $(BUILD_DIR) $(REPORT_DIR) work
 	rm -f $(PROJECT_MPF) modelsim.ini 
-	rm -f rtl_project.cr.mti
-	rm -f rtl_project.mpf
+	rm -f *.cr.mti
+	rm -f *.mpf
 	rm -f transcript
 	rm -f *.vcd
+	rm -f *.ini

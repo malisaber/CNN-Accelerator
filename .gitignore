@@ -7,5 +7,7 @@ dram-data/
 scheduler-data/
 transcript
 *.rar
+*.ini
+*.do
 
 
