@@ -19,3 +19,4 @@ make rtl-simulate
 
 make call-stack
 
+vsim -sv_lib ../packages/CasHMC-DLL/build/cashmc SIM_SYSTEM

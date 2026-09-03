@@ -21,7 +21,7 @@ package MY_Pack_v2	IS
 
 
 	-- Main Memory Size, 
-	CONSTANT	P_Main_MEMx_LINE_COUNT			:	INTEGER	:=	16#10000#; -- 0 to 10000
+	CONSTANT	P_Main_MEMx_LINE_COUNT			:	INTEGER	:=	16#100000#; -- 0 to 10000
 	
 	
 	--		First level constant

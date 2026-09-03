@@ -44,8 +44,18 @@ VERILOG_SHARED		:= $(sort $(call rwildcard,hdl/shared/,*.v))
 VERILOG_SYSTEM		:= $(sort $(call rwildcard,hdl/system/,*.v))
 VERILOG_SIM			:= $(sort $(call rwildcard,hdl/sim/,*.v))
 
-VHDL_SOURCES        := $(VHDL_PACKAGES) $(VHDL_SHARED) $(VHDL_SYSTEM) $(VHDL_TOP) $(VHDL_SIM)
-VERILOG_SOURCES     := $(VERILOG_SHARED) $(VERILOG_SYSTEM) $(VERILOG_SIM)
+# SystemVerilog files (.sv, .svh) live alongside the plain Verilog
+# sources in the same directories and are compiled with vlog -sv,
+# but tracked separately from VERILOG_* since vlog needs the -sv
+# flag only for these files.
+SYSTEMVERILOG_PACKAGES	:= $(sort $(call rwildcard,hdl/packages/,*.svh) $(call rwildcard,hdl/packages/,*.sv))
+SYSTEMVERILOG_SHARED	:= $(sort $(call rwildcard,hdl/shared/,*.sv))
+SYSTEMVERILOG_SYSTEM	:= $(sort $(call rwildcard,hdl/system/,*.sv))
+SYSTEMVERILOG_SIM		:= $(sort $(call rwildcard,hdl/sim/,*.sv))
+
+VHDL_SOURCES         := $(VHDL_PACKAGES) $(VHDL_SHARED) $(VHDL_SYSTEM) $(VHDL_TOP) $(VHDL_SIM)
+VERILOG_SOURCES      := $(VERILOG_SHARED) $(VERILOG_SYSTEM) $(VERILOG_SIM)
+SYSTEMVERILOG_SOURCES := $(SYSTEMVERILOG_PACKAGES) $(SYSTEMVERILOG_SHARED) $(SYSTEMVERILOG_SYSTEM) $(SYSTEMVERILOG_SIM)
 
 
 # ModelSim *project* (.mpf) flow -- an alternative to the raw
@@ -106,7 +116,7 @@ check-tools:
 # still exits 0 at "quit -f" -- so a failed compile would look
 # successful to Make, the stamp file would get touched anyway, and
 # re-running make would see nothing to do and silently skip the fix.
-$(LEGACY_DO): $(VHDL_SOURCES) $(VERILOG_SOURCES) | $(BUILD_DIR)
+$(LEGACY_DO): $(VHDL_SOURCES) $(VERILOG_SOURCES) $(SYSTEMVERILOG_SOURCES) | $(BUILD_DIR)
 	@{ \
 		echo "vlib $(WORK_DIR)"; \
 		echo "vmap work $(WORK_DIR)"; \
@@ -119,6 +129,10 @@ $(LEGACY_DO): $(VHDL_SOURCES) $(VERILOG_SOURCES) | $(BUILD_DIR)
 		for src in $(VERILOG_PACKAGES) $(VERILOG_SHARED) $(VERILOG_SYSTEM) $(VERILOG_SIM); do \
 			echo "puts \"Compiling: $$src\""; \
 			echo "if {[catch {vlog -quiet -work work $$src}]} { quit -code 1 }"; \
+		done; \
+		for src in $(SYSTEMVERILOG_PACKAGES) $(SYSTEMVERILOG_SHARED) $(SYSTEMVERILOG_SYSTEM) $(SYSTEMVERILOG_SIM); do \
+			echo "puts \"Compiling: $$src\""; \
+			echo "if {[catch {vlog -quiet -sv -work work $$src}]} { quit -code 1 }"; \
 		done; \
 	} > "$@"
 
@@ -190,7 +204,7 @@ legacy-simulate: run
 # Regenerated whenever the source file set changes -- same mechanism
 # as $(LEGACY_DO), which is what lets $(PROJECT_STAMP) below skip
 # recompilation when nothing changed.
-$(PROJECT_DO): $(VHDL_SOURCES) $(VERILOG_SOURCES) | $(BUILD_DIR)
+$(PROJECT_DO): $(VHDL_SOURCES) $(VERILOG_SOURCES) $(SYSTEMVERILOG_SOURCES) | $(BUILD_DIR)
 	@{ \
 		echo "if {![file exists {modelsim.ini}]} { vmap -c }"; \
 		echo "if {![file exists {$(WORK_DIR)}]} { vlib $(WORK_DIR) }"; \
@@ -204,6 +218,10 @@ $(PROJECT_DO): $(VHDL_SOURCES) $(VERILOG_SOURCES) | $(BUILD_DIR)
 		done; \
 		echo "puts \"Adding Verilog files\""; \
 		for src in $(VERILOG_PACKAGES) $(VERILOG_SHARED) $(VERILOG_SYSTEM) $(VERILOG_SIM); do \
+			echo "project addfile {$$src}"; \
+		done; \
+		echo "puts \"Adding SystemVerilog files\""; \
+		for src in $(SYSTEMVERILOG_PACKAGES) $(SYSTEMVERILOG_SHARED) $(SYSTEMVERILOG_SYSTEM) $(SYSTEMVERILOG_SIM); do \
 			echo "project addfile {$$src}"; \
 		done; \
 		echo "puts \"Recalculating compilation order\""; \
