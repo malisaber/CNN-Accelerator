@@ -428,7 +428,7 @@ compile-again:
 	rm -r -f $(BUILD_DIR)
 	rm -r -f $(MEM_INIT_DIR)
 
-	@mkdir -p $(SOFTWARE_DIR) $(BUILD_DIR) $(MEM_INIT_DIR)
+	@mkdir -p $(BUILD_DIR) $(MEM_INIT_DIR)
 
 	@echo ">>> [3/5] Cross-compiling $(SOFTWARE_DIR)/ for CORE=$(CORE) ($(CROSS)-gcc -> $(BUILD_DIR)/)"
 	$(call LOG,03-riscv-compile,\
