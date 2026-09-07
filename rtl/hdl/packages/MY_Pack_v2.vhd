@@ -17,7 +17,7 @@ package MY_Pack_v2	IS
 	
 
 	TYPE		P_SEMI_MEM_IF_type				IS	(P_SEMI_MEM_IF_USE_Raw, P_SEMI_MEM_IF_USE_CasHMC);
-	CONSTANT	P_SEMI_MEM_IF_in_use			:	P_SEMI_MEM_IF_type	:=	P_SEMI_MEM_IF_USE_CasHMC;
+	CONSTANT	P_SEMI_MEM_IF_in_use			:	P_SEMI_MEM_IF_type	:=	P_SEMI_MEM_IF_USE_Raw;
 
 
 	-- Main Memory Size, 
