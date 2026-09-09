@@ -523,27 +523,27 @@ package MY_Pack_v2	IS
 	
 	
 	
-	CONSTANT	P_GMN_MMAP_Min_1				:	Unc_1D_P_Addr_array (15	DOWNTO 0)	:=	(	X"00000000",	X"10000000",	X"20000000",	X"30000000",	
-																								X"40000000",	X"50000000",	X"60000000",	X"70000000",
-																								X"80000000",	X"90000000",	X"A0000000",	X"B0000000",	
-																								X"C0000000",	X"D0000000",	X"E0000000",	X"F0000000");
-	CONSTANT	P_GMN_MMAP_Max_1				:	Unc_1D_P_Addr_array (15	DOWNTO 0)	:=	(	X"0FFFFFFF",	X"1FFFFFFF",	X"2FFFFFFF",	X"3FFFFFFF",	
-																								X"4FFFFFFF",	X"5FFFFFFF",	X"6FFFFFFF",	X"7FFFFFFF",
-																								X"8FFFFFFF",	X"9FFFFFFF",	X"AFFFFFFF",	X"BFFFFFFF",	
-																								X"CFFFFFFF",	X"DFFFFFFF",	X"EFFFFFFF",	X"FFFEFFFF");
+	CONSTANT	P_GMN_MMAP_Min_1				:	Unc_1D_P_Addr_array (15	DOWNTO 0)	:=	(	X"F0000000",	X"E0000000",	X"D0000000",	X"C0000000",	
+																								X"B0000000",	X"A0000000",	X"90000000",	X"80000000",
+																								X"70000000",	X"60000000",	X"50000000",	X"40000000",	
+																								X"30000000",	X"20000000",	X"10000000",	X"00000000");
+	CONSTANT	P_GMN_MMAP_Max_1				:	Unc_1D_P_Addr_array (15	DOWNTO 0)	:=	(	X"FFFFFFFF",	X"EFFFFFFF",	X"DFFFFFFF",	X"CFFFFFFF",	
+																								X"BFFFFFFF",	X"AFFFFFFF",	X"9FFFFFFF",	X"8FFFFFFF",
+																								X"7FFFFFFF",	X"6FFFFFFF",	X"5FFFFFFF",	X"4FFFFFFF",	
+																								X"3FFFFFFF",	X"2FFFFFFF",	X"1FFFFFFF",	X"0FFEFFFF");
 	
 																								
 	
 																								
 	
-	CONSTANT	P_GMN_MMAP_Min_2				:	Unc_1D_P_Addr_array (15	DOWNTO 0)	:=	(	X"FFFF0000",	X"FFFF1000",	X"FFFF2000",	X"FFFF3000",	
-																								X"FFFF4000",	X"FFFF5000",	X"FFFF6000",	X"FFFF7000",
-																								X"FFFF8000",	X"FFFF9000",	X"FFFFA000",	X"FFFFB000",	
-																								X"FFFFC000",	X"FFFFD000",	X"FFFFE000",	X"FFFFF000");
-	CONSTANT	P_GMN_MMAP_Max_2				:	Unc_1D_P_Addr_array (15	DOWNTO 0)	:=	(	X"FFFF0FFF",	X"FFFF1FFF",	X"FFFF2FFF",	X"FFFF3FFF",	
-																								X"FFFF4FFF",	X"FFFF5FFF",	X"FFFF6FFF",	X"FFFF7FFF",
-																								X"FFFF8FFF",	X"FFFF9FFF",	X"FFFFAFFF",	X"FFFFBFFF",	
-																								X"FFFFCFFF",	X"FFFFDFFF",	X"FFFFEFFF",	X"FFFFFFFF");	
+	CONSTANT	P_GMN_MMAP_Min_2				:	Unc_1D_P_Addr_array (15	DOWNTO 0)	:=	(	X"FFFFF000",	X"FFFFE000",	X"FFFFD000",	X"FFFFC000",	
+																								X"FFFFB000",	X"FFFFA000",	X"FFFF9000",	X"FFFF8000",
+																								X"FFFF7000",	X"FFFF6000",	X"FFFF5000",	X"FFFF4000",	
+																								X"FFFF3000",	X"FFFF2000",	X"FFFF1000",	X"FFFF0000");
+	CONSTANT	P_GMN_MMAP_Max_2				:	Unc_1D_P_Addr_array (15	DOWNTO 0)	:=	(	X"FFFFFFFF",	X"FFFFEFFF",	X"FFFFDFFF",	X"FFFFCFFF",	
+																								X"FFFFBFFF",	X"FFFFAFFF",	X"FFFF9FFF",	X"FFFF8FFF",
+																								X"FFFF7FFF",	X"FFFF6FFF",	X"FFFF5FFF",	X"FFFF4FFF",	
+																								X"FFFF3FFF",	X"FFFF2FFF",	X"FFFF1FFF",	X"FFFF0FFF");	
 	
 	
 	

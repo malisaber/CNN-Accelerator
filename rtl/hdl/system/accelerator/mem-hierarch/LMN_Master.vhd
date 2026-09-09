@@ -38,7 +38,7 @@ end LMN_Master;
 
 architecture Behavioral of LMN_Master is
 	
-	TYPE	FSM			IS (idle, load, comp, accept, trans, cmpTR0, cmpTR1, cmpTR2, cmpTR3);
+	TYPE	FSM			IS (idle, load, comp, accept, trans, cmpTR0, cmpTR1, cmpTR2, cmpTR3, cmpTR4);
 	
 	SIGNAL	P_S			:	FSM;
 	SIGNAL	N_S			:	FSM;
@@ -75,45 +75,41 @@ begin
 	BEGIN
 		NAT_ready		<=	'0';
 		NAT_wait		<=	'1';
-		N_S				<=	idle;
+		N_S				<=	P_S;
 		BUS_req			<=	'0';
 		NAT_ack			<=	'0';
 		load_cmd		<=	'0';
 		load_Data		<=	'0';
 		clar_CD			<=	'0';
+
 		CASE P_S IS
-			WHEN	idle	=>	IF NAT_push = '1'	THEN	N_S	<=	load;	ELSE	N_S	<=	idle;	END IF;
+			WHEN	idle	=>	IF NAT_push = '1'	THEN	N_S	<=	load;							END IF;
 			WHEN	load	=>								N_S	<=	comp;
 			WHEN	comp	=>								N_S	<=	accept;
-			WHEN	accept	=>	IF BUS_grant = '1'	THEN	N_S	<=	trans;	ELSE	N_S	<=	accept;	END IF;
-			WHEN	trans	=>	IF BUS_done = '0'	THEN	N_S	<=	trans;	ELSE	N_S	<=	cmpTR0;	END IF;
-			WHEN	cmpTR0	=>	IF BUS_done = '0'	THEN	N_S	<=	trans;	ELSE	N_S	<=	idle;	END IF;
-			WHEN	cmpTR1	=>	IF BUS_done = '0'	THEN	N_S	<=	trans;	ELSE	N_S	<=	idle;	END IF;
-			WHEN	cmpTR2	=>	IF BUS_done = '0'	THEN	N_S	<=	trans;	ELSE	N_S	<=	idle;	END IF;
-			WHEN	cmpTR3	=>	IF BUS_done = '0'	THEN	N_S	<=	trans;	ELSE	N_S	<=	idle;	END IF;
+			WHEN	accept	=>	IF BUS_grant = '1'	THEN	N_S	<=	trans;							END IF;
+			WHEN	trans	=>	IF BUS_done = '1'	THEN	N_S	<=	cmpTR0;							END IF;
+			WHEN	cmpTR0	=>								N_S	<=	cmpTR1;
+			WHEN	cmpTR1	=>								N_S	<=	cmpTR2;
+			WHEN	cmpTR2	=>								N_S	<=	cmpTR3;
+			WHEN	cmpTR3	=>								N_S	<=	cmpTR4;
+			WHEN	cmpTR4	=>								N_S	<=	idle;
 			END CASE;
+		
 		CASE P_S IS	
 			WHEN	idle	=>	clar_CD		<=	'1';
 								NAT_ready	<=	'1';
 			WHEN	load	=>	NAT_ack		<=	'1';
 								load_cmd	<=	'1';
-			WHEN	comp	=>	BUS_req		<=	'0';
+			WHEN	comp	=>	NULL;
 			WHEN	accept	=>	BUS_req		<=	'1';
 			WHEN	trans	=>	BUS_req		<=	'1';
 								load_Data	<=	'1';
 								NAT_wait	<=	BUS_wait;
-			WHEN	cmpTR0	=>	BUS_req		<=	'1';
-								load_Data	<=	'1';
-								NAT_wait	<=	BUS_wait;
-			WHEN	cmpTR1	=>	BUS_req		<=	'1';
-								load_Data	<=	'1';
-								NAT_wait	<=	BUS_wait;
-			WHEN	cmpTR2	=>	BUS_req		<=	'1';
-								load_Data	<=	'1';
-								NAT_wait	<=	BUS_wait;
-			WHEN	cmpTR3	=>	BUS_req		<=	'1';
-								load_Data	<=	'1';
-								NAT_wait	<=	BUS_wait;
+			WHEN	cmpTR0	=>	NULL;
+			WHEN	cmpTR1	=>	NULL;
+			WHEN	cmpTR2	=>	NULL;
+			WHEN	cmpTR3	=>	NULL;
+			WHEN	cmpTR4	=>	NULL;
 			END CASE;
 	END PROCESS;
 	--------------------------------------------------------------------------------------

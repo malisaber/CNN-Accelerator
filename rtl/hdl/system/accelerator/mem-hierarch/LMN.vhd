@@ -229,7 +229,7 @@ architecture Behavioral of LMN is
 		Slave_SSM						:	OUT	Unc_2D_array		(SLAVE_CNT-1	DOWNTO 0,	SM_size-1	DOWNTO 0));
 	END	COMPONENT;
 	--------------------------------------------------------------------------------------
-	COMPONENT	GMN_pass_DAM
+	COMPONENT	GMN_pass_DMA
 	PORT(
 		clk								:	IN	std_logic;
 		rst								:	IN	std_logic;
@@ -501,7 +501,7 @@ begin
 		MBUS_MD_out						=>	MSB_Dout		(2*P_Number_of_Planes+3),
 		MBUS_MD_out_rdy					=>	MSB_Dout_rdy	(2*P_Number_of_Planes+3));
 	--------------------------------------------------------------------------------------
-	DMA									:	GMN_pass_DAM
+	DMA									:	GMN_pass_DMA
 	PORT	MAP(
 		clk								=>	clk,
 		rst								=>	rst,

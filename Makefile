@@ -361,6 +361,7 @@ firmware: check-run-vars check-run-tools packages
 	@echo ">>> [2/6] CNN-Compiler ($(NETWORK) -> $(SOFTWARE_DIR)/, dump in $(DUMP_DIR)/)"
 	$(call LOG,02-cnn-compiler,\
 		packages/CNN-Compiler/build/CNN-Compiler \
+			-a \
 			-p $(REPORTS) \
 			-v $(VERBOSE) \
 			-n "$(NETWORK)" \
@@ -417,9 +418,7 @@ firmware: check-run-vars check-run-tools packages
 	$(call LOG,06-library-generation,\
 		cd packages/CasHMC-DLL &&\
 		$(MAKE) dll &&\
-		$(MAKE) so &&\
-		cp ConfigDRAM.ini ../../rtl/ConfigDRAM.ini &&\
-		cp ConfigSim.ini  ../../rtl/ConfigSim.ini )
+		$(MAKE) so)
 
 	@echo ">>> done: firmware in $(BUILD_DIR)/, memory-init files in $(MEM_INIT_DIR)/, logs in $(REPORT_DIR)/"
 

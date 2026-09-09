@@ -2,7 +2,7 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE work.my_pack_v2.ALL;
 
-entity GMN_pass_DAM is
+entity GMN_pass_DMA is
 	PORT(
 		clk				:	IN	std_logic;
 		rst				:	IN	std_logic;
@@ -44,11 +44,11 @@ entity GMN_pass_DAM is
 		TR_R_Cnt		:	IN	std_logic_vector(P_Phy_Cnt_size-1 DOWNTO 0);
 		TR_W_Add		:	IN	std_logic_vector(P_Phy_Add_size-1 DOWNTO 0);
 		TR_W_Cnt		:	IN	std_logic_vector(P_Phy_Cnt_size-1 DOWNTO 0));
-end GMN_pass_DAM;
+end GMN_pass_DMA;
 
-architecture Behavioral of GMN_pass_DAM is
+architecture Behavioral of GMN_pass_DMA is
 	
-	TYPE	FSM			IS	(idle, load, cmp1, Wgnt, Wwit, Rgnt, tran, cmp2);
+	TYPE	FSM			IS	(idle, load, cmp1, Wgnt, Wwit, Rgnt, tran, Ecmp0, Ecmp1, Ecmp2, Ecmp3, Ecmp4);
 	
 	SIGNAL	P_S			:	FSM;
 	SIGNAL	N_S			:	FSM;
@@ -97,16 +97,21 @@ begin
 		TR_ready		<=	'0';
 		MR_req			<=	'0';
 		MW_req			<=	'0';
+		N_S				<=	P_S;
 		----------------------------------------------------------------------------------
 		CASE P_S IS
-			WHEN	idle	=>	IF TR_start = '1'	THEN	N_S <= load;	ELSE	N_S <= idle;	END IF;
+			WHEN	idle	=>	IF TR_start = '1'	THEN	N_S <= load;		END IF;
 			WHEN	load	=>								N_S <= cmp1;
 			WHEN	cmp1	=>								N_S <= Wgnt;
-			WHEN	Wgnt	=>	IF MW_grant = '1'	THEN	N_S <= Wwit;	ELSE	N_S <= Wgnt;	END IF;
-			WHEN	Wwit	=>	IF MW_wait = '0'	THEN	N_S	<= Rgnt;	ELSE	N_S	<= Wwit;	END IF;
-			WHEN	Rgnt	=>	IF MR_grant = '1'	THEN	N_S	<= tran;	ELSE	N_S	<= Rgnt;	END IF;
-			WHEN	tran	=>	IF MR_done = '1'	THEN	N_S <= cmp2;	ELSE	N_S <= tran;	END IF;
-			WHEN	cmp2	=>								N_S <= idle;
+			WHEN	Wgnt	=>	IF MW_grant = '1'	THEN	N_S <= Wwit;		END IF;
+			WHEN	Wwit	=>	IF MW_wait = '0'	THEN	N_S	<= Rgnt;		END IF;
+			WHEN	Rgnt	=>	IF MR_grant = '1'	THEN	N_S	<= tran;		END IF;
+			WHEN	tran	=>	IF MR_done = '1'	THEN	N_S <= Ecmp0;		END IF;
+			WHEN	Ecmp0	=>								N_S <= Ecmp1;
+			WHEN	Ecmp1	=>								N_S <= Ecmp2;
+			WHEN	Ecmp2	=>								N_S <= Ecmp3;
+			WHEN	Ecmp3	=>								N_S <= Ecmp4;
+			WHEN	Ecmp4	=>								N_S <= idle;
 		END CASE;
 		----------------------------------------------------------------------------------
 		CASE P_S IS
@@ -121,8 +126,11 @@ begin
 			WHEN	tran	=>	trn			<=	'1';
 								MR_req		<=	'1';
 								MW_req		<=	'1';
-			WHEN	cmp2	=>	trn			<=	'1';
-								MW_req		<=	'1';
+			WHEN	Ecmp0	=>	NULL;
+			WHEN	Ecmp1	=>	NULL;
+			WHEN	Ecmp2	=>	NULL;
+			WHEN	Ecmp3	=>	NULL;
+			WHEN	Ecmp4	=>	NULL;
 		END CASE;
 		----------------------------------------------------------------------------------
 	END PROCESS;

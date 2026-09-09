@@ -17,10 +17,10 @@ entity GMN is
 		GMN_S_write						:	OUT	Unc_1D_array			(15 DOWNTO 0);
 		GMN_S_Add						:	OUT	Unc_1D_P_Addr_array		(15 DOWNTO 0);
 		GMN_S_Cnt						:	OUT	Unc_1D_P_Cont_array		(15 DOWNTO 0);
-		GMN_S_Dout						:	IN	Unc_1D_P_Data_array		(15 DOWNTO 0);
-		GMN_S_Dout_rdy					:	IN	Unc_1D_array			(15 DOWNTO 0);
-		GMN_S_Din						:	OUT	Unc_1D_P_Data_array		(15 DOWNTO 0);
-		GMN_S_Din_rdy					:	OUT	Unc_1D_array			(15 DOWNTO 0);
+		GMN_S_Dout						:	OUT	Unc_1D_P_Data_array		(15 DOWNTO 0);
+		GMN_S_Dout_rdy					:	OUT	Unc_1D_array			(15 DOWNTO 0);
+		GMN_S_Din						:	IN	Unc_1D_P_Data_array		(15 DOWNTO 0);
+		GMN_S_Din_rdy					:	IN	Unc_1D_array			(15 DOWNTO 0);
 		
 		--	LMN	Out Gates' Master
 		GMN_M_req						:	IN	Unc_1D_array			(15 DOWNTO 0);
@@ -31,10 +31,10 @@ entity GMN is
 		GMN_M_write						:	IN	Unc_1D_array			(15 DOWNTO 0);
 		GMN_M_Add						:	IN	Unc_1D_P_Addr_array		(15 DOWNTO 0);
 		GMN_M_Cnt						:	IN	Unc_1D_P_Cont_array		(15 DOWNTO 0);
-		GMN_M_Din						:	OUT	Unc_1D_P_Data_array		(15 DOWNTO 0);
-		GMN_M_Din_rdy					:	OUT	Unc_1D_array			(15 DOWNTO 0);
-		GMN_M_Dout						:	IN	Unc_1D_P_Data_array		(15 DOWNTO 0);
-		GMN_M_Dout_rdy					:	IN	Unc_1D_array			(15 DOWNTO 0));
+		GMN_M_Din						:	IN	Unc_1D_P_Data_array		(15 DOWNTO 0);
+		GMN_M_Din_rdy					:	IN	Unc_1D_array			(15 DOWNTO 0);
+		GMN_M_Dout						:	OUT	Unc_1D_P_Data_array		(15 DOWNTO 0);
+		GMN_M_Dout_rdy					:	OUT	Unc_1D_array			(15 DOWNTO 0));
 end GMN;
 
 architecture Behavioral of GMN is
@@ -113,8 +113,8 @@ begin
 	Master_Side_Connection				:	FOR	i	IN	15	DOWNTO	0	GENERATE
 		GMN_M_done		(i)				<=	GMN_S_done		(my_to_uint(Mst_MSM(i)));
 		GMN_M_wait		(i)				<=	GMN_S_wait		(my_to_uint(Mst_MSM(i)));
-		GMN_M_Din		(i)				<=	GMN_S_Dout		(my_to_uint(Mst_MSM(i)));
-		GMN_M_Din_rdy	(i)				<=	GMN_S_Dout_rdy	(my_to_uint(Mst_MSM(i)));
+		GMN_M_Dout		(i)				<=	GMN_S_Din		(my_to_uint(Mst_MSM(i)));
+		GMN_M_Dout_rdy	(i)				<=	GMN_S_Din_rdy	(my_to_uint(Mst_MSM(i)));
 	END GENERATE;
 	--------------------------------------------------------------------------------------
 	Slave_Side_Connectoion				:	FOR	i	IN	15	DOWNTO	0	GENERATE
@@ -122,8 +122,8 @@ begin
 		GMN_S_write		(i)				<=	GMN_M_write		(my_to_uint(Slv_SSM(i)));
 		GMN_S_Add		(i)				<=	GMN_M_Add		(my_to_uint(Slv_SSM(i)));
 		GMN_S_Cnt		(i)				<=	GMN_M_Cnt		(my_to_uint(Slv_SSM(i)));
-		GMN_S_Din		(i)				<=	GMN_M_Dout		(my_to_uint(Slv_SSM(i)));
-		GMN_S_Din_rdy	(i)				<=	GMN_M_Dout_rdy	(my_to_uint(Slv_SSM(i)));
+		GMN_S_Dout		(i)				<=	GMN_M_Din		(my_to_uint(Slv_SSM(i)));
+		GMN_S_Dout_rdy	(i)				<=	GMN_M_Din_rdy	(my_to_uint(Slv_SSM(i)));
 	END GENERATE;
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------

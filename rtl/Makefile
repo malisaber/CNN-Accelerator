@@ -93,7 +93,7 @@ CHECK_LOG = if grep -qE '\*\* (Error|Fatal)' "$(1)"; then \
 		project simulate \
 		legacy legacy-simulate \
 		check-tools \
-		clean 
+		clean copy_files
 
 all: deps
 
@@ -101,6 +101,11 @@ deps: check-tools
 
 check-tools:
 	@command -v "$(VSIM)" >/dev/null 2>&1 || { printf '%s\n' "Missing ModelSim/Questa tool: vsim" >&2; exit 1; }
+
+copy_files:
+	cp ../packages/CasHMC-DLL/ConfigDRAM.ini ./ConfigDRAM.ini
+	cp ../packages/CasHMC-DLL/ConfigSim.ini  ./ConfigSim.ini
+
 
 # Generates the compile script: vlib + vmap + one vcom/vlog line per
 # source file, in dependency order (packages -> shared -> system ->
@@ -116,7 +121,7 @@ check-tools:
 # still exits 0 at "quit -f" -- so a failed compile would look
 # successful to Make, the stamp file would get touched anyway, and
 # re-running make would see nothing to do and silently skip the fix.
-$(LEGACY_DO): $(VHDL_SOURCES) $(VERILOG_SOURCES) $(SYSTEMVERILOG_SOURCES) | $(BUILD_DIR)
+$(LEGACY_DO): $(VHDL_SOURCES) $(VERILOG_SOURCES) $(SYSTEMVERILOG_SOURCES) | $(BUILD_DIR) 
 	@{ \
 		echo "vlib $(WORK_DIR)"; \
 		echo "vmap work $(WORK_DIR)"; \
@@ -167,7 +172,7 @@ run: deps $(LEGACY_SIM_DO) | $(LOG_DIR) $(REPORT_DIR)
 # Those target names didn't exist here at all (only "compile"/"run"
 # did), so "make legacy-project"/"make legacy-simulate" from the repo
 # root would have failed with "No rule to make target 'legacy'".
-legacy: compile
+legacy: compile copy_files
 legacy-simulate: run
 
 
@@ -229,7 +234,7 @@ $(PROJECT_DO): $(VHDL_SOURCES) $(VERILOG_SOURCES) $(SYSTEMVERILOG_SOURCES) | $(B
 		echo "project calculateorder"; \
 	} > "$@"
 
-project: deps $(PROJECT_STAMP)
+project: copy_files deps $(PROJECT_STAMP)
 
 # Same skip-if-unchanged behavior as $(STAMP) above: this recipe only
 # runs when $(PROJECT_DO) is newer than $(PROJECT_STAMP), i.e. when
