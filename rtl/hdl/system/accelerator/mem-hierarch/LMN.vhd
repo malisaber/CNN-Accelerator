@@ -607,7 +607,7 @@ begin
 		MASTER_CNT						=>	NOM,
 		SLAVE_CNT						=>	NOS,
 		SM_size							=>	SM_size,
-		ways							=>	P_LMN_Number_of_ways,
+		ways							=>	P_LMN_Number_of_ways+1,
 		Name							=>	"LMN_Arb")
 	PORT	MAP(
 		clk								=>	clk,

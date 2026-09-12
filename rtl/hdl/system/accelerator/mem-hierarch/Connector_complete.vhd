@@ -16,8 +16,8 @@ entity Connector_complete is
 		
 		stop_in			:	IN	std_logic; 
 		stop_out		:	OUT	std_logic; 
-		prev_bussy		:	IN	std_logic;
-		this_bussy		:	OUT	std_logic;
+		prev_busy		:	IN	std_logic;
+		this_busy		:	OUT	std_logic;
 		this_done		:	OUT	std_logic;
 		aswering		:	IN	std_logic_vector	(MASTER_CNT-1		DOWNTO 0);
 		taken			:	IN	std_logic_vector	(SLAVE_CNT-1		DOWNTO 0);
@@ -87,7 +87,7 @@ begin
 			req_cntr		:=	0;
 			slv_cntr		:=	0;
 			stop_out		<=	'0';
-			this_bussy		<=	'0';
+			this_busy		<=	'0';
 			Master_grant	<=	(OTHERS	=>	'0');
 			Slave_CS		<=	(OTHERS	=>	'0');
 			MSM				<=	(OTHERS	=>	(OTHERS	=>	'0'));
@@ -97,7 +97,7 @@ begin
 			watch_dog		:=	(OTHERS	=>	'1');
 		ELSIF clk = '1' AND clk'EVENT THEN
 			CASE state IS
-				WHEN	s_idle			=>	IF (prev_bussy = '1') AND (stop_in = '0') AND (fre_reqs /= (MASTER_CNT-1 DOWNTO 0 => '0')) THEN
+				WHEN	s_idle			=>	IF (prev_busy = '1') AND (stop_in = '0') AND (fre_reqs /= (MASTER_CNT-1 DOWNTO 0 => '0')) THEN
 												state							<=	s_finding_mstr;
 												stop_out						<=	'1';
 											END IF;
@@ -154,10 +154,10 @@ begin
 											Slave_CS(slv_cntr)					<=	'1';
 											MSM(req_cntr)						<=	std_logic_vector(to_unsigned(slv_cntr, SM_size));
 											SSM(slv_cntr)						<=	std_logic_vector(to_unsigned(req_cntr, SM_size));
-											this_bussy							<=	'1';
+											this_busy							<=	'1';
 											
 				WHEN	s_answering		=>	stop_out	<=	'0';
-											this_bussy	<=	'0';
+											this_busy	<=	'0';
 											IF	all_reqs(req_cntr) = '0' THEN
 												state							<=	s_disconnecting;
 												Master_grant					<=	(OTHERS	=>	'0');
@@ -171,7 +171,7 @@ begin
 												this_done						<=	'1';
 											END IF;
 											
-				WHEN	s_disconnecting	=>	IF prev_bussy = '0' THEN
+				WHEN	s_disconnecting	=>	IF prev_busy = '0' THEN
 												this_done						<=	'0';
 												state							<=	s_idle;
 											END IF;

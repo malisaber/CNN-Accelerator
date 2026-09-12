@@ -1035,40 +1035,78 @@ add wave -noupdate -group LMN_0_OGV /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN
 add wave -noupdate -group LMN_0_OGV /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/OGM_2VCU/MReg_write
 add wave -noupdate -group LMN_0_OGV /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/OGM_2VCU/MReg_add
 add wave -noupdate -group LMN_0_OGV /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/OGM_2VCU/MReg_Cnt
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/clk
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Master_Address
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/MASTER_CNT
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Master_req
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Name
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/rst
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/SLAVE_CNT
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Slave_max_add
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Slave_min_add
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/SM_size
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/ways
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Master_grant
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Master_MSM
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Slave_CS
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Slave_SSM
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/aswering
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/bussy
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/con_cs
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/con_grant
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/con_MSM
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/con_SSM
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/G_stop
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/L_stop
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/starter
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/taken
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/this_bussy
-add wave -noupdate -group ARB /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/this_done
+
+
+
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/clk
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Master_Address
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/MASTER_CNT
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Master_req
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Name
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/rst
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/SLAVE_CNT
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Slave_max_add
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Slave_min_add
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/SM_size
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/ways
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Master_grant
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Master_MSM
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Slave_CS
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/Slave_SSM
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/aswering
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/busy
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/con_cs
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/con_grant
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/con_MSM
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/con_SSM
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/G_stop
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/L_stop
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/starter
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/taken
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/this_busy
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/prev_busy
+add wave -noupdate -group ARB_1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/this_done
+
+
+
+
+
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/clk
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/Master_Address
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/MASTER_CNT
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/Master_req
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/Name
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/rst
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/SLAVE_CNT
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/Slave_max_add
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/Slave_min_add
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/SM_size
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/ways
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/Master_grant
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/Master_MSM
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/Slave_CS
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/Slave_SSM
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/aswering
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/busy
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/con_cs
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/con_grant
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/con_MSM
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/con_SSM
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/G_stop
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/L_stop
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/starter
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/taken
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/this_busy
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/prev_busy
+add wave -noupdate -group ARB_0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(0)/Local_Memory_Node/Arbiter/this_done
+
 add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/aswering
 add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/clk
 add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/Master_Address
 add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/MASTER_CNT
 add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/Master_req
 add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/Name
-add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/prev_bussy
+add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/prev_busy
 add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/rst
 add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/SLAVE_CNT
 add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/Slave_max_add
@@ -1081,7 +1119,7 @@ add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LM
 add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/Slave_CS
 add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/Slave_SSM
 add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/stop_out
-add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/this_bussy
+add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/this_busy
 add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/this_done
 add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/Adds
 add wave -noupdate -group CN0 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(0)/Connector_i/all_reqs
@@ -1098,7 +1136,7 @@ add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LM
 add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(1)/Connector_i/MASTER_CNT
 add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(1)/Connector_i/Master_req
 add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(1)/Connector_i/Name
-add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(1)/Connector_i/prev_bussy
+add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(1)/Connector_i/prev_busy
 add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(1)/Connector_i/rst
 add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(1)/Connector_i/SLAVE_CNT
 add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(1)/Connector_i/Slave_max_add
@@ -1111,7 +1149,7 @@ add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LM
 add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(1)/Connector_i/Slave_CS
 add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(1)/Connector_i/Slave_SSM
 add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(1)/Connector_i/stop_out
-add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(1)/Connector_i/this_bussy
+add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(1)/Connector_i/this_busy
 add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(1)/Connector_i/this_done
 add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(1)/Connector_i/Adds
 add wave -noupdate -group CN1 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(1)/Connector_i/all_reqs
@@ -1128,7 +1166,7 @@ add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LM
 add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(2)/Connector_i/MASTER_CNT
 add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(2)/Connector_i/Master_req
 add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(2)/Connector_i/Name
-add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(2)/Connector_i/prev_bussy
+add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(2)/Connector_i/prev_busy
 add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(2)/Connector_i/rst
 add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(2)/Connector_i/SLAVE_CNT
 add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(2)/Connector_i/Slave_max_add
@@ -1141,7 +1179,7 @@ add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LM
 add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(2)/Connector_i/Slave_CS
 add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(2)/Connector_i/Slave_SSM
 add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(2)/Connector_i/stop_out
-add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(2)/Connector_i/this_bussy
+add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(2)/Connector_i/this_busy
 add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(2)/Connector_i/this_done
 add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(2)/Connector_i/Adds
 add wave -noupdate -group CN2 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(2)/Connector_i/all_reqs
@@ -1158,7 +1196,7 @@ add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LM
 add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(3)/Connector_i/MASTER_CNT
 add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(3)/Connector_i/Master_req
 add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(3)/Connector_i/Name
-add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(3)/Connector_i/prev_bussy
+add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(3)/Connector_i/prev_busy
 add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(3)/Connector_i/rst
 add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(3)/Connector_i/SLAVE_CNT
 add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(3)/Connector_i/Slave_max_add
@@ -1171,7 +1209,7 @@ add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LM
 add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(3)/Connector_i/Slave_CS
 add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(3)/Connector_i/Slave_SSM
 add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(3)/Connector_i/stop_out
-add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(3)/Connector_i/this_bussy
+add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(3)/Connector_i/this_busy
 add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(3)/Connector_i/this_done
 add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(3)/Connector_i/Adds
 add wave -noupdate -group CN3 /sim_system/UUT/Accelerator_Unit/LMN_ROW_GEN(0)/LMN_COL_GEN(1)/Local_Memory_Node/Arbiter/connector_gen(3)/Connector_i/all_reqs

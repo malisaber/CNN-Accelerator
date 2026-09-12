@@ -42,8 +42,8 @@ architecture Behavioral of LMN_Arbiter_Fixed_way_complete is
 		
 		stop_in				:	IN	std_logic; 
 		stop_out			:	OUT	std_logic; 
-		prev_bussy			:	IN	std_logic;
-		this_bussy			:	OUT	std_logic;
+		prev_busy			:	IN	std_logic;
+		this_busy			:	OUT	std_logic;
 		this_done			:	OUT	std_logic;
 		aswering			:	IN	std_logic_vector	(MASTER_CNT-1	DOWNTO 0);
 		taken				:	IN	std_logic_vector	(SLAVE_CNT-1	DOWNTO 0);
@@ -73,14 +73,16 @@ architecture Behavioral of LMN_Arbiter_Fixed_way_complete is
 	SIGNAL	con_MSM			:	MSMT;
 	SIGNAL	con_SSM			:	SSMT;
 	--------------------------------------------------------------------------------------
+	SIGNAL	T_stop			:	std_logic; 
 	SIGNAL	G_stop			:	std_logic; 
 	SIGNAL	L_stop			:	std_logic_vector(ways-1 DOWNTO 0); 
-	SIGNAL	this_bussy		:	std_logic_vector(ways	DOWNTO 0); 
-	SIGNAL	bussy			:	std_logic_vector(ways	DOWNTO 0); 
+	SIGNAL	this_busy		:	std_logic_vector(ways	DOWNTO 0); 
+	SIGNAL	busy			:	std_logic_vector(ways	DOWNTO 0); 
 	SIGNAL	this_done		:	std_logic_vector(ways	DOWNTO 0); 
 	SIGNAL	aswering		:	std_logic_vector(MASTER_CNT-1 DOWNTO 0);
 	SIGNAL	taken			:	std_logic_vector(SLAVE_CNT-1 DOWNTO 0);
 	SIGNAL	starter			:	std_logic;
+	SIGNAL	ultimate_solution	:	std_logic;
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
@@ -99,10 +101,10 @@ begin
 			clk				=>	clk,
 			rst				=>	rst,
 			
-			stop_in			=>	G_stop,
+			stop_in			=>	T_stop,
 			stop_out		=>	L_stop(i),
-			prev_bussy		=>	bussy(i),
-			this_bussy		=>	this_bussy(i+1),
+			prev_busy		=>	busy(i),
+			this_busy		=>	this_busy(i+1),
 			this_done		=>	this_done(i+1),
 			aswering		=>	aswering,
 			taken			=>	taken,
@@ -124,20 +126,20 @@ begin
 		PROCESS(clk, rst)
 		BEGIN
 			IF rst = '1' THEN
-				bussy(i)		<=	'0';
+				busy(i)		<=	'0';
 			ELSIF clk = '1' AND clk'EVENT THEN
-				IF this_bussy(i) = '1' THEN
-					bussy(i)	<=	'1';
-				ELSIF (bussy(i-1) = '0') AND (this_done(i) = '1') THEN
-					bussy(i)	<=	'0';
+				IF this_busy(i) = '1' THEN
+					busy(i)	<=	'1';
+				ELSIF (busy(i-1) = '0') AND (this_done(i) = '1') THEN
+					busy(i)	<=	'0';
 				END IF;
 			END IF;
 			--WAIT ON clk, rst;
 		END PROCESS;
 	END GENERATE;
-	starter			<=	'1'	WHEN	bussy(ways DOWNTO 1) = (ways DOWNTO 1 => '0') ELSE '0';
-	bussy(0)		<=	bussy(ways) OR starter;
-	this_bussy(0)	<=	'0';
+	starter			<=	'1'	WHEN	busy(ways DOWNTO 1) = (ways DOWNTO 1 => '0') ELSE '0';
+	busy(0)		<=	busy(ways) OR starter;
+	this_busy(0)	<=	'0';
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
@@ -191,6 +193,27 @@ begin
 	--------------------------------------------------------------------------------------
 		--WAIT ON	con_grant, con_cs, con_MSM, con_SSM, L_stop;
 	END PROCESS;
+	--------------------------------------------------------------------------------------
+	--------------------------------------------------------------------------------------
+	--------------------------------------------------------------------------------------
+	PROCESS (busy)
+		VARIABLE	Cntr		:	INTEGER		:=	0;
+	BEGIN
+		Cntr			:=	0;
+		FOR 			i	IN 0 TO ways-1	LOOP
+			IF busy(i)	=	'1'			THEN
+				Cntr	:=	Cntr + 1;
+			END IF;
+		END LOOP;
+		
+		IF Cntr >= ways - 1 THEN
+			ultimate_solution	<=	'1';
+		ELSE
+			ultimate_solution	<=	'0';
+		END IF;		
+	END PROCESS;
+	--------------------------------------------------------------------------------------
+	T_stop	<=	G_stop OR ultimate_solution;
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------

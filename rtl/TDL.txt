@@ -37,6 +37,9 @@ To Do List:
 ┃╳│	30	│	Hardware ->	Conver Scheduler_mem_core_verilog	to SRAM modules									│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	31	│	Hardware ->	Conver Simple_2P_RegFile			to SRAM modules									│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	32	│	Hardware ->	Reducing the critical path by making wait signal and its responce sequential		│ ☐	│	VERY HIGH		│					│╳┃
+┃╳│	33	│	Hardware ->	Single path for Data out and Data in												│ ☐	│	VERY HIGH		│					│╳┃
+┃╳│	34	│	Hardware ->	Wide memory bandwidth																│ ☐	│	VERY HIGH		│					│╳┃
+┃╳│	35	│	Hardware -> donsidering increasing the Kern, Colm, Chan sizes									│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│		│																									│	│					│					│╳┃
 ┃╳│		│																									│	│					│					│╳┃
 ┃╳│		│																									│	│					│					│╳┃
