@@ -59,9 +59,9 @@ architecture Behavioral of SIM_SYSTEM is
 		OGM_2VCU_write					:	OUT	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_Add					:	OUT	Unc_2D_P_Addr_array	(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_Cnt					:	OUT	Unc_2D_P_Cont_array	(3	DOWNTO	0,	3	DOWNTO 0);
-		OGM_2VCU_MD_in					:	IN	Unc_2D_P_Data_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_in					:	IN	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_MD_in_rdy				:	IN	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0);
-		OGM_2VCU_MD_out					:	OUT	Unc_2D_P_Data_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_out					:	OUT	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_MD_out_rdy				:	OUT	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0));
 	END	COMPONENT;
 	--------------------------------------------------------------------------
@@ -84,9 +84,9 @@ architecture Behavioral of SIM_SYSTEM is
 		OGM_2VCU_write					:	IN	std_logic;
 		OGM_2VCU_Add					:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		OGM_2VCU_Cnt					:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		OGM_2VCU_MD_in					:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		OGM_2VCU_MD_in					:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2VCU_MD_in_rdy				:	IN	std_logic;
-		OGM_2VCU_MD_out					:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		OGM_2VCU_MD_out					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2VCU_MD_out_rdy				:	OUT	std_logic);
 	END	COMPONENT;
 	--------------------------------------------------------------------------
@@ -109,9 +109,9 @@ architecture Behavioral of SIM_SYSTEM is
 		OGM_2VCU_write					:	IN	std_logic;
 		OGM_2VCU_Add					:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		OGM_2VCU_Cnt					:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		OGM_2VCU_MD_in					:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		OGM_2VCU_MD_in					:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2VCU_MD_in_rdy				:	IN	std_logic;
-		OGM_2VCU_MD_out					:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		OGM_2VCU_MD_out					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2VCU_MD_out_rdy				:	OUT	std_logic);
 	END	COMPONENT;
 	--------------------------------------------------------------------------
@@ -142,9 +142,9 @@ architecture Behavioral of SIM_SYSTEM is
 	SIGNAL	OGM_2VCU_write				:	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0);
 	SIGNAL	OGM_2VCU_Add				:	Unc_2D_P_Addr_array	(3	DOWNTO	0,	3	DOWNTO 0);
 	SIGNAL	OGM_2VCU_Cnt				:	Unc_2D_P_Cont_array	(3	DOWNTO	0,	3	DOWNTO 0);
-	SIGNAL	OGM_2VCU_MD_in				:	Unc_2D_P_Data_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_in				:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
 	SIGNAL	OGM_2VCU_MD_in_rdy			:	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0);
-	SIGNAL	OGM_2VCU_MD_out				:	Unc_2D_P_Data_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out				:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
 	SIGNAL	OGM_2VCU_MD_out_rdy			:	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0);
 	--------------------------------------------------------------------------
 	--------------------------------------------------------------------------

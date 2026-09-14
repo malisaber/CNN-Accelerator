@@ -14,11 +14,11 @@ entity GMN_pass_DMA is
 		MR_wait			:	IN	std_logic;
 		MR_read			:	OUT	std_logic;
 		MR_write		:	OUT	std_logic;
-		MR_Add			:	OUT	std_logic_vector(P_Phy_Add_size-1 DOWNTO 0);
-		MR_Cnt			:	OUT	std_logic_vector(P_Phy_Cnt_size-1 DOWNTO 0);
-		MR_Din			:	IN	std_logic_vector(P_word_size-1 DOWNTO 0);
+		MR_Add			:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
+		MR_Cnt			:	OUT	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
+		MR_Din			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MR_Din_rdy		:	IN	std_logic;
-		MR_Dout			:	OUT	std_logic_vector(P_word_size-1 DOWNTO 0);
+		MR_Dout			:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MR_Dout_rdy		:	OUT	std_logic;
 		
 		
@@ -29,11 +29,11 @@ entity GMN_pass_DMA is
 		MW_wait			:	IN	std_logic;
 		MW_read			:	OUT	std_logic;
 		MW_write		:	OUT	std_logic;
-		MW_Add			:	OUT	std_logic_vector(P_Phy_Add_size-1 DOWNTO 0);
-		MW_Cnt			:	OUT	std_logic_vector(P_Phy_Cnt_size-1 DOWNTO 0);
-		MW_Din			:	IN	std_logic_vector(P_word_size-1 DOWNTO 0);
+		MW_Add			:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
+		MW_Cnt			:	OUT	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
+		MW_Din			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MW_Din_rdy		:	IN	std_logic;
-		MW_Dout			:	OUT	std_logic_vector(P_word_size-1 DOWNTO 0);
+		MW_Dout			:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MW_Dout_rdy		:	OUT	std_logic;
 		
 		
@@ -58,12 +58,12 @@ architecture Behavioral of GMN_pass_DMA is
 	SIGNAL	TR_granted	:	std_logic;
 	SIGNAL	ld_cmd		:	std_logic;
 	
-	SIGNAL	R_Add		:	std_logic_vector(P_Phy_Add_size-1 DOWNTO 0);
-	SIGNAL	R_Cnt		:	std_logic_vector(P_Phy_Cnt_size-1 DOWNTO 0);
-	SIGNAL	W_Add		:	std_logic_vector(P_Phy_Add_size-1 DOWNTO 0);
-	SIGNAL	W_Cnt		:	std_logic_vector(P_Phy_Cnt_size-1 DOWNTO 0);
+	SIGNAL	R_Add		:	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
+	SIGNAL	R_Cnt		:	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
+	SIGNAL	W_Add		:	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
+	SIGNAL	W_Cnt		:	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
 	
-	SIGNAL	TR_Data		:	std_logic_vector(P_word_size-1 DOWNTO 0);
+	SIGNAL	TR_Data		:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 	SIGNAL	TR_Data_rdy	:	std_logic;
 	
 begin

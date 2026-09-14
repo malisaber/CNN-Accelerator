@@ -25,7 +25,10 @@ entity Memory_Bank_Group is
 end Memory_Bank_Group;
 
 architecture Behavioral of Memory_Bank_Group is
-	
+	--------------------------------------------------------------------------
+	--------------------------------------------------------------------------
+	--		COMPONENTs
+	--------------------------------------------------------------------------
 	COMPONENT	Memory_Bank
 	GENERIC(
 		ifm_wfm			:	INTEGER	:=	0;
@@ -40,14 +43,18 @@ architecture Behavioral of Memory_Bank_Group is
 		F_set			:	IN	std_logic;
 		F_val			:	OUT	std_logic;
 		M_wen			:	IN	std_logic;
-		M_Radd			:	IN	std_logic_vector(P_IFM_Add_size-1 DOWNTO 0);
-		M_Wadd			:	IN	std_logic_vector(P_IFM_Add_size-1 DOWNTO 0);
-		M_Din			:	IN	std_logic_vector(P_word_size-1 DOWNTO 0);
-		M_Dout			:	OUT	std_logic_vector(P_word_size-1 DOWNTO 0));
+		M_Radd			:	IN	std_logic_vector(P_IFM_Add_size-1	DOWNTO 0);
+		M_Wadd			:	IN	std_logic_vector(P_IFM_Add_size-1	DOWNTO 0);
+		M_Din			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Dout			:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0));
 	END COMPONENT;
-	
+	--------------------------------------------------------------------------
+	--------------------------------------------------------------------------
 begin
-	
+	--------------------------------------------------------------------------
+	--------------------------------------------------------------------------
+	--		INSTANCES
+	--------------------------------------------------------------------------
 	MB_0				:	Memory_Bank
 	GENERIC	MAP(
 		ifm_wfm			=>	ifm_wfm,
@@ -66,7 +73,7 @@ begin
 		M_Wadd			=>	low_lvl_sig.Wadd,
 		M_Din			=>	low_lvl_sig.Wdata,
 		M_Dout			=>	M_Dout_0);
-	
+	--------------------------------------------------------------------------
 	MB_1				:	Memory_Bank
 	GENERIC	MAP(
 		ifm_wfm			=>	ifm_wfm,
@@ -85,7 +92,7 @@ begin
 		M_Wadd			=>	low_lvl_sig.Wadd,
 		M_Din			=>	low_lvl_sig.Wdata,
 		M_Dout			=>	M_Dout_1);
-	
+	--------------------------------------------------------------------------
 	MB_2				:	Memory_Bank
 	GENERIC	MAP(
 		ifm_wfm			=>	ifm_wfm,
@@ -104,7 +111,7 @@ begin
 		M_Wadd			=>	low_lvl_sig.Wadd,
 		M_Din			=>	low_lvl_sig.Wdata,
 		M_Dout			=>	M_Dout_2);
-	
+	--------------------------------------------------------------------------
 	MB_3				:	Memory_Bank
 	GENERIC	MAP(
 		ifm_wfm			=>	ifm_wfm,
@@ -123,6 +130,7 @@ begin
 		M_Wadd			=>	low_lvl_sig.Wadd,
 		M_Din			=>	low_lvl_sig.Wdata,
 		M_Dout			=>	M_Dout_3);
-	
+	--------------------------------------------------------------------------
+	--------------------------------------------------------------------------
 end Behavioral;
 

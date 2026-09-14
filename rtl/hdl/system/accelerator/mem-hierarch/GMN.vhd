@@ -17,9 +17,9 @@ entity GMN is
 		GMN_S_write						:	OUT	Unc_1D_array			(15 DOWNTO 0);
 		GMN_S_Add						:	OUT	Unc_1D_P_Addr_array		(15 DOWNTO 0);
 		GMN_S_Cnt						:	OUT	Unc_1D_P_Cont_array		(15 DOWNTO 0);
-		GMN_S_Dout						:	OUT	Unc_1D_P_Data_array		(15 DOWNTO 0);
+		GMN_S_Dout						:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
 		GMN_S_Dout_rdy					:	OUT	Unc_1D_array			(15 DOWNTO 0);
-		GMN_S_Din						:	IN	Unc_1D_P_Data_array		(15 DOWNTO 0);
+		GMN_S_Din						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
 		GMN_S_Din_rdy					:	IN	Unc_1D_array			(15 DOWNTO 0);
 		
 		--	LMN	Out Gates' Master
@@ -31,9 +31,9 @@ entity GMN is
 		GMN_M_write						:	IN	Unc_1D_array			(15 DOWNTO 0);
 		GMN_M_Add						:	IN	Unc_1D_P_Addr_array		(15 DOWNTO 0);
 		GMN_M_Cnt						:	IN	Unc_1D_P_Cont_array		(15 DOWNTO 0);
-		GMN_M_Din						:	IN	Unc_1D_P_Data_array		(15 DOWNTO 0);
+		GMN_M_Din						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
 		GMN_M_Din_rdy					:	IN	Unc_1D_array			(15 DOWNTO 0);
-		GMN_M_Dout						:	OUT	Unc_1D_P_Data_array		(15 DOWNTO 0);
+		GMN_M_Dout						:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
 		GMN_M_Dout_rdy					:	OUT	Unc_1D_array			(15 DOWNTO 0));
 end GMN;
 

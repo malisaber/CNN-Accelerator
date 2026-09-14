@@ -47,9 +47,9 @@ entity SYSTEM is
 		OGM_2VCU_write					:	OUT	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_Add					:	OUT	Unc_2D_P_Addr_array	(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_Cnt					:	OUT	Unc_2D_P_Cont_array	(3	DOWNTO	0,	3	DOWNTO 0);
-		OGM_2VCU_MD_in					:	IN	Unc_2D_P_Data_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_in					:	IN	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_MD_in_rdy				:	IN	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0);
-		OGM_2VCU_MD_out					:	OUT	Unc_2D_P_Data_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_out					:	OUT	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_MD_out_rdy				:	OUT	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0));
 end SYSTEM;
  
@@ -231,9 +231,9 @@ architecture Behavioral of SYSTEM is
 		OGM_2VCU_write					:	OUT	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_Add					:	OUT	Unc_2D_P_Addr_array	(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_Cnt					:	OUT	Unc_2D_P_Cont_array	(3	DOWNTO	0,	3	DOWNTO 0);
-		OGM_2VCU_MD_in					:	IN	Unc_2D_P_Data_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_in					:	IN	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_MD_in_rdy				:	IN	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0);
-		OGM_2VCU_MD_out					:	OUT	Unc_2D_P_Data_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_out					:	OUT	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_MD_out_rdy				:	OUT	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0));
 	END	COMPONENT;
 	--------------------------------------------------------------------------

@@ -24,7 +24,7 @@ entity UA_datapath is
 		
 		
 		--		Low Level (to LMN)
-		LL_data_in		:	IN	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LL_data_in		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LL_add			:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LL_cnt			:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
 		
@@ -61,18 +61,18 @@ architecture Behavioral of UA_datapath is
 	------------------------------------------------------------------------
 	COMPONENT	LMN_memory_2_P 
 	GENERIC(
-		depth			:	INTEGER	:=	1024;
+		width			:	INTEGER	:=	10;
 		size			:	INTEGER	:=	P_word_size);
 	PORT(
 		clk				:	IN	std_logic;
-		MEM_1_Add		:	IN	std_logic_vector(integer(ceil(log2(real(depth))))-1 DOWNTO 0);
+		MEM_1_Add		:	IN	std_logic_vector(width-1	DOWNTO 0);
 		MEM_1_wen		:	IN	std_logic;
-		MEM_1_Dout		:	OUT	std_logic_vector(size-1 DOWNTO 0);
-		MEM_1_Din		:	IN	std_logic_vector(size-1 DOWNTO 0);
-		MEM_2_Add		:	IN	std_logic_vector(integer(ceil(log2(real(depth))))-1 DOWNTO 0);
+		MEM_1_Dout		:	OUT	std_logic_vector(size-1		DOWNTO 0);
+		MEM_1_Din		:	IN	std_logic_vector(size-1		DOWNTO 0);
+		MEM_2_Add		:	IN	std_logic_vector(width-1	DOWNTO 0);
 		MEM_2_wen		:	IN	std_logic;
-		MEM_2_Dout		:	OUT	std_logic_vector(size-1 DOWNTO 0);
-		MEM_2_Din		:	IN	std_logic_vector(size-1 DOWNTO 0));
+		MEM_2_Dout		:	OUT	std_logic_vector(size-1		DOWNTO 0);
+		MEM_2_Din		:	IN	std_logic_vector(size-1		DOWNTO 0));
 	END COMPONENT;
 	------------------------------------------------------------------------
 	COMPONENT	address_gen_reduced
@@ -102,13 +102,13 @@ architecture Behavioral of UA_datapath is
 		Cntr5_eq		:	OUT	std_logic); 
 	END COMPONENT;
 	------------------------------------------------------------------------
+	------------------------------------------------------------------------
 	--	Constants 
 	------------------------------------------------------------------------
 	CONSTANT	zeros	:	std_logic_vector(P_USA_Add_size-1		DOWNTO 0)	:=	(OTHERS	=>	'0');
 	------------------------------------------------------------------------
-	--	Signals
 	------------------------------------------------------------------------
-	--	SIGNAL	Phys_max	:	std_logic_vector(3					DOWNTO	0)		:=	"1000";
+	--	Signals
 	------------------------------------------------------------------------
 	SIGNAL	Phys_vls	:	std_logic_vector(3					DOWNTO	0);
 	SIGNAL	Kern_val	:	std_logic_vector(P_kernel_size-1	DOWNTO	0);
@@ -125,7 +125,7 @@ begin
 	------------------------------------------------------------------------
 	Base_Add_Mem		:	LMN_memory_2_P
 	GENERIC	MAP(
-		depth			=>	16,
+		width			=>	4,
 		size			=>	P_USA_Add_size)
 	PORT	MAP(
 		clk				=>	clk_w,
@@ -145,7 +145,7 @@ begin
 	------------------------------------------------------------------------
 	count_Add_Mem		:	LMN_memory_2_P
 	GENERIC	MAP(
-		depth			=>	16,
+		width			=>	4,
 		size			=>	P_USA_Cnt_size)
 	PORT	MAP(
 		clk				=>	clk_w,
@@ -163,7 +163,7 @@ begin
 	------------------------------------------------------------------------
 	interVal_Add_Mem	:	LMN_memory_2_P
 	GENERIC	MAP(
-		depth			=>	16,
+		width			=>	4,
 		size			=>	P_USA_Add_size)
 	PORT	MAP(
 		clk				=>	clk_w,
@@ -183,11 +183,11 @@ begin
 		clk				=>	clk_w,
 		rst				=>	rst_w,
 		ini				=>	init,
-		Cntr1_Max		=>	Kern_max,
+		Cntr1_Max		=>	"000"	&	Kern_max(3),
 		Cntr1_inc		=>	Kern_inc,
 		Cntr1_val		=>	Kern_val,
 		Cntr1_eq		=>	Kern_eq	,
-		Cntr2_Max		=>	Colm_max,
+		Cntr2_Max		=>	"000"	&	Colm_max(3),
 		Cntr2_inc		=>	Colm_inc,
 		Cntr2_val		=>	Colm_val,
 		Cntr2_eq		=>	Colm_eq	,
@@ -210,9 +210,9 @@ begin
 		IF rst_w = '1' THEN 
 		
 		ELSIF clk_w = '1' AND clk_w'EVENT THEN
-				MB_low_lvl_sig.Wadd		<=	Chan_val & Colm_val;
+				MB_low_lvl_sig.Wadd		<=	Chan_val & Colm_val(0)	&	"000";
 				MB_low_lvl_sig.Wdata	<=	LL_data_in;
-				WB_low_lvl_sig.Wadd		<=	Chan_val & Kern_val;
+				WB_low_lvl_sig.Wadd		<=	Chan_val & Kern_val(0)	&	"000";
 				WB_low_lvl_sig.Wdata	<=	LL_data_in;
 		END IF;
 	END PROCESS;

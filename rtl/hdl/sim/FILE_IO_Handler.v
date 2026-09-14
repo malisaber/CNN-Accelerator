@@ -13,8 +13,8 @@ module	FILE_IO_Handler
 	input					MEM_WRITE_OP,
 	input			[31:0]	MEM_Add,
 	input					MEM_wen,
-	input			[15:0]	MEM_Din,
-	output	reg		[15:0]	MEM_Dout);
+	input			[127:0]	MEM_Din,
+	output	reg		[127:0]	MEM_Dout);
 
 	
 	reg		[15:0]		mem	[2**per_file_width-1:0];
@@ -34,8 +34,15 @@ module	FILE_IO_Handler
 		#1;
 		if(MEM_wen)
 		begin
-			wrote_on_this						<=	1'b1;
-			mem[MEM_Add[per_file_width-1:0]]	<=	MEM_Din;
+			wrote_on_this							<=	1'b1;
+			mem[MEM_Add[per_file_width-1:3] + 7]	<=	MEM_Din[127	:	112	];
+			mem[MEM_Add[per_file_width-1:3] + 6]	<=	MEM_Din[111	:	96	];
+			mem[MEM_Add[per_file_width-1:3] + 5]	<=	MEM_Din[95	:	80	];
+			mem[MEM_Add[per_file_width-1:3] + 4]	<=	MEM_Din[79	:	64	];
+			mem[MEM_Add[per_file_width-1:3] + 3]	<=	MEM_Din[63	:	48	];
+			mem[MEM_Add[per_file_width-1:3] + 2]	<=	MEM_Din[47	:	32	];
+			mem[MEM_Add[per_file_width-1:3] + 1]	<=	MEM_Din[31	:	16	];
+			mem[MEM_Add[per_file_width-1:3] + 0]	<=	MEM_Din[15	:	0	];
 		end
 	end 
 	
@@ -43,7 +50,10 @@ module	FILE_IO_Handler
 	always @(MEM_Add, cs)
 	begin
 		#1;
-		MEM_Dout	<=	mem[MEM_Add[per_file_width-1:0]];
+		MEM_Dout	<=	{mem[MEM_Add[per_file_width-1:3] + 7], mem[MEM_Add[per_file_width-1:3] + 6],
+						 mem[MEM_Add[per_file_width-1:3] + 5], mem[MEM_Add[per_file_width-1:3] + 4], 
+						 mem[MEM_Add[per_file_width-1:3] + 3], mem[MEM_Add[per_file_width-1:3] + 2], 
+						 mem[MEM_Add[per_file_width-1:3] + 1], mem[MEM_Add[per_file_width-1:3] + 0]};
 	end 
 	
 	initial 

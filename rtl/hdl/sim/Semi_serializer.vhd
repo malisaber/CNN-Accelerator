@@ -23,9 +23,9 @@ entity Semi_serializer is
 		OGM_2VCU_write					:	IN	std_logic;
 		OGM_2VCU_Add					:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		OGM_2VCU_Cnt					:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		OGM_2VCU_MD_in					:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		OGM_2VCU_MD_in					:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2VCU_MD_in_rdy				:	IN	std_logic;
-		OGM_2VCU_MD_out					:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		OGM_2VCU_MD_out					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2VCU_MD_out_rdy				:	OUT	std_logic);
 end Semi_serializer;
  
@@ -46,17 +46,17 @@ architecture Behavioral of Semi_serializer is
 		BUS_write						:	IN	std_logic;
 		BUS_Add							:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		BUS_Cnt							:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		BUS_SD_out						:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		BUS_SD_out						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_SD_out_rdy					:	OUT	std_logic;
-		BUS_SD_in						:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		BUS_SD_in						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_SD_in_rdy					:	IN	std_logic;
 						
 		MEM_READ_OP						:	OUT	std_logic;
 		MEM_WRITE_OP					:	OUT	std_logic;
 		MEM_Add							:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		MEM_wen							:	OUT	std_logic;
-		MEM_Din							:	IN	std_logic_vector(P_word_size-1 DOWNTO 0);
-		MEM_Dout						:	OUT	std_logic_vector(P_word_size-1 DOWNTO 0));
+		MEM_Din							:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0));
 	END	COMPONENT;
 	--------------------------------------------------------------------------
 	COMPONENT	FILE_IO_Handler	
@@ -70,8 +70,8 @@ architecture Behavioral of Semi_serializer is
 		MEM_WRITE_OP					:	IN	std_logic;
 		MEM_Add							:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		MEM_wen							:	IN	std_logic;
-		MEM_Din							:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
-		MEM_Dout						:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0));
+		MEM_Din							:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0));
 	END	COMPONENT;
 	--------------------------------------------------------------------------
 	--------------------------------------------------------------------------
@@ -81,9 +81,9 @@ architecture Behavioral of Semi_serializer is
 	SIGNAL	MEM_WRITE_OP				:	std_logic;
 	SIGNAL	MEM_Add						:	std_logic_vector(P_Phy_Add_size-1		DOWNTO 0);
 	SIGNAL	MEM_wen						:	std_logic;
-	SIGNAL	MEM_Din						:	std_logic_vector(P_word_size-1			DOWNTO 0);
-	SIGNAL	MEM_Dout					:	std_logic_vector(P_word_size-1			DOWNTO 0);
-	SIGNAL	OGM_2VCU_MD_out_temp		:	std_logic_vector(P_word_size-1			DOWNTO 0);
+	SIGNAL	MEM_Din						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Dout					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 	SIGNAL	OGM_2VCU_MD_out_rdy_tmp		:	std_logic;
 	--------------------------------------------------------------------------
 	--------------------------------------------------------------------------

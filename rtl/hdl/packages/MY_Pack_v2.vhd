@@ -38,6 +38,7 @@ package MY_Pack_v2	IS
 	CONSTANT	P_OFM_Add_size					:	INTEGER	:=	8;
 				
 	CONSTANT	P_word_size						:	INTEGER	:=	16;
+	CONSTANT	P_MEMH_word_size				:	INTEGER	:=	128;
 				
 	CONSTANT	P_Pad_size						:	INTEGER	:=	2;
 	CONSTANT	P_kernel_size					:	INTEGER	:=	4;
@@ -232,10 +233,10 @@ package MY_Pack_v2	IS
 				Chan_Max						:	std_logic_vector(P_channel_size-1	DOWNTO	0);
 				--Rows_Max						:	std_logic_vector(P_Row_size-1		DOWNTO	0);
 				--Cntr_Max						:	std_logic_vector(P_in_cntr_size-1	DOWNTO	0);
-				--Bank_min						:	std_logic_vector(3	DOWNTO	0);
-				--Bank_max						:	std_logic_vector(3	DOWNTO	0);
-				--GBMs_Min						:	std_logic_vector(1	DOWNTO	0);
-				--GBMs_Max						:	std_logic_vector(1	DOWNTO	0);
+				--Bank_min						:	std_logic_vector(3					DOWNTO	0);
+				--Bank_max						:	std_logic_vector(3					DOWNTO	0);
+				--GBMs_Min						:	std_logic_vector(1					DOWNTO	0);
+				--GBMs_Max						:	std_logic_vector(1					DOWNTO	0);
 	END RECORD;
 	
 	
@@ -266,19 +267,19 @@ package MY_Pack_v2	IS
 					
 	TYPE		CU_Low_level_mem				IS	RECORD
 				Wadd							:	std_logic_vector(P_CU_add_size+4-1	DOWNTO	0);
-				Wdata							:	std_logic_vector(P_word_size-1		DOWNTO	0);
+				Wdata							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
 	END RECORD;				
 					
 					
 	TYPE		MB_Low_level_mem				IS	RECORD
 				Wadd							:	std_logic_vector(P_IFM_Add_size-1	DOWNTO	0);
-				Wdata							:	std_logic_vector(P_word_size-1		DOWNTO	0);
+				Wdata							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
 	END RECORD;				
 					
 					
 	TYPE		WB_Low_level_mem				IS	RECORD
 				Wadd							:	std_logic_vector(P_WFM_Add_size-1	DOWNTO	0);
-				Wdata							:	std_logic_vector(P_word_size-1		DOWNTO	0);
+				Wdata							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
 	END RECORD;	
 		
 		
@@ -366,6 +367,7 @@ package MY_Pack_v2	IS
 	TYPE		Unc_1D_P_Addr_array				IS	ARRAY (NATURAL RANGE <>)														OF	std_logic_vector(P_Phy_Add_size-1	DOWNTO	0);
 	TYPE		Unc_1D_P_Cont_array				IS	ARRAY (NATURAL RANGE <>)														OF	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO	0);
 	TYPE		Unc_1D_P_Data_array				IS	ARRAY (NATURAL RANGE <>)														OF	std_logic_vector(P_word_size-1		DOWNTO	0);
+	TYPE		Unc_1D_P_MEMD_array				IS	ARRAY (NATURAL RANGE <>)														OF	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
 	TYPE		Unc_1D_P_Kern_array				IS	ARRAY (NATURAL RANGE <>)														OF	std_logic_vector(P_kernel_size-1	DOWNTO	0);
 	TYPE		Unc_1D_3bit_array				IS	ARRAY (NATURAL RANGE <>)														OF	std_logic_vector(2					DOWNTO	0);
 	TYPE		Unc_1D_4bit_array				IS	ARRAY (NATURAL RANGE <>)														OF	std_logic_vector(3					DOWNTO	0);
@@ -378,6 +380,7 @@ package MY_Pack_v2	IS
 	TYPE		Unc_2D_P_Chan_array				IS	ARRAY (NATURAL RANGE <>, NATURAL RANGE <>)										OF	std_logic_vector(P_channel_size	-1	DOWNTO	0);
 	TYPE		Unc_2D_P_Cont_array				IS	ARRAY (NATURAL RANGE <>, NATURAL RANGE <>)										OF	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO	0);
 	TYPE		Unc_2D_P_Data_array				IS	ARRAY (NATURAL RANGE <>, NATURAL RANGE <>)										OF	std_logic_vector(P_word_size-1		DOWNTO	0);
+	TYPE		Unc_2D_P_MEMD_array				IS	ARRAY (NATURAL RANGE <>, NATURAL RANGE <>)										OF	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
 	
 	
 	TYPE		Unc_3D_array					IS	ARRAY (NATURAL RANGE <>, NATURAL RANGE <>, NATURAL RANGE <>)					OF	std_logic;
@@ -394,24 +397,25 @@ package MY_Pack_v2	IS
 	TYPE		std_logic_2X2					IS	ARRAY (1 TO 2, 1 TO 2) OF std_logic;
 	TYPE		std_logic_3X3					IS	ARRAY (1 TO 3, 1 TO 3) OF std_logic;
 	TYPE		std_logic_4X4					IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic;
-	TYPE		std_logic_4X4V2					IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(1				DOWNTO	0);
-	TYPE		std_logic_4X4V3					IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(2				DOWNTO	0);
-	TYPE		std_logic_4X4V4					IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(3				DOWNTO	0);
-	TYPE		std_logic_4X4VPAS				IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_Phy_Add_size-1	DOWNTO	0);
-	TYPE		std_logic_4X4VPCS				IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_Phy_Cnt_size-1	DOWNTO	0);
-	TYPE		std_logic_4X4VPDS				IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_word_size-1	DOWNTO	0);
-	TYPE		std_logic_4X4X3V4				IS	ARRAY (1 TO 4, 1 TO 4, 1 TO 3) OF std_logic_vector(3		DOWNTO	0);
+	TYPE		std_logic_4X4V2					IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(1					DOWNTO	0);
+	TYPE		std_logic_4X4V3					IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(2					DOWNTO	0);
+	TYPE		std_logic_4X4V4					IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(3					DOWNTO	0);
+	TYPE		std_logic_4X4VPAS				IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_Phy_Add_size-1		DOWNTO	0);
+	TYPE		std_logic_4X4VPCS				IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_Phy_Cnt_size-1		DOWNTO	0);
+	TYPE		std_logic_4X4VPDS				IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_word_size-1		DOWNTO	0);
+	TYPE		std_logic_4X4VPMS				IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+	TYPE		std_logic_4X4X3V4				IS	ARRAY (1 TO 4, 1 TO 4, 1 TO 3) OF std_logic_vector(3			DOWNTO	0);
 	TYPE		std_logic_5X5					IS	ARRAY (1 TO 5, 1 TO 5) OF std_logic;
 	TYPE		std_logic_5X5_0					IS	ARRAY (0 TO 4, 0 TO 4) OF std_logic;
-	TYPE		std_logic_5X5V2					IS	ARRAY (1 TO 5, 1 TO 5) OF std_logic_vector(1				DOWNTO	0);
+	TYPE		std_logic_5X5V2					IS	ARRAY (1 TO 5, 1 TO 5) OF std_logic_vector(1					DOWNTO	0);
 	TYPE		all_Max_vals					IS	ARRAY (1 TO 4, 1 TO 4) OF MAX_vals;
 	TYPE		inter_GBM_com_5X5				IS	ARRAY (0 TO 4, 0 TO 4) OF inter_GBM_com;
 	TYPE		inter_GBM_com_4X4				IS	ARRAY (1 TO 4, 1 TO 4) OF inter_GBM_com;
 				
-	--TYPE		ALL_OBM_DATA					IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_word_size-1	DOWNTO	0);
+	--TYPE		ALL_OBM_DATA					IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_word_size-1		DOWNTO	0);
 				
 				
-	TYPE		All_bank_data_type				IS	ARRAY (0 TO 15) OF std_logic_vector(P_word_size-1			DOWNTO	0);
+	TYPE		All_bank_data_type				IS	ARRAY (0 TO 15) OF std_logic_vector(P_word_size-1				DOWNTO	0);
 	TYPE		All_bank_1b_type				IS	ARRAY (0 TO 15) OF std_logic;
 					
 	TYPE		G_bank_data_type				IS	ARRAY (1 TO 4) OF All_bank_data_type;
@@ -426,12 +430,12 @@ package MY_Pack_v2	IS
 					
 	TYPE		std_logic_4X4of3X3				IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_3X3;
 					
-	TYPE		PEs_OFM_add_4X4					IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_OFM_Add_size-1	DOWNTO	0);
-	TYPE		PEs_OFM_data_4X4				IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_word_size-1	DOWNTO	0);
+	TYPE		PEs_OFM_add_4X4					IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_OFM_Add_size-1		DOWNTO	0);
+	TYPE		PEs_OFM_data_4X4				IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
 	
 	
-	TYPE		Kern_MAX_4X4					IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_kernel_size-1	DOWNTO	0);
-	TYPE		Colm_MAX_4X4					IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_column_size-1	DOWNTO	0);
+	TYPE		Kern_MAX_4X4					IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_kernel_size-1		DOWNTO	0);
+	TYPE		Colm_MAX_4X4					IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic_vector(P_column_size-1		DOWNTO	0);
 	TYPE		OP_mode_4X4						IS	ARRAY (1 TO 4, 1 TO 4) OF std_logic;
 	
 	TYPE		all_configs_type				IS	RECORD
@@ -454,6 +458,7 @@ package MY_Pack_v2	IS
 	TYPE		Plane_std_logic_4X4VPAS			IS	ARRAY	(P_Number_of_Planes-1	DOWNTO	0)	OF	std_logic_4X4VPAS;
 	TYPE		Plane_std_logic_4X4VPCS			IS	ARRAY	(P_Number_of_Planes-1	DOWNTO	0)	OF	std_logic_4X4VPCS;
 	TYPE		Plane_std_logic_4X4VPDS			IS	ARRAY	(P_Number_of_Planes-1	DOWNTO	0)	OF	std_logic_4X4VPDS;
+	TYPE		Plane_std_logic_4X4VPMS			IS	ARRAY	(P_Number_of_Planes-1	DOWNTO	0)	OF	std_logic_4X4VPMS;
 	
 	TYPE		PLN_INT							IS	ARRAY	(P_Number_of_Planes-1	DOWNTO	0)	OF	INTEGER;
 	
@@ -461,11 +466,13 @@ package MY_Pack_v2	IS
 	TYPE		Plane_std_logic_vector_Addr		IS	ARRAY	(P_Number_of_Planes-1	DOWNTO	0)	OF	std_logic_vector(P_Phy_Add_size-1	DOWNTO	0);
 	TYPE		Plane_std_logic_vector_Cont		IS	ARRAY	(P_Number_of_Planes-1	DOWNTO	0)	OF	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO	0);
 	TYPE		Plane_std_logic_vector_Data		IS	ARRAY	(P_Number_of_Planes-1	DOWNTO	0)	OF	std_logic_vector(P_word_size-1		DOWNTO	0);
+	TYPE		Plane_std_logic_vector_MEMD		IS	ARRAY	(P_Number_of_Planes-1	DOWNTO	0)	OF	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
 	
 	TYPE		Arr_4X4_Plane_sl				IS	ARRAY	(1 TO 4, 1 TO 4) 					OF	Plane_std_logic;
 	TYPE		Arr_4X4_Plane_slv_Addr			IS	ARRAY	(1 TO 4, 1 TO 4) 					OF	Plane_std_logic_vector_Addr;
 	TYPE		Arr_4X4_Plane_slv_Cont			IS	ARRAY	(1 TO 4, 1 TO 4) 					OF	Plane_std_logic_vector_Cont;
 	TYPE		Arr_4X4_Plane_slv_Data			IS	ARRAY	(1 TO 4, 1 TO 4) 					OF	Plane_std_logic_vector_Data;
+	TYPE		Arr_4X4_Plane_slv_MEMD			IS	ARRAY	(1 TO 4, 1 TO 4) 					OF	Plane_std_logic_vector_MEMD;
 	
 
 	

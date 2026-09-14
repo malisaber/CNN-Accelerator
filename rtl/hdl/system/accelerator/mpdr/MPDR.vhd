@@ -33,9 +33,9 @@ entity MPDR is
 		LL_write				:	OUT	std_logic;
 		LL_add					:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LL_cnt					:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
-		LL_data_in				:	IN	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LL_data_in				:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LL_data_rdy				:	IN	std_logic;
-		LL_data_out				:	OUT	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LL_data_out				:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LL_data_wen				:	OUT	std_logic);
 end MPDR;
 
@@ -60,8 +60,8 @@ architecture Behavioral of MPDR is
 		--	TO LMN		
 		LL_add					:	OUT	std_logic_vector(P_USA_Add_size-1	DOWNTO 0);
 		LL_cnt					:	OUT	std_logic_vector(P_USA_Cnt_size-1	DOWNTO 0);
-		LL_data_in				:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
-		LL_data_out				:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		LL_data_in				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		LL_data_out				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		--	Controller
 		init					:	IN	std_logic;
 		BA_wen					:	IN	std_logic;

@@ -28,7 +28,10 @@ entity PEs_v2 is
 end PEs_v2;
 
 architecture Behavioral of PEs_v2 is
-	
+	------------------------------------------------------------------------
+	------------------------------------------------------------------------
+	--	COMPONENTS
+	------------------------------------------------------------------------
 	COMPONENT	PE_slice
 	GENERIC(
 		ifm_wfm							:	INTEGER	:=	0;
@@ -44,15 +47,19 @@ architecture Behavioral of PEs_v2 is
 		PEs_Do							:	OUT	PE_IFM_data;
 		WGT_wen							:	IN	std_logic_3X3;
 		WGT_Data						:	IN	WB_Low_level_mem;
-		OFM_add							:	IN	std_logic_vector(P_OFM_Add_size-1 DOWNTO 0);
-		OFM_data						:	OUT	std_logic_vector(P_word_size-1 DOWNTO 0);
+		OFM_add							:	IN	std_logic_vector(P_OFM_Add_size-1	DOWNTO 0);
+		OFM_data						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		pipo_ready						:	OUT	std_logic;
 		SA_Start						:	OUT	std_logic;
 		SA_ACK							:	IN	std_logic);
 	END COMPONENT;
-	
+	------------------------------------------------------------------------
+	------------------------------------------------------------------------
 begin
-	
+	------------------------------------------------------------------------
+	------------------------------------------------------------------------
+	--	INSTANCES
+	------------------------------------------------------------------------
 	Row_PEs_Gen							:	FOR r IN 1 TO 4 GENERATE
 		Col_PEs_Gen						:	FOR c IN 1 TO 4 GENERATE
 			
@@ -79,7 +86,7 @@ begin
 			
 		END GENERATE;
 	END GENERATE;
-	
-	
+	------------------------------------------------------------------------
+	------------------------------------------------------------------------
 end Behavioral;
 

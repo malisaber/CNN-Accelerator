@@ -40,7 +40,8 @@ To Do List:
 ┃╳│	33	│	Hardware ->	Single path for Data out and Data in												│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	34	│	Hardware ->	Wide memory bandwidth																│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	35	│	Hardware -> donsidering increasing the Kern, Colm, Chan sizes									│ ☐	│	VERY HIGH		│					│╳┃
-┃╳│		│																									│	│					│					│╳┃
+┃╳│	36	│	Hardware ->	Removing the local memory node's memories											│ ☐	│	VERY HIGH		│					│╳┃
+┃╳│	37	│	Hardware ->	separate clock domain for memory hierarchy											│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│		│																									│	│					│					│╳┃
 ┃╳│		│																									│	│					│					│╳┃
 ┃╳│		│																									│	│					│					│╳┃

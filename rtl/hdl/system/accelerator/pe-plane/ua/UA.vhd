@@ -43,9 +43,9 @@ entity UA is
 		LL_write		:	OUT	std_logic;
 		LL_add			:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LL_cnt			:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
-		LL_data_in		:	IN	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LL_data_in		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LL_data_rdy		:	IN	std_logic;
-		LL_data_out		:	OUT	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LL_data_out		:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LL_data_wen		:	OUT	std_logic;
 		
 		
@@ -118,7 +118,7 @@ architecture Behavioral of UA is
 		Count_Wen		:	IN	std_logic;
 		IntVal_Wen		:	IN	std_logic;
 		--		Low Level
-		LL_data_in		:	IN	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LL_data_in		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LL_add			:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LL_cnt			:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
 		--		TO PEs

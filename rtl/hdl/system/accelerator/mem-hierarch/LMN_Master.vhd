@@ -16,9 +16,9 @@ entity LMN_Master is
 		BUS_write		:	OUT	std_logic;
 		BUS_Add			:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		BUS_cnt			:	OUT	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		BUS_MD_in		:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		BUS_MD_in		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_MD_in_rdy	:	IN	std_logic;
-		BUS_MD_out		:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		BUS_MD_out		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_MD_out_rdy	:	OUT	std_logic;
 		
 		--	Native side
@@ -30,9 +30,9 @@ entity LMN_Master is
 		NAT_write		:	IN	std_logic;
 		NAT_Add			:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		NAT_Cnt			:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		NAT_data_out	:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		NAT_data_out	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		NAT_data_rdy	:	OUT	std_logic;
-		NAT_data_in		:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		NAT_data_in		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		NAT_data_wen	:	IN	std_logic);
 end LMN_Master;
 

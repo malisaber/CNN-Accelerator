@@ -32,9 +32,9 @@ entity SA is
 		LMN_write		:	OUT	std_logic;
 		LMN_add			:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LMN_cnt			:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
-		LMN_data_in		:	IN	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LMN_data_in		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LMN_data_rdy	:	IN	std_logic;
-		LMN_data_out	:	OUT	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LMN_data_out	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LMN_data_wen	:	OUT	std_logic;
 		--	Config
 		CNF_MAX_Kern	:	IN	std_logic_vector(P_kernel_size-1		DOWNTO 0);
@@ -51,7 +51,7 @@ entity SA is
 		TOP_Bias_Wen	:	IN	std_logic;
 		--	Output Buffer
 		------	Data, Address
-		OBM_DATA		:	IN	std_logic_vector(P_word_size-1			DOWNTO 0);
+		OBM_DATA		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		OBM_ADD			:	OUT	std_logic_vector(P_OFM_Add_size-1		DOWNTO 0));
 end SA;
 
@@ -78,12 +78,12 @@ architecture Behavioral of SA is
 		--	TO LMN
 		LMN_add			:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LMN_cnt			:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
-		LMN_data_in		:	IN	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LMN_data_in		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LMN_data_rdy	:	IN	std_logic;
-		LMN_data_out	:	OUT	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LMN_data_out	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		--	Output Buffer
 		------	Data, Address
-		OBM_DATA		:	IN	std_logic_vector(P_word_size-1			DOWNTO 0);
+		OBM_DATA		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		OBM_ADD			:	OUT	std_logic_vector(P_OFM_Add_size-1		DOWNTO 0);
 		--	Controller 
 		------	input

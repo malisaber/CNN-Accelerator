@@ -21,9 +21,9 @@ entity LMN is
 		NAT_UPA_write					:	IN	Plane_std_logic;
 		NAT_UPA_Add						:	IN	Plane_std_logic_vector_Addr;
 		NAT_UPA_Cnt						:	IN	Plane_std_logic_vector_Cont;
-		NAT_UPA_data_out				:	OUT	Plane_std_logic_vector_Data;
+		NAT_UPA_data_out				:	OUT	Plane_std_logic_vector_MEMD;
 		NAT_UPA_data_rdy				:	OUT	Plane_std_logic;
-		NAT_UPA_data_in					:	IN	Plane_std_logic_vector_Data;
+		NAT_UPA_data_in					:	IN	Plane_std_logic_vector_MEMD;
 		NAT_UPA_data_wen				:	IN	Plane_std_logic;
 		--	PE's	Store	Agent	Native Side
 		NAT_STA_ready					:	OUT	Plane_std_logic;
@@ -34,9 +34,9 @@ entity LMN is
 		NAT_STA_write					:	IN	Plane_std_logic;
 		NAT_STA_Add						:	IN	Plane_std_logic_vector_Addr;
 		NAT_STA_Cnt						:	IN	Plane_std_logic_vector_Cont;
-		NAT_STA_data_out				:	OUT	Plane_std_logic_vector_Data;
+		NAT_STA_data_out				:	OUT	Plane_std_logic_vector_MEMD;
 		NAT_STA_data_rdy				:	OUT	Plane_std_logic;
-		NAT_STA_data_in					:	IN	Plane_std_logic_vector_Data;
+		NAT_STA_data_in					:	IN	Plane_std_logic_vector_MEMD;
 		NAT_STA_data_wen				:	IN	Plane_std_logic;
 		--	MPE		Native Side
 		NAT_MPEU_ready					:	OUT	std_logic;
@@ -45,11 +45,11 @@ entity LMN is
 		NAT_MPEU_ack					:	OUT	std_logic;
 		NAT_MPEU_read					:	IN	std_logic;
 		NAT_MPEU_write					:	IN	std_logic;
-		NAT_MPEU_Add					:	IN	std_logic_vector(P_Phy_Add_size-1 DOWNTO 0);
-		NAT_MPEU_Cnt					:	IN	std_logic_vector(P_Phy_Cnt_size-1 DOWNTO 0);
-		NAT_MPEU_data_out				:	OUT	std_logic_vector(P_word_size-1   DOWNTO 0);
+		NAT_MPEU_Add					:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
+		NAT_MPEU_Cnt					:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
+		NAT_MPEU_data_out				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		NAT_MPEU_data_rdy				:	OUT	std_logic;
-		NAT_MPEU_data_in				:	IN	std_logic_vector(P_word_size-1   DOWNTO 0);
+		NAT_MPEU_data_in				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		NAT_MPEU_data_wen				:	IN	std_logic;
 	
 		--	OUT GATE	To	VC	(Master IN top Level)
@@ -61,9 +61,9 @@ entity LMN is
 		OGM_2VCU_write					:	OUT	std_logic;
 		OGM_2VCU_Add					:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		OGM_2VCU_Cnt					:	OUT	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		OGM_2VCU_MD_in					:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		OGM_2VCU_MD_in					:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2VCU_MD_in_rdy				:	IN	std_logic;
-		OGM_2VCU_MD_out					:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		OGM_2VCU_MD_out					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2VCU_MD_out_rdy				:	OUT	std_logic;
 		--	OUT GATE	To	GMN	(Master IN top Level)
 		OGM_2GMN_req					:	OUT	std_logic;
@@ -74,9 +74,9 @@ entity LMN is
 		OGM_2GMN_write					:	OUT	std_logic;
 		OGM_2GMN_Add					:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		OGM_2GMN_Cnt					:	OUT	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		OGM_2GMN_MD_in					:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		OGM_2GMN_MD_in					:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2GMN_MD_in_rdy				:	IN	std_logic;
-		OGM_2GMN_MD_out					:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		OGM_2GMN_MD_out					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2GMN_MD_out_rdy				:	OUT	std_logic;
 		--	IN GATE		TO	GMN	(Slave IN top Level)
 		IGM_2GMN_CS						:	IN	std_logic;
@@ -86,9 +86,9 @@ entity LMN is
 		IGM_2GMN_write					:	IN	std_logic;
 		IGM_2GMN_Add					:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		IGM_2GMN_Cnt					:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		IGM_2GMN_SD_out					:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		IGM_2GMN_SD_out					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		IGM_2GMN_SD_out_rdy				:	OUT	std_logic;
-		IGM_2GMN_SD_in					:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		IGM_2GMN_SD_in					:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		IGM_2GMN_SD_in_rdy				:	IN	std_logic;
 		--	DMA	Transaction Port
 		TR_start						:	IN	std_logic;
@@ -118,9 +118,9 @@ architecture Behavioral of LMN is
 		BUS_write						:	OUT	std_logic;
 		BUS_Add							:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		BUS_Cnt							:	OUT	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		BUS_MD_in						:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		BUS_MD_in						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_MD_in_rdy					:	IN	std_logic;
-		BUS_MD_out						:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		BUS_MD_out						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_MD_out_rdy					:	OUT	std_logic;
 		--	Native side		
 		NAT_ready						:	OUT	std_logic;
@@ -131,9 +131,9 @@ architecture Behavioral of LMN is
 		NAT_write						:	IN	std_logic;
 		NAT_Add							:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		NAT_Cnt							:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		NAT_data_out					:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		NAT_data_out					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		NAT_data_rdy					:	OUT	std_logic;
-		NAT_data_in						:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		NAT_data_in						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		NAT_data_wen					:	IN	std_logic);
 	END COMPONENT;
 	--------------------------------------------------------------------------------------
@@ -148,32 +148,32 @@ architecture Behavioral of LMN is
 		BUS_wait						:	OUT	std_logic;
 		BUS_read						:	IN	std_logic;
 		BUS_write						:	IN	std_logic;
-		BUS_Add							:	IN	std_logic_vector(P_Phy_Add_size-1 DOWNTO 0);
-		BUS_Cnt							:	IN	std_logic_vector(P_Phy_Cnt_size-1 DOWNTO 0);
-		BUS_SD_in						:	IN	std_logic_vector(P_word_size-1 DOWNTO 0);
+		BUS_Add							:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
+		BUS_Cnt							:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
+		BUS_SD_in						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_SD_in_rdy					:	IN	std_logic;
-		BUS_SD_out						:	OUT	std_logic_vector(P_word_size-1 DOWNTO 0);
+		BUS_SD_out						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_SD_out_rdy					:	OUT	std_logic;
 		MEM_Add							:	OUT	std_logic_vector(integer(ceil(log2(real(mem_depth))))-1 DOWNTO 0);
 		MEM_wen							:	OUT	std_logic;
-		MEM_Din							:	IN	std_logic_vector(P_word_size-1 DOWNTO 0);
-		MEM_Dout						:	OUT	std_logic_vector(P_word_size-1 DOWNTO 0));
+		MEM_Din							:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0));
 	END COMPONENT;
 	--------------------------------------------------------------------------------------
 	COMPONENT	LMN_memory_2_P
 	GENERIC(
-		depth							:	INTEGER	:=	1024;
-		size							:	INTEGER	:=	P_word_size);
+		width							:	INTEGER	:=	10;
+		size							:	INTEGER	:=	P_MEMH_word_size);
 	PORT(		
 		clk								:	IN	std_logic;
-		MEM_1_Add						:	IN	std_logic_vector(integer(ceil(log2(real(depth))))-1 DOWNTO 0);
+		MEM_1_Add						:	IN	std_logic_vector(width-1	DOWNTO 0);
 		MEM_1_wen						:	IN	std_logic;
-		MEM_1_Dout						:	OUT	std_logic_vector(size-1 DOWNTO 0);
-		MEM_1_Din						:	IN	std_logic_vector(size-1 DOWNTO 0);
-		MEM_2_Add						:	IN	std_logic_vector(integer(ceil(log2(real(depth))))-1 DOWNTO 0);
+		MEM_1_Dout						:	OUT	std_logic_vector(size-1		DOWNTO 0);
+		MEM_1_Din						:	IN	std_logic_vector(size-1		DOWNTO 0);
+		MEM_2_Add						:	IN	std_logic_vector(width-1	DOWNTO 0);
 		MEM_2_wen						:	IN	std_logic;
-		MEM_2_Dout						:	OUT	std_logic_vector(size-1 DOWNTO 0);
-		MEM_2_Din						:	IN	std_logic_vector(size-1 DOWNTO 0));
+		MEM_2_Dout						:	OUT	std_logic_vector(size-1		DOWNTO 0);
+		MEM_2_Din						:	IN	std_logic_vector(size-1		DOWNTO 0));
 	END COMPONENT;
 	--------------------------------------------------------------------------------------
 	COMPONENT	LMN_Gate
@@ -186,11 +186,11 @@ architecture Behavioral of LMN is
 		SBUS_wait						:	OUT	std_logic;
 		SBUS_read						:	IN	std_logic;
 		SBUS_write						:	IN	std_logic;
-		SBUS_Add						:	IN	std_logic_vector(P_Phy_Add_size-1 DOWNTO 0);
-		SBUS_Cnt						:	IN	std_logic_vector(P_Phy_Cnt_size-1 DOWNTO 0);
-		SBUS_SD_out						:	OUT	std_logic_vector(P_word_size-1 DOWNTO 0);
+		SBUS_Add						:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
+		SBUS_Cnt						:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
+		SBUS_SD_out						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		SBUS_SD_out_rdy					:	OUT	std_logic;
-		SBUS_SD_in						:	IN	std_logic_vector(P_word_size-1 DOWNTO 0);
+		SBUS_SD_in						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		SBUS_SD_in_rdy					:	IN	std_logic;
 		--	Master BUS Side	(global)
 		MBUS_req						:	OUT	std_logic;
@@ -199,11 +199,11 @@ architecture Behavioral of LMN is
 		MBUS_wait						:	IN	std_logic;
 		MBUS_read						:	OUT	std_logic;
 		MBUS_write						:	OUT	std_logic;
-		MBUS_Add						:	OUT	std_logic_vector(P_Phy_Add_size-1 DOWNTO 0);
-		MBUS_Cnt						:	OUT	std_logic_vector(P_Phy_Cnt_size-1 DOWNTO 0);
-		MBUS_MD_in						:	IN	std_logic_vector(P_word_size-1 DOWNTO 0);
+		MBUS_Add						:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
+		MBUS_Cnt						:	OUT	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
+		MBUS_MD_in						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MBUS_MD_in_rdy					:	IN	std_logic;
-		MBUS_MD_out						:	OUT	std_logic_vector(P_word_size-1 DOWNTO 0);
+		MBUS_MD_out						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MBUS_MD_out_rdy					:	OUT	std_logic);
 	END COMPONENT;
 	--------------------------------------------------------------------------------------
@@ -240,11 +240,11 @@ architecture Behavioral of LMN is
 		MR_wait							:	IN	std_logic;
 		MR_read							:	OUT	std_logic;
 		MR_write						:	OUT	std_logic;
-		MR_Add							:	OUT	std_logic_vector(P_Phy_Add_size-1 DOWNTO 0);
-		MR_Cnt							:	OUT	std_logic_vector(P_Phy_Cnt_size-1 DOWNTO 0);
-		MR_Din							:	IN	std_logic_vector(P_word_size-1 DOWNTO 0);
+		MR_Add							:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
+		MR_Cnt							:	OUT	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
+		MR_Din							:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MR_Din_rdy						:	IN	std_logic;
-		MR_Dout							:	OUT	std_logic_vector(P_word_size-1 DOWNTO 0);
+		MR_Dout							:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MR_Dout_rdy						:	OUT	std_logic;
 		--	Master Port (write)
 		MW_req							:	OUT	std_logic;
@@ -253,11 +253,11 @@ architecture Behavioral of LMN is
 		MW_wait							:	IN	std_logic;
 		MW_read							:	OUT	std_logic;
 		MW_write						:	OUT	std_logic;
-		MW_Add							:	OUT	std_logic_vector(P_Phy_Add_size-1 DOWNTO 0);
-		MW_Cnt							:	OUT	std_logic_vector(P_Phy_Cnt_size-1 DOWNTO 0);
-		MW_Din							:	IN	std_logic_vector(P_word_size-1 DOWNTO 0);
+		MW_Add							:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
+		MW_Cnt							:	OUT	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
+		MW_Din							:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MW_Din_rdy						:	IN	std_logic;
-		MW_Dout							:	OUT	std_logic_vector(P_word_size-1 DOWNTO 0);
+		MW_Dout							:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MW_Dout_rdy						:	OUT	std_logic;
 		--	Transaction	req
 		TR_start						:	IN	std_logic;
@@ -300,12 +300,12 @@ architecture Behavioral of LMN is
 	--------------------------------------------------------------------------------------
 	SIGNAL	MEM_P0_Add					:	std_logic_vector	(P_LMN_Mem_Add_width-1			DOWNTO 0);
 	SIGNAL	MEM_P0_wen					:	std_logic;		
-	SIGNAL	MEM_P0_Din					:	std_logic_vector	(P_word_size-1					DOWNTO 0);
-	SIGNAL	MEM_P0_Dout					:	std_logic_vector	(P_word_size-1					DOWNTO 0);
+	SIGNAL	MEM_P0_Din					:	std_logic_vector	(P_MEMH_word_size-1				DOWNTO 0);
+	SIGNAL	MEM_P0_Dout					:	std_logic_vector	(P_MEMH_word_size-1				DOWNTO 0);
 	SIGNAL	MEM_P1_Add					:	std_logic_vector	(P_LMN_Mem_Add_width-1			DOWNTO 0);
 	SIGNAL	MEM_P1_wen					:	std_logic;	
-	SIGNAL	MEM_P1_Din					:	std_logic_vector	(P_word_size-1					DOWNTO 0);
-	SIGNAL	MEM_P1_Dout					:	std_logic_vector	(P_word_size-1					DOWNTO 0);
+	SIGNAL	MEM_P1_Din					:	std_logic_vector	(P_MEMH_word_size-1				DOWNTO 0);
+	SIGNAL	MEM_P1_Dout					:	std_logic_vector	(P_MEMH_word_size-1				DOWNTO 0);
 	--------------------------------------------------------------------------------------
 	SIGNAL	Arb_M_MSM					:	Unc_2D_array		(NOM-1	DOWNTO 0,	SM_size-1	DOWNTO 0);
 	SIGNAL	Arb_S_SSM					:	Unc_2D_array		(NOS-1	DOWNTO 0,	SM_size-1	DOWNTO 0);
@@ -541,7 +541,7 @@ begin
 	--------------------------------------------------------------------------------------
 	Mem_Port_0_IF						:	LMN_Mem_IF
 	GENERIC	MAP(
-		mem_depth						=>	2**P_LMN_Mem_Add_width)
+		mem_depth						=>	P_LMN_Mem_Add_width)
 	PORT	MAP(
 		clk								=>	clk,
 		rst								=>	rst,
@@ -589,8 +589,8 @@ begin
 	--------------------------------------------------------------------------------------
 	MEMORY								:	LMN_memory_2_P
 	GENERIC	MAP(
-		depth							=>	2**P_LMN_Mem_Add_width,
-		size							=>	P_word_size)
+		width							=>	P_LMN_Mem_Add_width,
+		size							=>	P_MEMH_word_size)
 	PORT	MAP(	
 		clk								=>	clk,
 		MEM_1_Add						=>	MEM_P0_Add,

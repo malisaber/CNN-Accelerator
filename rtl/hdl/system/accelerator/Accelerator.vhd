@@ -89,9 +89,9 @@ entity Accelerator is
 		OGM_2VCU_write					:	OUT	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_Add					:	OUT	Unc_2D_P_Addr_array	(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_Cnt					:	OUT	Unc_2D_P_Cont_array	(3	DOWNTO	0,	3	DOWNTO 0);
-		OGM_2VCU_MD_in					:	IN	Unc_2D_P_Data_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_in					:	IN	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_MD_in_rdy				:	IN	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0);
-		OGM_2VCU_MD_out					:	OUT	Unc_2D_P_Data_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_out					:	OUT	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_MD_out_rdy				:	OUT	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0));
 end Accelerator;
  
@@ -154,9 +154,9 @@ architecture Behavioral of Accelerator is
 		NAT_LMN_UPA_write				:	OUT	std_logic_4X4;
 		NAT_LMN_UPA_add					:	OUT	std_logic_4X4VPAS;
 		NAT_LMN_UPA_cnt					:	OUT	std_logic_4X4VPCS;
-		NAT_LMN_UPA_data_in				:	IN	std_logic_4X4VPDS;
+		NAT_LMN_UPA_data_in				:	IN	std_logic_4X4VPMS;
 		NAT_LMN_UPA_data_rdy			:	IN	std_logic_4X4;
-		NAT_LMN_UPA_data_out			:	OUT	std_logic_4X4VPDS;
+		NAT_LMN_UPA_data_out			:	OUT	std_logic_4X4VPMS;
 		NAT_LMN_UPA_data_wen			:	OUT	std_logic_4X4;
 		------	Store	Agent
 		NAT_LMN_STA_wait				:	IN	std_logic_4X4;
@@ -166,9 +166,9 @@ architecture Behavioral of Accelerator is
 		NAT_LMN_STA_write				:	OUT	std_logic_4X4;
 		NAT_LMN_STA_add					:	OUT	std_logic_4X4VPAS;
 		NAT_LMN_STA_cnt					:	OUT	std_logic_4X4VPCS;
-		NAT_LMN_STA_data_in				:	IN	std_logic_4X4VPDS;
+		NAT_LMN_STA_data_in				:	IN	std_logic_4X4VPMS;
 		NAT_LMN_STA_data_rdy			:	IN	std_logic_4X4;
-		NAT_LMN_STA_data_out			:	OUT	std_logic_4X4VPDS;
+		NAT_LMN_STA_data_out			:	OUT	std_logic_4X4VPMS;
 		NAT_LMN_STA_data_wen			:	OUT	std_logic_4X4);
 	END COMPONENT;
 	------------------------------------------------------------------------
@@ -189,9 +189,9 @@ architecture Behavioral of Accelerator is
 		NAT_UPA_write					:	IN	Plane_std_logic;
 		NAT_UPA_Add						:	IN	Plane_std_logic_vector_Addr;
 		NAT_UPA_Cnt						:	IN	Plane_std_logic_vector_Cont;
-		NAT_UPA_data_out				:	OUT	Plane_std_logic_vector_Data;
+		NAT_UPA_data_out				:	OUT	Plane_std_logic_vector_MEMD;
 		NAT_UPA_data_rdy				:	OUT	Plane_std_logic;
-		NAT_UPA_data_in					:	IN	Plane_std_logic_vector_Data;
+		NAT_UPA_data_in					:	IN	Plane_std_logic_vector_MEMD;
 		NAT_UPA_data_wen				:	IN	Plane_std_logic;
 		--	PE's	Store	Agent	Native Side
 		NAT_STA_ready					:	OUT	Plane_std_logic;
@@ -202,9 +202,9 @@ architecture Behavioral of Accelerator is
 		NAT_STA_write					:	IN	Plane_std_logic;
 		NAT_STA_Add						:	IN	Plane_std_logic_vector_Addr;
 		NAT_STA_Cnt						:	IN	Plane_std_logic_vector_Cont;
-		NAT_STA_data_out				:	OUT	Plane_std_logic_vector_Data;
+		NAT_STA_data_out				:	OUT	Plane_std_logic_vector_MEMD;
 		NAT_STA_data_rdy				:	OUT	Plane_std_logic;
-		NAT_STA_data_in					:	IN	Plane_std_logic_vector_Data;
+		NAT_STA_data_in					:	IN	Plane_std_logic_vector_MEMD;
 		NAT_STA_data_wen				:	IN	Plane_std_logic;
 		--	MPE		Native Side		
 		NAT_MPEU_ready					:	OUT	std_logic;
@@ -213,11 +213,11 @@ architecture Behavioral of Accelerator is
 		NAT_MPEU_ack					:	OUT	std_logic;
 		NAT_MPEU_read					:	IN	std_logic;
 		NAT_MPEU_write					:	IN	std_logic;
-		NAT_MPEU_Add					:	IN	std_logic_vector(P_Phy_Add_size-1 DOWNTO 0);
-		NAT_MPEU_Cnt					:	IN	std_logic_vector(P_Phy_Cnt_size-1 DOWNTO 0);
-		NAT_MPEU_data_out				:	OUT	std_logic_vector(P_word_size-1   DOWNTO 0);
+		NAT_MPEU_Add					:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
+		NAT_MPEU_Cnt					:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
+		NAT_MPEU_data_out				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		NAT_MPEU_data_rdy				:	OUT	std_logic;
-		NAT_MPEU_data_in				:	IN	std_logic_vector(P_word_size-1   DOWNTO 0);
+		NAT_MPEU_data_in				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		NAT_MPEU_data_wen				:	IN	std_logic;
 		--	OUT GATE	To	VC	(Master IN top Level)
 		OGM_2VCU_req					:	OUT	std_logic;
@@ -228,9 +228,9 @@ architecture Behavioral of Accelerator is
 		OGM_2VCU_write					:	OUT	std_logic;
 		OGM_2VCU_Add					:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		OGM_2VCU_Cnt					:	OUT	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		OGM_2VCU_MD_in					:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		OGM_2VCU_MD_in					:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2VCU_MD_in_rdy				:	IN	std_logic;
-		OGM_2VCU_MD_out					:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		OGM_2VCU_MD_out					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2VCU_MD_out_rdy				:	OUT	std_logic;
 		--	OUT GATE	To	GMN	(Master IN top Level)
 		OGM_2GMN_req					:	OUT	std_logic;
@@ -241,9 +241,9 @@ architecture Behavioral of Accelerator is
 		OGM_2GMN_write					:	OUT	std_logic;
 		OGM_2GMN_Add					:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		OGM_2GMN_Cnt					:	OUT	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		OGM_2GMN_MD_in					:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		OGM_2GMN_MD_in					:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2GMN_MD_in_rdy				:	IN	std_logic;
-		OGM_2GMN_MD_out					:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		OGM_2GMN_MD_out					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2GMN_MD_out_rdy				:	OUT	std_logic;
 		--	IN GATE		TO	GMN	(Slave IN top Level)
 		IGM_2GMN_CS						:	IN	std_logic;
@@ -253,9 +253,9 @@ architecture Behavioral of Accelerator is
 		IGM_2GMN_write					:	IN	std_logic;
 		IGM_2GMN_Add					:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		IGM_2GMN_Cnt					:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		IGM_2GMN_SD_out					:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		IGM_2GMN_SD_out					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		IGM_2GMN_SD_out_rdy				:	OUT	std_logic;
-		IGM_2GMN_SD_in					:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		IGM_2GMN_SD_in					:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		IGM_2GMN_SD_in_rdy				:	IN	std_logic;
 		--	DMA	Transaction Port
 		TR_start						:	IN	std_logic;
@@ -279,9 +279,9 @@ architecture Behavioral of Accelerator is
 		GMN_S_write						:	OUT	Unc_1D_array			(15 DOWNTO 0);
 		GMN_S_Add						:	OUT	Unc_1D_P_Addr_array		(15 DOWNTO 0);
 		GMN_S_Cnt						:	OUT	Unc_1D_P_Cont_array		(15 DOWNTO 0);
-		GMN_S_Dout						:	OUT	Unc_1D_P_Data_array		(15 DOWNTO 0);
+		GMN_S_Dout						:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
 		GMN_S_Dout_rdy					:	OUT	Unc_1D_array			(15 DOWNTO 0);
-		GMN_S_Din						:	IN	Unc_1D_P_Data_array		(15 DOWNTO 0);
+		GMN_S_Din						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
 		GMN_S_Din_rdy					:	IN	Unc_1D_array			(15 DOWNTO 0);
 		--	LMN	Out Gates' Master
 		GMN_M_req						:	IN	Unc_1D_array			(15 DOWNTO 0);
@@ -292,9 +292,9 @@ architecture Behavioral of Accelerator is
 		GMN_M_write						:	IN	Unc_1D_array			(15 DOWNTO 0);
 		GMN_M_Add						:	IN	Unc_1D_P_Addr_array		(15 DOWNTO 0);
 		GMN_M_Cnt						:	IN	Unc_1D_P_Cont_array		(15 DOWNTO 0);
-		GMN_M_Din						:	IN	Unc_1D_P_Data_array		(15 DOWNTO 0);
+		GMN_M_Din						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
 		GMN_M_Din_rdy					:	IN	Unc_1D_array			(15 DOWNTO 0);
-		GMN_M_Dout						:	OUT	Unc_1D_P_Data_array		(15 DOWNTO 0);
+		GMN_M_Dout						:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
 		GMN_M_Dout_rdy					:	OUT	Unc_1D_array			(15 DOWNTO 0));
 	END	COMPONENT;
 	------------------------------------------------------------------------
@@ -324,9 +324,9 @@ architecture Behavioral of Accelerator is
 		LL_write						:	OUT	std_logic;
 		LL_add							:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LL_cnt							:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
-		LL_data_in						:	IN	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LL_data_in						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LL_data_rdy						:	IN	std_logic;
-		LL_data_out						:	OUT	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LL_data_out						:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LL_data_wen						:	OUT	std_logic);
 	END COMPONENT;
 	------------------------------------------------------------------------
@@ -341,9 +341,9 @@ architecture Behavioral of Accelerator is
 	SIGNAL	SIG_PEP_UPA_write			:	Plane_std_logic_4X4;
 	SIGNAL	SIG_PEP_UPA_add				:	Plane_std_logic_4X4VPAS;
 	SIGNAL	SIG_PEP_UPA_cnt				:	Plane_std_logic_4X4VPCS;
-	SIGNAL	SIG_PEP_UPA_data_in			:	Plane_std_logic_4X4VPDS;
+	SIGNAL	SIG_PEP_UPA_data_in			:	Plane_std_logic_4X4VPMS;
 	SIGNAL	SIG_PEP_UPA_data_rdy		:	Plane_std_logic_4X4;
-	SIGNAL	SIG_PEP_UPA_data_out		:	Plane_std_logic_4X4VPDS;
+	SIGNAL	SIG_PEP_UPA_data_out		:	Plane_std_logic_4X4VPMS;
 	SIGNAL	SIG_PEP_UPA_data_wen		:	Plane_std_logic_4X4;
 	SIGNAL	SIG_PEP_STA_wait			:	Plane_std_logic_4X4;
 	SIGNAL	SIG_PEP_STA_push			:	Plane_std_logic_4X4;
@@ -352,9 +352,9 @@ architecture Behavioral of Accelerator is
 	SIGNAL	SIG_PEP_STA_write			:	Plane_std_logic_4X4;
 	SIGNAL	SIG_PEP_STA_add				:	Plane_std_logic_4X4VPAS;
 	SIGNAL	SIG_PEP_STA_cnt				:	Plane_std_logic_4X4VPCS;
-	SIGNAL	SIG_PEP_STA_data_in			:	Plane_std_logic_4X4VPDS;
+	SIGNAL	SIG_PEP_STA_data_in			:	Plane_std_logic_4X4VPMS;
 	SIGNAL	SIG_PEP_STA_data_rdy		:	Plane_std_logic_4X4;
-	SIGNAL	SIG_PEP_STA_data_out		:	Plane_std_logic_4X4VPDS;
+	SIGNAL	SIG_PEP_STA_data_out		:	Plane_std_logic_4X4VPMS;
 	SIGNAL	SIG_PEP_STA_data_wen		:	Plane_std_logic_4X4;
 	------------------------------------------------------------------------
 	SIGNAL	SIG_LMN_UPA_push			:	Arr_4X4_Plane_sl;
@@ -374,9 +374,9 @@ architecture Behavioral of Accelerator is
 	SIGNAL	SIG_LMN_STA_write			:	Arr_4X4_Plane_sl;
 	SIGNAL	SIG_LMN_STA_add				:	Arr_4X4_Plane_slv_Addr;
 	SIGNAL	SIG_LMN_STA_cnt				:	Arr_4X4_Plane_slv_Cont;
-	SIGNAL	SIG_LMN_STA_data_in			:	Arr_4X4_Plane_slv_Data;
+	SIGNAL	SIG_LMN_STA_data_in			:	Arr_4X4_Plane_slv_MEMD;
 	SIGNAL	SIG_LMN_STA_data_rdy		:	Arr_4X4_Plane_sl;
-	SIGNAL	SIG_LMN_STA_data_out		:	Arr_4X4_Plane_slv_Data;
+	SIGNAL	SIG_LMN_STA_data_out		:	Arr_4X4_Plane_slv_MEMD;
 	SIGNAL	SIG_LMN_STA_data_wen		:	Arr_4X4_Plane_sl;
 	------------------------------------------------------------------------
 	SIGNAL	SIG_LMN_MPDR_ready			:	std_logic_4X4;
@@ -387,9 +387,9 @@ architecture Behavioral of Accelerator is
 	SIGNAL	SIG_LMN_MPDR_write			:	std_logic_4X4;
 	SIGNAL	SIG_LMN_MPDR_Add			:	std_logic_4X4VPAS;
 	SIGNAL	SIG_LMN_MPDR_Cnt			:	std_logic_4X4VPCS;
-	SIGNAL	SIG_LMN_MPDR_data_out		:	std_logic_4X4VPDS;
+	SIGNAL	SIG_LMN_MPDR_data_out		:	std_logic_4X4VPMS;
 	SIGNAL	SIG_LMN_MPDR_data_rdy		:	std_logic_4X4;
-	SIGNAL	SIG_LMN_MPDR_data_in		:	std_logic_4X4VPDS;
+	SIGNAL	SIG_LMN_MPDR_data_in		:	std_logic_4X4VPMS;
 	SIGNAL	SIG_LMN_MPDR_data_wen		:	std_logic_4X4;
 	------------------------------------------------------------------------
 	SIGNAL	SIG_GMN_S_CS				:	Unc_1D_array				(15 DOWNTO 0);
@@ -399,9 +399,9 @@ architecture Behavioral of Accelerator is
 	SIGNAL	SIG_GMN_S_write				:	Unc_1D_array				(15 DOWNTO 0);
 	SIGNAL	SIG_GMN_S_Add				:	Unc_1D_P_Addr_array			(15 DOWNTO 0);
 	SIGNAL	SIG_GMN_S_Cnt				:	Unc_1D_P_Cont_array			(15 DOWNTO 0);
-	SIGNAL	SIG_GMN_S_Dout				:	Unc_1D_P_Data_array			(15 DOWNTO 0);
+	SIGNAL	SIG_GMN_S_Dout				:	Unc_1D_P_MEMD_array			(15 DOWNTO 0);
 	SIGNAL	SIG_GMN_S_Dout_rdy			:	Unc_1D_array				(15 DOWNTO 0);
-	SIGNAL	SIG_GMN_S_Din				:	Unc_1D_P_Data_array			(15 DOWNTO 0);
+	SIGNAL	SIG_GMN_S_Din				:	Unc_1D_P_MEMD_array			(15 DOWNTO 0);
 	SIGNAL	SIG_GMN_S_Din_rdy			:	Unc_1D_array				(15 DOWNTO 0);
 	SIGNAL	SIG_GMN_M_req				:	Unc_1D_array				(15 DOWNTO 0);
 	SIGNAL	SIG_GMN_M_grant				:	Unc_1D_array				(15 DOWNTO 0);
@@ -411,9 +411,9 @@ architecture Behavioral of Accelerator is
 	SIGNAL	SIG_GMN_M_write				:	Unc_1D_array				(15 DOWNTO 0);
 	SIGNAL	SIG_GMN_M_Add				:	Unc_1D_P_Addr_array			(15 DOWNTO 0);
 	SIGNAL	SIG_GMN_M_Cnt				:	Unc_1D_P_Cont_array			(15 DOWNTO 0);
-	SIGNAL	SIG_GMN_M_Din				:	Unc_1D_P_Data_array			(15 DOWNTO 0);
+	SIGNAL	SIG_GMN_M_Din				:	Unc_1D_P_MEMD_array			(15 DOWNTO 0);
 	SIGNAL	SIG_GMN_M_Din_rdy			:	Unc_1D_array				(15 DOWNTO 0);
-	SIGNAL	SIG_GMN_M_Dout				:	Unc_1D_P_Data_array			(15 DOWNTO 0);
+	SIGNAL	SIG_GMN_M_Dout				:	Unc_1D_P_MEMD_array			(15 DOWNTO 0);
 	SIGNAL	SIG_GMN_M_Dout_rdy			:	Unc_1D_array				(15 DOWNTO 0);
 	------------------------------------------------------------------------
 	------------------------------------------------------------------------

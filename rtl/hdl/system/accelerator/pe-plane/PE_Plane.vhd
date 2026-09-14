@@ -64,9 +64,9 @@ entity PE_Plane is
 		NAT_LMN_UPA_write				:	OUT	std_logic_4X4;
 		NAT_LMN_UPA_add					:	OUT	std_logic_4X4VPAS;
 		NAT_LMN_UPA_cnt					:	OUT	std_logic_4X4VPCS;
-		NAT_LMN_UPA_data_in				:	IN	std_logic_4X4VPDS;
+		NAT_LMN_UPA_data_in				:	IN	std_logic_4X4VPMS;
 		NAT_LMN_UPA_data_rdy			:	IN	std_logic_4X4;
-		NAT_LMN_UPA_data_out			:	OUT	std_logic_4X4VPDS;
+		NAT_LMN_UPA_data_out			:	OUT	std_logic_4X4VPMS;
 		NAT_LMN_UPA_data_wen			:	OUT	std_logic_4X4;
 		------	Store	Agent
 		NAT_LMN_STA_wait				:	IN	std_logic_4X4;
@@ -76,13 +76,14 @@ entity PE_Plane is
 		NAT_LMN_STA_write				:	OUT	std_logic_4X4;
 		NAT_LMN_STA_add					:	OUT	std_logic_4X4VPAS;
 		NAT_LMN_STA_cnt					:	OUT	std_logic_4X4VPCS;
-		NAT_LMN_STA_data_in				:	IN	std_logic_4X4VPDS;
+		NAT_LMN_STA_data_in				:	IN	std_logic_4X4VPMS;
 		NAT_LMN_STA_data_rdy			:	IN	std_logic_4X4;
-		NAT_LMN_STA_data_out			:	OUT	std_logic_4X4VPDS;
+		NAT_LMN_STA_data_out			:	OUT	std_logic_4X4VPMS;
 		NAT_LMN_STA_data_wen			:	OUT	std_logic_4X4);
 end PE_Plane;
 
 architecture Behavioral of PE_Plane is
+	------------------------------------------------------------------------
 	------------------------------------------------------------------------
 	--	COMPONENTS
 	------------------------------------------------------------------------
@@ -142,9 +143,9 @@ architecture Behavioral of PE_Plane is
 		LL_write						:	OUT	std_logic;
 		LL_add							:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LL_cnt							:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
-		LL_data_in						:	IN	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LL_data_in						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LL_data_rdy						:	IN	std_logic;
-		LL_data_out						:	OUT	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LL_data_out						:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LL_data_wen						:	OUT	std_logic;
 		--		TO PEs
 		MB_low_lvl_wen					:	OUT	std_logic_vector(3 DOWNTO 0);
@@ -181,9 +182,9 @@ architecture Behavioral of PE_Plane is
 		LMN_write						:	OUT	std_logic;
 		LMN_add							:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LMN_cnt							:	OUT	std_logic_vector(P_USA_Cnt_size -1		DOWNTO 0);
-		LMN_data_in						:	IN	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LMN_data_in						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LMN_data_rdy					:	IN	std_logic;
-		LMN_data_out					:	OUT	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LMN_data_out					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LMN_data_wen					:	OUT	std_logic;
 		--	Config				
 		CNF_MAX_Kern					:	IN	std_logic_vector(P_kernel_size-1		DOWNTO 0);
@@ -203,7 +204,7 @@ architecture Behavioral of PE_Plane is
 		TOP_Bias_Wen					:	IN	std_logic;
 		--	Output Buffer		
 		------	Data, Address		
-		OBM_DATA						:	IN	std_logic_vector(P_word_size-1			DOWNTO 0);
+		OBM_DATA						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		OBM_ADD							:	OUT	std_logic_vector(P_OFM_Add_size-1		DOWNTO 0));
 	END	COMPONENT;
 	------------------------------------------------------------------------

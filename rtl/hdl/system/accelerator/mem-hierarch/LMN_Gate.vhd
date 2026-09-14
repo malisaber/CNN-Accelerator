@@ -16,9 +16,9 @@ entity LMN_Gate is
 		SBUS_write		:	IN	std_logic;
 		SBUS_Add		:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		SBUS_Cnt		:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		SBUS_SD_out		:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		SBUS_SD_out		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		SBUS_SD_out_rdy	:	OUT	std_logic;
-		SBUS_SD_in		:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		SBUS_SD_in		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		SBUS_SD_in_rdy	:	IN	std_logic;
 		
 		
@@ -31,9 +31,9 @@ entity LMN_Gate is
 		MBUS_write		:	OUT	std_logic;
 		MBUS_Add		:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		MBUS_Cnt		:	OUT	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		MBUS_MD_in		:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		MBUS_MD_in		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MBUS_MD_in_rdy	:	IN	std_logic;
-		MBUS_MD_out		:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		MBUS_MD_out		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MBUS_MD_out_rdy	:	OUT	std_logic);
 end LMN_Gate;
 
@@ -59,9 +59,9 @@ architecture Behavioral of LMN_Gate is
 	SIGNAL	MReg_Cnt			:	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
 	
 	
-	SIGNAL	tmp_SBUS_SD_out		:	std_logic_vector(P_word_size-1		DOWNTO 0);
+	SIGNAL	tmp_SBUS_SD_out		:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 	SIGNAL	tmp_SBUS_SD_out_rdy	:	std_logic;
-	SIGNAL	tmp_MBUS_MD_out		:	std_logic_vector(P_word_size-1		DOWNTO 0);
+	SIGNAL	tmp_MBUS_MD_out		:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 	SIGNAL	tmp_MBUS_MD_out_rdy	:	std_logic;
 
 	--SIGNAL	TLB_add_in		:	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);

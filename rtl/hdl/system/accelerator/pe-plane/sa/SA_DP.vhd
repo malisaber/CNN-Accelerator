@@ -1,7 +1,5 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
-USE IEEE.NUMERIC_STD.ALL;
-USE IEEE.math_real.ALL;
 USE work.my_pack_v2.ALL;
 
 entity SA_DP is
@@ -30,14 +28,14 @@ entity SA_DP is
 		--	TO LMN
 		LMN_add							:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LMN_cnt							:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
-		LMN_data_in						:	IN	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LMN_data_in						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LMN_data_rdy					:	IN	std_logic;
-		LMN_data_out					:	OUT	std_logic_vector(P_word_size-1			DOWNTO 0);
+		LMN_data_out					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		
 		
 		--	Output Buffer
 		------	Data, Address
-		OBM_DATA						:	IN	std_logic_vector(P_word_size-1			DOWNTO 0);
+		OBM_DATA						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		OBM_ADD							:	OUT	std_logic_vector(P_OFM_Add_size-1		DOWNTO 0);
 		
 		
@@ -68,23 +66,24 @@ architecture Behavioral of SA_DP is
 	------------------------------------------------------------------------
 	COMPONENT	LMN_memory_2_P 
 	GENERIC(
-		depth							:	INTEGER	:=	1024;
-		size							:	INTEGER	:=	P_word_size);
+		width							:	INTEGER	:=	10;
+		size							:	INTEGER	:=	P_MEMH_word_size);
 	PORT(
 		clk								:	IN	std_logic;
-		MEM_1_Add						:	IN	std_logic_vector(integer(ceil(log2(real(depth))))-1 DOWNTO 0);
+		MEM_1_Add						:	IN	std_logic_vector(width-1	DOWNTO 0);
 		MEM_1_wen						:	IN	std_logic;
-		MEM_1_Dout						:	OUT	std_logic_vector(size-1				DOWNTO 0);
-		MEM_1_Din						:	IN	std_logic_vector(size-1				DOWNTO 0);
-		MEM_2_Add						:	IN	std_logic_vector(integer(ceil(log2(real(depth))))-1 DOWNTO 0);
+		MEM_1_Dout						:	OUT	std_logic_vector(size-1		DOWNTO 0);
+		MEM_1_Din						:	IN	std_logic_vector(size-1		DOWNTO 0);
+			
+		MEM_2_Add						:	IN	std_logic_vector(width-1	DOWNTO 0);
 		MEM_2_wen						:	IN	std_logic;
-		MEM_2_Dout						:	OUT	std_logic_vector(size-1				DOWNTO 0);
-		MEM_2_Din						:	IN	std_logic_vector(size-1				DOWNTO 0));
+		MEM_2_Dout						:	OUT	std_logic_vector(size-1		DOWNTO 0);
+		MEM_2_Din						:	IN	std_logic_vector(size-1		DOWNTO 0));
 	END COMPONENT;
 	------------------------------------------------------------------------
 	COMPONENT	MOP_ACC
 	GENERIC(
-		word_size						:	INTEGER	:=	16);
+		word_size						:	INTEGER		:=	16);
 	PORT(
 		OP_1							:	IN	std_logic_vector(word_size-1		DOWNTO 0);
 		OP_2							:	IN	std_logic_vector(word_size-1		DOWNTO 0);
@@ -94,11 +93,13 @@ architecture Behavioral of SA_DP is
 	END	COMPONENT;
 	------------------------------------------------------------------------
 	COMPONENT	Activation
+	GENERIC(
+		size							:	INTEGER		:=	P_word_size);
 	PORT(
 		enable							:	IN	std_logic;
 		mode							:	IN	std_logic;
-		Din								:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
-		Dout							:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0));
+		Din								:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		Dout							:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0));
 	END COMPONENT;
 	------------------------------------------------------------------------
 	COMPONENT	SA_Add_gen
@@ -116,9 +117,20 @@ architecture Behavioral of SA_DP is
 		Colm_eq							:	OUT	std_logic);
 	END COMPONENT;
 	------------------------------------------------------------------------
+	COMPONENT	Bias_buffer
+	PORT(
+		clk								:	IN	std_logic;
+		wen								:	IN	std_logic;
+		write_add						:	IN	std_logic_vector(3					DOWNTO	0);
+		wide_R_addr						:	IN	std_logic_vector(3					DOWNTO	0);
+		data_in							:	IN	std_logic_vector(15					DOWNTO	0);
+		wide_R_data						:	OUT	std_logic_vector(127				DOWNTO	0));
+	END	COMPONENT;
+	------------------------------------------------------------------------
+	------------------------------------------------------------------------
 	--	Constants
 	------------------------------------------------------------------------
-	CONSTANT	All_0					:	std_logic_vector(P_word_size-1			DOWNTO 0) := (OTHERS => '0');
+	CONSTANT	All_0					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0) := (OTHERS => '0');
 	------------------------------------------------------------------------
 	--	Signals
 	------------------------------------------------------------------------
@@ -135,17 +147,17 @@ architecture Behavioral of SA_DP is
 	SIGNAL	Stat_ADD_R					:	std_logic_vector(7						DOWNTO 0);
 	SIGNAL	Stat_ADD_R2					:	std_logic_vector(7						DOWNTO 0);
 	------------------------------------------------------------------------
-	SIGNAL	OP_MEM						:	std_logic_vector(P_word_size-1			DOWNTO 0);
-	SIGNAL	OP_OFM						:	std_logic_vector(P_word_size-1			DOWNTO 0);
-	SIGNAL	OP_BIS						:	std_logic_vector(P_word_size-1			DOWNTO 0);
+	SIGNAL	OP_MEM						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_OFM						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_BIS						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 	------------------------------------------------------------------------
-	SIGNAL	ACC_OP1						:	std_logic_vector(P_word_size-1			DOWNTO 0);
-	SIGNAL	ACC_OP2						:	std_logic_vector(P_word_size-1			DOWNTO 0);
-	SIGNAL	ACC_OP3						:	std_logic_vector(P_word_size-1			DOWNTO 0);
-	SIGNAL	ACC_OUT						:	std_logic_vector(P_word_size-1			DOWNTO 0);
-	SIGNAL	ACC_OUT_R					:	std_logic_vector(P_word_size-1			DOWNTO 0);
+	SIGNAL	ACC_OP1						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP2						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP3						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_R					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 	------------------------------------------------------------------------
-	SIGNAL	ACT_out						:	std_logic_vector(P_word_size-1			DOWNTO 0);
+	SIGNAL	ACT_out						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 	------------------------------------------------------------------------
 	SIGNAL	Load_BAS					:	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 	SIGNAL	Load_CNT					:	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
@@ -158,8 +170,8 @@ begin
 	------------------------------------------------------------------------
 	State_Memory						:	LMN_memory_2_P 
 	GENERIC	MAP(
-		depth							=>	256,
-		size							=>	P_word_size)
+		width							=>	8,
+		size							=>	P_MEMH_word_size)
 	PORT	MAP(
 		clk								=>	clk_w,
 		MEM_1_Add						=>	Stat_ADD,
@@ -171,20 +183,29 @@ begin
 		MEM_2_Dout						=>	OPEN,
 		MEM_2_Din						=>	ACC_OUT_R);
 	------------------------------------------------------------------------
-	Bias_Memory							:	LMN_memory_2_P 
-	GENERIC	MAP(
-		depth							=>	2**P_kernel_size,
-		size							=>	P_word_size)
+	Bias_Memory							:	Bias_buffer
 	PORT	MAP(
 		clk								=>	clk_w,
-		MEM_1_Add						=>	TOP_Bias_Add,
-		MEM_1_wen						=>	TOP_Bias_Wen,
-		MEM_1_Dout						=>	OPEN,
-		MEM_1_Din						=>	TOP_Bias_val,
-		MEM_2_Add						=>	Kern_val,
-		MEM_2_wen						=>	'0',
-		MEM_2_Dout						=>	OP_BIS,
-		MEM_2_Din						=>	All_0);
+		wen								=>	TOP_Bias_Wen,
+		write_add						=>	TOP_Bias_Add,
+		wide_R_addr						=>	Kern_val,
+		data_in							=>	TOP_Bias_val,
+		wide_R_data						=>	OP_BIS);
+	------------------------------------------------------------------------
+	--Bias_Memory							:	LMN_memory_2_P 
+	--GENERIC	MAP(
+	--	depth							=>	2**P_kernel_size,
+	--	size							=>	P_MEMH_word_size)
+	--PORT	MAP(
+	--	clk								=>	clk_w,
+	--	MEM_1_Add						=>	TOP_Bias_Add,
+	--	MEM_1_wen						=>	TOP_Bias_Wen,
+	--	MEM_1_Dout						=>	OPEN,
+	--	MEM_1_Din						=>	TOP_Bias_val,
+	--	MEM_2_Add						=>	Kern_val,
+	--	MEM_2_wen						=>	'0',
+	--	MEM_2_Dout						=>	OP_BIS,
+	--	MEM_2_Din						=>	All_0);
 	------------------------------------------------------------------------
 	add_gen								:	SA_Add_gen
 	PORT	MAP(
@@ -195,11 +216,11 @@ begin
 		Kern_inc						=>	CNU_Kern_inc,
 		Kern_val						=>	Kern_val,
 		Kern_eq							=>	CNU_Kern_eq,
-		Colm_Max						=>	CNF_MAX_Colm,
+		Colm_Max						=>	"000" & CNF_MAX_Colm(3),
 		Colm_inc						=>	CNU_Colm_inc,
 		Colm_val						=>	Colm_val,
 		Colm_eq							=>	CNU_Colm_eq);
-		Stat_ADD						<=	Kern_val & Colm_val;
+		Stat_ADD						<=	Kern_val & Colm_val(0) & "000";
 	------------------------------------------------------------------------
 	PROCESS(clk_w, rst_w)
 	BEGIN
@@ -218,7 +239,7 @@ begin
 	ACC_OP3								<=	OP_BIS	WHEN CNU_BIS_en	= '1' ElSE (OTHERS => '0');
 	ACC									:	MOP_ACC
 	GENERIC	MAP(
-		word_size						=>	P_word_size)
+		word_size						=>	P_MEMH_word_size)
 	PORT	MAP(
 		OP_1							=>	ACC_OP1,
 		OP_2							=>	ACC_OP2,
@@ -237,6 +258,8 @@ begin
 	OBM_ADD								<=	Kern_val & Colm_val;
 	------------------------------------------------------------------------
 	ReLu								:	Activation
+	GENERIC	MAP(
+		size							=>	P_MEMH_word_size)
 	PORT	MAP(
 		enable							=>	CNU_ACT_en,
 		mode							=>	CNF_MAX_mode,

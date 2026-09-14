@@ -261,8 +261,8 @@ module semi_mem_if_cashmc #(
 			addr <= bus_add;
 			cntr <= {1'b0, bus_cnt} + 1'b1;
 		end else if (cnt) begin
-			addr <= addr + 1'b1;
-			cntr <= cntr - 1'b1;
+			addr <= addr + 4'b1000;
+			cntr <= cntr - 4'b1000;
 		end
 	end
 

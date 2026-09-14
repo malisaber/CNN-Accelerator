@@ -18,15 +18,15 @@ entity LMN_Mem_IF is
 		BUS_write						:	IN	std_logic;
 		BUS_Add							:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		BUS_Cnt							:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		BUS_SD_out						:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0);
+		BUS_SD_out						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_SD_out_rdy					:	OUT	std_logic;
-		BUS_SD_in						:	IN	std_logic_vector(P_word_size-1		DOWNTO 0);
+		BUS_SD_in						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_SD_in_rdy					:	IN	std_logic;
 		
 		MEM_Add							:	OUT	std_logic_vector(integer(ceil(log2(real(mem_depth))))-1 DOWNTO 0);
 		MEM_wen							:	OUT	std_logic;
-		MEM_Din							:	IN	std_logic_vector(P_word_size-1 DOWNTO 0);
-		MEM_Dout						:	OUT	std_logic_vector(P_word_size-1 DOWNTO 0));
+		MEM_Din							:	IN	std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
+		MEM_Dout						:	OUT	std_logic_vector(P_MEMH_word_size-1 DOWNTO 0));
 end LMN_Mem_IF;
 
 architecture Behavioral of LMN_Mem_IF is
@@ -108,8 +108,8 @@ begin
 				Addr					<=	BUS_Add;
 				cntr					<=	std_logic_vector(unsigned(BUS_Cnt)	+	1);
 			ELSIF cnt = '1' THEN	
-				Addr					<=	std_logic_vector(UNSIGNED(Addr)		+	1);
-				cntr					<=	std_logic_vector(UNSIGNED(cntr)		-	1);
+				Addr					<=	std_logic_vector(UNSIGNED(Addr)		+	8);
+				cntr					<=	std_logic_vector(UNSIGNED(cntr)		-	8);
 			END IF;
 		END IF;
 	END PROCESS;
