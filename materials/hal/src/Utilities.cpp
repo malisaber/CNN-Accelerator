@@ -98,7 +98,8 @@ void Bline_Initiate_PE_Start	(	const unsigned int	Capacity,
 		unsigned int vlt		= (Control_word[idx] >>	0)	& 0xF;
 		unsigned int pln		= (Control_word[idx] >>	4)	& 0xF;
 		unsigned int Inf		= (Control_word[idx] >>	16)	& 0xF;
-		unsigned int STA_info	= info_array[Inf];
+		unsigned int cnt		=  Control_word[idx] & 0xFFF00000;
+		unsigned int STA_info	= (  info_array[Inf] | cnt);
 		PE_CONT_Configure_Update_Start(pln, vlt, STA_info);
 	}
 }

@@ -1041,7 +1041,8 @@ void PE_CONT_STA_load_config			(unsigned int plane_add, unsigned int pe_add, con
 				(1 << C_PEout_Accumulation_Enable_pos) |
 				(1 << C_Buffer_Accumulation_Enable_pos) |
 				(1 << C_Load_Row_pos) |
-				(1 << C_AUTOMATIC_STA_pos));
+				(1 << C_AUTOMATIC_STA_pos) |
+				(1 << C_SEMI_AUTOMATIC_STA_pos));
 	tmp |=	(	(info.update_store_address << C_Update_Store_Base_Address_pos) | 
 				(info.update_load_address << C_Update_load_Base_Address_pos) |
 				(info.store_enable << C_Store_Row_pos) |
@@ -1051,7 +1052,8 @@ void PE_CONT_STA_load_config			(unsigned int plane_add, unsigned int pe_add, con
 				(info.accumulate_with_OBM << C_PEout_Accumulation_Enable_pos) |
 				(info.accumulate_with_buffer << C_Buffer_Accumulation_Enable_pos) |
 				(info.load_enable << C_Load_Row_pos) |
-				(info.Automatic << C_AUTOMATIC_STA_pos));
+				(info.Automatic << C_AUTOMATIC_STA_pos) |
+				(info.semi_Automatic << C_SEMI_AUTOMATIC_STA_pos));
 	*(C_PERIPHERAL_PLANE_0_REG_PEs_CONTROL_PE_1_1 + (plane_add * C_PERIPHERAL_PLAN_INTERVAL) + pe_add) = tmp;
 }
 
@@ -1129,7 +1131,8 @@ void PE_CONT_Configure_Update_Start		(unsigned int plane_add, unsigned int pe_ad
 				(info.accumulate_with_OBM << C_PEout_Accumulation_Enable_pos) |
 				(info.accumulate_with_buffer << C_Buffer_Accumulation_Enable_pos) |
 				(info.load_enable << C_Load_Row_pos) |
-				(info.Automatic << C_AUTOMATIC_STA_pos));
+				(info.Automatic << C_AUTOMATIC_STA_pos) |
+				(info.semi_Automatic << C_SEMI_AUTOMATIC_STA_pos));
 	*(C_PERIPHERAL_PLANE_0_REG_PEs_CONTROL_PE_1_1 + (plane_add * C_PERIPHERAL_PLAN_INTERVAL) + pe_add) = lod;
 
 	/// Update
@@ -1158,7 +1161,9 @@ void PE_CONT_Configure_Update_Start		(unsigned int plane_add, unsigned int pe_ad
 					(1 << C_PEout_Accumulation_Enable_pos) |
 					(1 << C_Buffer_Accumulation_Enable_pos) |
 					(1 << C_Load_Row_pos) |
-					(1 << C_AUTOMATIC_STA_pos));
+					(1 << C_AUTOMATIC_STA_pos) |
+					(1 << C_SEMI_AUTOMATIC_STA_pos) |
+					(0xFFFF << C_AUTOMATIC_STA_CNTR_pos));
 	*(C_PERIPHERAL_PLANE_0_REG_PEs_CONTROL_PE_1_1 + (plane_add * C_PERIPHERAL_PLAN_INTERVAL) + pe_add) = lod;
 
 	/// Update

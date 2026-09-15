@@ -57,18 +57,18 @@ architecture Behavioral of PEs_Control_Box is
 	--------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	--	31					30					29					28					27					26					25					24
-	--	RSRVD,				RSRVD,				RSRVD,				PAUSE_PEs,			CMD_PEs_start,		RSRVD,				RSRVD,				RSRVD
+	--	SASAIC_11,			SASAIC_10,			SASAIC_9,			SASAIC_8,			SASAIC_7,			SASAIC_6,			SASAIC_5,			SASAIC_4,
 	--------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	--	23					22					21					20					19					18					17					16
-	--	RSRVD,				RSRVD,				RSRVD,				RSRVD,				STA_Atumatic,		CMD_ACK,			PAUSE_STA,			CMD_STA_load	
+	--	SASAIC_3,			SASAIC_2,			SASAIC_1,			SASAIC_0,			STA_Semi_Automatic,	STA_Atumatic,		CMD_ACK,			CMD_STA_load	
 	--------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	--	15					14					13					12					11					10					9					8
 	--	CMD_STA_MEM_en,		CMD_STA_OBM_en,		CMD_STA_BIS_en,		CMD_STA_save,		CMD_STA_active,		CMD_STA_store,		CMD_STA_load_UA,	CMD_STA_stor_UA,   	
 	--------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	--	7					6					5					4					3					2					1					0
-	--	RSRVD,				RSRVD,				PAUSE_UPA,			CMD_UPA_Up_IFM,		CMD_UPA_Up_WFM,		RSRVD,				CMD_UPA_status1,	CMD_UPA_status0
+	--	PAUSE_PEs,			PAUSE_STA,			PAUSE_UPA,			CMD_PEs_start,		CMD_UPA_Up_IFM,		CMD_UPA_Up_WFM,		CMD_UPA_status1,	CMD_UPA_status0
 	--------------------------------------------------------------------------------------------------------------------------------------------------------------------
-	-- ASTAAI_Cntr = Automatic STA Acknowledgment ISSUE Counter;
+	-- SASAIC = Semi Automatic STA Acknowledgment ISSUE Counter;
 	--------------------------------------------------------------------------
 	--		ADDRESS	MAP														--
 	--------------------------------------------------------------------------
@@ -93,21 +93,21 @@ architecture Behavioral of PEs_Control_Box is
 	--		TYPEs
 	--------------------------------------------------------------------------
 	TYPE	mem_type					IS	ARRAY (0 TO NUMB_ints-1)	OF	std_logic_vector(31	DOWNTO	0);
-	--mem(Eadd)(31)	:	RSRVD
-	--mem(Eadd)(30)	:	RSRVD
-	--mem(Eadd)(29)	:	RSRVD
-	--mem(Eadd)(28)	:	PAUSE_PEs
-	--mem(Eadd)(27)	:	CMD_PEs_start
-	--mem(Eadd)(26)	:	CMD_inc_Rows2
-	--mem(Eadd)(25)	:	CMD_inc_Rows1
-	--mem(Eadd)(24)	:	CMD_inc_Rows0
-	--mem(Eadd)(23)	:	RSRVD
-	--mem(Eadd)(22)	:	RSRVD	
-	--mem(Eadd)(21)	:	RSRVD	
-	--mem(Eadd)(20)	:	RSRVD
-	--mem(Eadd)(19)	:	STA_Atumatic
-	--mem(Eadd)(18)	:	CMD_ACK
-	--mem(Eadd)(17)	:	PAUSE_STA
+	--mem(Eadd)(31)	:	STA_Automatic_Counter_11
+	--mem(Eadd)(30)	:	STA_Automatic_Counter_10
+	--mem(Eadd)(29)	:	STA_Automatic_Counter_9
+	--mem(Eadd)(28)	:	STA_Automatic_Counter_8
+	--mem(Eadd)(27)	:	STA_Automatic_Counter_7
+	--mem(Eadd)(26)	:	STA_Automatic_Counter_6
+	--mem(Eadd)(25)	:	STA_Automatic_Counter_5
+	--mem(Eadd)(24)	:	STA_Automatic_Counter_4
+	--mem(Eadd)(23)	:	STA_Automatic_Counter_3
+	--mem(Eadd)(22)	:	STA_Automatic_Counter_2	
+	--mem(Eadd)(21)	:	STA_Automatic_Counter_1	
+	--mem(Eadd)(20)	:	STA_Automatic_Counter_0
+	--mem(Eadd)(19)	:	STA_Semi_Automatic
+	--mem(Eadd)(18)	:	STA_Automatic
+	--mem(Eadd)(17)	:	CMD_ACK
 	--mem(Eadd)(16)	:	CMD_STA_load
 	--mem(Eadd)(15)	:	CMD_STA_MEM_en
 	--mem(Eadd)(14)	:	CMD_STA_OBM_en
@@ -117,12 +117,12 @@ architecture Behavioral of PEs_Control_Box is
 	--mem(Eadd)(10)	:	CMD_STA_store
 	--mem(Eadd)(9)	:	CMD_STA_load_UA
 	--mem(Eadd)(8)	:	CMD_STA_stor_UA
-	--mem(Eadd)(7)	:	RSRVD
-	--mem(Eadd)(6)	:	RSRVD
+	--mem(Eadd)(7)	:	PAUSE_PEs
+	--mem(Eadd)(6)	:	PAUSE_STA
 	--mem(Eadd)(5)	:	PAUSE_UPA
-	--mem(Eadd)(4)	:	CMD_UPA_Up_IFM
-	--mem(Eadd)(3)	:	CMD_UPA_Up_WFM
-	--mem(Eadd)(2)	:	RSRVD
+	--mem(Eadd)(4)	:	CMD_PEs_start
+	--mem(Eadd)(3)	:	CMD_UPA_Up_IFM
+	--mem(Eadd)(2)	:	CMD_UPA_Up_WFM
 	--mem(Eadd)(1)	:	CMD_UPA_status1
 	--mem(Eadd)(0)	:	CMD_UPA_status0
 	--------------------------------------------------------------------------
@@ -132,6 +132,7 @@ architecture Behavioral of PEs_Control_Box is
 	SIGNAL	mem							:	mem_type;
 	SIGNAL	Edge_detector				:	std_logic_4X4;
 	SIGNAL	past_STA_done				:	std_logic_4X4;
+	SIGNAL	zero						:	std_logic_4X4;
 	--------------------------------------------------------------------------
 	--------------------------------------------------------------------------
 begin
@@ -167,8 +168,12 @@ begin
 			FOR r IN 0 TO 3		LOOP
 				FOR C IN 0 TO 3	LOOP
 					mem(4*r+c)(1		DOWNTO 0)	<=	CMD_UPA_status(r+1,c+1);	--	CMD_UPA_status
-					mem(4*r+c)(18)					<=	'0';						--	CMD_ACK
-					mem(4*r+c)(26		DOWNTO 24)	<=	"000";						--	CMD_inc_Rows
+					mem(4*r+c)(17)					<=	'0';						--	CMD_ACK
+					IF Edge_detector(r,c) = '1' THEN
+						IF  mem(4*r+c)(31 DOWNTO 20) /= X"000" THEN
+							mem(4*r+c)(31 DOWNTO 20) = std_logic_vector(unsigned(mem(4*r+c)(31 DOWNTO 20))	-	1);
+						END IF;
+					END IF;
 				END LOOP;
 			END LOOP;
 			add							:=	to_integer(SIGNED(X_check(MAIN_PORT_Address)));
@@ -210,12 +215,12 @@ begin
 	--------------------------------------------------------------------------
 	CMD_ROW_GEN										:	FOR r IN 1 TO 4	GENERATE
 		CMD_COL_GEN									:	FOR c IN 1 TO 4	GENERATE
-			CNT_PEs_PAUSE			(r,c)			<=	mem(4*r+c-5)(28);
-			CMD_PEs_start			(r,c)			<=	mem(4*r+c-5)(27);
-			--CMD_PEs_init_inc_Rows	(r,c)			<=	mem(4*r+c-5)(26	DOWNTO 24);
+			zero					(r,c)			<=	'1'	WHEN	mem(4*r+c-5)(31 DOWNTO 20) = X"000" ELSE '0';
+
 			CMD_PEs_init_inc_Rows	(r,c)			<=	(OTHERS	=>	'0');
-			CMD_STA_ACK				(r,c)			<=	mem(4*r+c-5)(18) OR (mem(4*r+c-5)(19) AND CMD_STA_done(r,c)) ;		-- CMD_ACK | (STA_Atumatic & CMD_STA_done)
-			CNT_STA_PAUSE			(r,c)			<=	mem(4*r+c-5)(17);
+			CMD_STA_ACK				(r,c)			<=	 mem(4*r+c-5)(17) OR 
+														(mem(4*r+c-5)(18) AND CMD_STA_done(r,c))	OR	
+														(mem(4*r+c-5)(19) AND CMD_STA_done(r,c) AND	(NOT zero(r,c)));
 			CMD_STA_load			(r,c)			<=	mem(4*r+c-5)(16);
 			CMD_STA_MEM_en			(r,c)			<=	mem(4*r+c-5)(15);
 			CMD_STA_OBM_en			(r,c)			<=	mem(4*r+c-5)(14);
@@ -225,9 +230,12 @@ begin
 			CMD_STA_store			(r,c)			<=	mem(4*r+c-5)(10);
 			CMD_STA_load_UA			(r,c)			<=	mem(4*r+c-5)(9);
 			CMD_STA_stor_UA			(r,c)			<=	mem(4*r+c-5)(8);
+			CNT_PEs_PAUSE			(r,c)			<=	mem(4*r+c-5)(7);
+			CNT_STA_PAUSE			(r,c)			<=	mem(4*r+c-5)(6);
 			CNT_UPA_PAUSE			(r,c)			<=	mem(4*r+c-5)(5);
-			CMD_UPA_Up_IFM			(r,c)			<=	mem(4*r+c-5)(4);
-			CMD_UPA_Up_WFM			(r,c)			<=	mem(4*r+c-5)(3);
+			CMD_PEs_start			(r,c)			<=	mem(4*r+c-5)(4);
+			CMD_UPA_Up_IFM			(r,c)			<=	mem(4*r+c-5)(3);
+			CMD_UPA_Up_WFM			(r,c)			<=	mem(4*r+c-5)(2);
 		END GENERATE;
 	END GENERATE;
 	--------------------------------------------------------------------------

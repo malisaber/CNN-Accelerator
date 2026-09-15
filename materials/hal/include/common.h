@@ -378,9 +378,12 @@ volatile unsigned int* const C_PERIPHERAL_PLANE_0_REG_EVENT_COUNTER_PSU_4_4_DONE
 
 /*******	PE CONTROL	*******/
 #define	C_UPA_Status_pos						0
-#define	C_Update_WFM_pos						3
-#define	C_Update_IFM_pos						4
+#define	C_Update_WFM_pos						2
+#define	C_Update_IFM_pos						3
+#define	C_Start_PE_pos							4
 #define	C_Pause_UPA_pos							5
+#define	C_Pause_STA_pos							6
+#define	C_Pause_PE_pos							7
 #define	C_Update_Store_Base_Address_pos			8
 #define	C_Update_load_Base_Address_pos			9
 #define	C_Store_Row_pos							10	//	store internal Buffer
@@ -390,15 +393,10 @@ volatile unsigned int* const C_PERIPHERAL_PLANE_0_REG_EVENT_COUNTER_PSU_4_4_DONE
 #define	C_PEout_Accumulation_Enable_pos			14	//	Accumulate with PE output
 #define	C_Buffer_Accumulation_Enable_pos		15	//	Accumulate with Internal Buffer
 #define	C_Load_Row_pos							16	//	preload internal Buffer
-#define	C_Pause_STA_pos							17
-#define	C_ACK_STA_pos							18
-#define	C_AUTOMATIC_STA_pos						19
-//#define	C_AUTOMATIC_STA_CNTR_pos				20
-//#define	C_Inc_Row_0_pos							24
-//#define	C_Inc_Row_1_pos							25
-//#define	C_Inc_Row_2_pos							26
-#define	C_Start_PE_pos							27
-#define	C_Pause_PE_pos							28
+#define	C_ACK_STA_pos							17
+#define	C_AUTOMATIC_STA_pos						18
+#define	C_SEMI_AUTOMATIC_STA_pos				19
+#define	C_AUTOMATIC_STA_CNTR_pos				20
 
 
 
@@ -484,6 +482,7 @@ struct	S_CONF_STA_info
 	unsigned int accumulate_with_OBM;
 	unsigned int accumulate_with_buffer;
 	unsigned int Automatic;
+	unsigned int semi_Automatic;
 };
 
 struct	S_UPA_Inp_Addressing_Info
