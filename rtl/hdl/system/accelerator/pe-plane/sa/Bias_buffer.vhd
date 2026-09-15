@@ -25,7 +25,7 @@ begin
 	------------------------------------------------------------------------
 	--	SIGNALING
 	------------------------------------------------------------------------
-	PROCESS (clk, rst)
+	PROCESS (clk)
 	BEGIN
 		IF clk = '1' and clk'EVENT THEN
 			IF wen = '1' THEN
@@ -46,6 +46,7 @@ begin
 					WHEN	X"D"	=>	bias_H(95	DOWNTO	80	)	<=	data_in;
 					WHEN	X"E"	=>	bias_H(111	DOWNTO	96	)	<=	data_in;
 					WHEN	X"F"	=>	bias_H(127	DOWNTO	112	)	<=	data_in;
+					WHEN	OTHERS	=>	NULL;	
 				END CASE;
 			END IF;
 		END IF;

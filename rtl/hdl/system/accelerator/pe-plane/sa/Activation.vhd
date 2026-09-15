@@ -55,14 +55,14 @@ begin
 	PROCESS	(enable,	mode,	Din)
 	BEGIN
 		IF enable = '1' THEN
-			IF Din(15)	= '0'	THEN	Dout(15		DOWNTO	0	)	<=	Din(15	DOWNTO	0	)	ELSE	Dout	(15		DOWNTO	0	)	<=	(OTHERS	=>	'0');	END IF;
-			IF Din(31)	= '0'	THEN	Dout(31		DOWNTO	16	)	<=	Din(31	DOWNTO	16	)	ELSE	Dout	(31		DOWNTO	16	)	<=	(OTHERS	=>	'0');	END IF;
-			IF Din(47)	= '0'	THEN	Dout(47		DOWNTO	32	)	<=	Din(47	DOWNTO	32	)	ELSE	Dout	(47		DOWNTO	32	)	<=	(OTHERS	=>	'0');	END IF;
-			IF Din(63)	= '0'	THEN	Dout(63		DOWNTO	48	)	<=	Din(63	DOWNTO	48	)	ELSE	Dout	(63		DOWNTO	48	)	<=	(OTHERS	=>	'0');	END IF;
-			IF Din(79)	= '0'	THEN	Dout(79		DOWNTO	64	)	<=	Din(79	DOWNTO	64	)	ELSE	Dout	(79		DOWNTO	64	)	<=	(OTHERS	=>	'0');	END IF;
-			IF Din(95)	= '0'	THEN	Dout(95		DOWNTO	80	)	<=	Din(95	DOWNTO	80	)	ELSE	Dout	(95		DOWNTO	80	)	<=	(OTHERS	=>	'0');	END IF;
-			IF Din(111)	= '0'	THEN	Dout(111	DOWNTO	96	)	<=	Din(111	DOWNTO	96	)	ELSE	Dout	(111	DOWNTO	96	)	<=	(OTHERS	=>	'0');	END IF;
-			IF Din(127)	= '0'	THEN	Dout(127	DOWNTO	112	)	<=	Din(127	DOWNTO	112	)	ELSE	Dout	(127	DOWNTO	112	)	<=	(OTHERS	=>	'0');	END IF;
+			IF Din(15)	= '0'	THEN	Dout(15		DOWNTO	0	)	<=	Din(15	DOWNTO	0	);	ELSE	Dout	(15		DOWNTO	0	)	<=	(OTHERS	=>	'0');	END IF;
+			IF Din(31)	= '0'	THEN	Dout(31		DOWNTO	16	)	<=	Din(31	DOWNTO	16	);	ELSE	Dout	(31		DOWNTO	16	)	<=	(OTHERS	=>	'0');	END IF;
+			IF Din(47)	= '0'	THEN	Dout(47		DOWNTO	32	)	<=	Din(47	DOWNTO	32	);	ELSE	Dout	(47		DOWNTO	32	)	<=	(OTHERS	=>	'0');	END IF;
+			IF Din(63)	= '0'	THEN	Dout(63		DOWNTO	48	)	<=	Din(63	DOWNTO	48	);	ELSE	Dout	(63		DOWNTO	48	)	<=	(OTHERS	=>	'0');	END IF;
+			IF Din(79)	= '0'	THEN	Dout(79		DOWNTO	64	)	<=	Din(79	DOWNTO	64	);	ELSE	Dout	(79		DOWNTO	64	)	<=	(OTHERS	=>	'0');	END IF;
+			IF Din(95)	= '0'	THEN	Dout(95		DOWNTO	80	)	<=	Din(95	DOWNTO	80	);	ELSE	Dout	(95		DOWNTO	80	)	<=	(OTHERS	=>	'0');	END IF;
+			IF Din(111)	= '0'	THEN	Dout(111	DOWNTO	96	)	<=	Din(111	DOWNTO	96	);	ELSE	Dout	(111	DOWNTO	96	)	<=	(OTHERS	=>	'0');	END IF;
+			IF Din(127)	= '0'	THEN	Dout(127	DOWNTO	112	)	<=	Din(127	DOWNTO	112	);	ELSE	Dout	(127	DOWNTO	112	)	<=	(OTHERS	=>	'0');	END IF;
 		ELSE
 			Dout						<=	Din;
 		END IF;

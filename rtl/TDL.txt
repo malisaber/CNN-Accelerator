@@ -27,19 +27,19 @@ To Do List:
 ┃╳│	20	│	Compiler -> Issue: The Layer Linking breaks when the MPDR layer's input window is smaller.		│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	21	│	Compiler -> Add	Size check to the constructor, sizes larger than 16 shouldn't be Allowed		│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	22	│	Compiler -> Add non stright-forward	Network Topology feature									│ ☐	│	VERY HIGH		│					│╳┃
-┃╳│	23	│	Compiler -> A single Class, the class of POWER, to Rule them All	🔥 🔥 🔥 🔥					│ ☐	│	VERY HIGH		│	DONE!			│╳┃
+┃╳│	23	│	Compiler -> A single Class, the class of POWER, to Rule them All	🔥 🔥 🔥 🔥					│ 	│	VERY HIGH		│	DONE!			│╳┃
 ┃╳│	24	│	Compiler -> optimize Data movement																│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	25	│	Compiler -> Add Bias Support to the compiler													│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	26	│	Compiler -> Fix memory Allocation When the last layer is MPDR Layer								│ ☐	│	VERY HIGH		│					│╳┃
-┃╳│	27	│	Compiler -> DATA GEN (Requires Knowing the Weight placement ordering)							│ ☐	│	VERY HIGH		│	DONE!			│╳┃
+┃╳│	27	│	Compiler -> DATA GEN (Requires Knowing the Weight placement ordering)							│ 	│	VERY HIGH		│	DONE!			│╳┃
 ┃╳│	28	│	Overall  ->	Write a Documentation																│ ☐	│	HIGH			│					│╳┃
 ┃╳│	29	│	Hardware -> Add a register file to each PE for eliminating the inter-channel data comunication	│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	30	│	Hardware ->	Conver Scheduler_mem_core_verilog	to SRAM modules									│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	31	│	Hardware ->	Conver Simple_2P_RegFile			to SRAM modules									│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	32	│	Hardware ->	Reducing the critical path by making wait signal and its responce sequential		│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	33	│	Hardware ->	Single path for Data out and Data in												│ ☐	│	VERY HIGH		│					│╳┃
-┃╳│	34	│	Hardware ->	Wide memory bandwidth																│ ☐	│	VERY HIGH		│					│╳┃
-┃╳│	35	│	Hardware -> donsidering increasing the Kern, Colm, Chan sizes									│ ☐	│	VERY HIGH		│					│╳┃
+┃╳│	34	│	Hardware ->	Wide memory bandwidth																│ 	│	VERY HIGH		│	DONE!			│╳┃
+┃╳│	35	│	Hardware -> considering increasing the Kern, Colm, Chan sizes									│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	36	│	Hardware ->	Removing the local memory node's memories											│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	37	│	Hardware ->	separate clock domain for memory hierarchy											│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│		│																									│	│					│					│╳┃

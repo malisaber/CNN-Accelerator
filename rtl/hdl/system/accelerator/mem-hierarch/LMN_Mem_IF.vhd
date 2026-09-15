@@ -1,12 +1,11 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.NUMERIC_STD.ALL;
-USE IEEE.math_real.ALL;
 USE work.my_pack_v2.ALL;
 
 entity LMN_Mem_IF is
 	GENERIC(
-		mem_depth						:	INTEGER	:=	1024);
+		addr_width						:	INTEGER	:=	10);
 	PORT(
 		clk								:	IN	std_logic;
 		rst								:	IN	std_logic;
@@ -23,10 +22,10 @@ entity LMN_Mem_IF is
 		BUS_SD_in						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_SD_in_rdy					:	IN	std_logic;
 		
-		MEM_Add							:	OUT	std_logic_vector(integer(ceil(log2(real(mem_depth))))-1 DOWNTO 0);
+		MEM_Add							:	OUT	std_logic_vector(addr_width-1		DOWNTO 0);
 		MEM_wen							:	OUT	std_logic;
-		MEM_Din							:	IN	std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
-		MEM_Dout						:	OUT	std_logic_vector(P_MEMH_word_size-1 DOWNTO 0));
+		MEM_Din							:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0));
 end LMN_Mem_IF;
 
 architecture Behavioral of LMN_Mem_IF is
@@ -116,10 +115,10 @@ begin
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
-	eq									<=	'1'	WHEN	UNSIGNED(cntr) = to_unsigned(1, cntr'length) ELSE '0'; 
+	eq									<=	'1'	WHEN	UNSIGNED(cntr) = to_unsigned(8, cntr'length) ELSE '0'; 
 	BUS_SD_out							<=	MEM_Din;
 	MEM_Dout							<=	BUS_SD_in;
-	MEM_Add								<=	Addr(integer(ceil(log2(real(mem_depth))))-1 DOWNTO 0);
+	MEM_Add								<=	Addr(addr_width-1 DOWNTO 0);
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------

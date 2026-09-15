@@ -84,6 +84,25 @@ architecture Behavioral of LMN_memory_2_P is
 	END COMPONENT;
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
+	COMPONENT	sram_32X16_freepdk45_2rw
+	PORT(
+		-- Port 0: RW
+		clk0				:	IN	std_logic;		
+		csb0				:	IN	std_logic;		
+		web0				:	IN	std_logic;		
+		addr0				:	IN	std_logic_vector(4	DOWNTO 0);
+		din0				:	IN	std_logic_vector(15	DOWNTO 0);
+		dout0				:	OUT	std_logic_vector(15	DOWNTO 0);
+		-- Port 1: RW	
+		clk1				:	IN	std_logic;		
+		csb1				:	IN	std_logic;		
+		web1				:	IN	std_logic;		
+		addr1				:	IN	std_logic_vector(4	DOWNTO 0);
+		din1				:	IN	std_logic_vector(15	DOWNTO 0);
+		dout1				:	OUT	std_logic_vector(15	DOWNTO 0));
+	END COMPONENT;
+	--------------------------------------------------------------------------------------
+	--------------------------------------------------------------------------------------
 	COMPONENT	sram_16X12_freepdk45_2rw
 	PORT(
 		-- Port 0: RW
@@ -277,7 +296,7 @@ begin
 	--------------------------------------------------------------------------------------
 	bank_gen_32X128			:	IF	((width = 8)		AND	(size = 128))	GENERATE
 		----------------------------------------------------------------------------------
-		sram_32X128_0		:	sram_512X16_freepdk45_2rw
+		sram_32X128_0		:	sram_32X16_freepdk45_2rw
 		PORT	MAP(
 			-- Port 0: RW
 			clk0			=>	clk,
@@ -294,7 +313,7 @@ begin
 			din1			=>	MEM_2_Din	(15			DOWNTO	0	),
 			dout1			=>	MEM_2_Dout	(15			DOWNTO	0	));
 		----------------------------------------------------------------------------------
-		sram_32X128_1		:	sram_512X16_freepdk45_2rw
+		sram_32X128_1		:	sram_32X16_freepdk45_2rw
 		PORT	MAP(
 			-- Port 0: RW
 			clk0			=>	clk,
@@ -311,7 +330,7 @@ begin
 			din1			=>	MEM_2_Din	(31			DOWNTO	16	),
 			dout1			=>	MEM_2_Dout	(31			DOWNTO	16	));
 		----------------------------------------------------------------------------------
-		sram_32X128_2		:	sram_512X16_freepdk45_2rw
+		sram_32X128_2		:	sram_32X16_freepdk45_2rw
 		PORT	MAP(
 			-- Port 0: RW
 			clk0			=>	clk,
@@ -328,7 +347,7 @@ begin
 			din1			=>	MEM_2_Din	(47			DOWNTO	32	),
 			dout1			=>	MEM_2_Dout	(47			DOWNTO	32	));
 		----------------------------------------------------------------------------------
-		sram_32X128_3		:	sram_512X16_freepdk45_2rw
+		sram_32X128_3		:	sram_32X16_freepdk45_2rw
 		PORT	MAP(
 			-- Port 0: RW
 			clk0			=>	clk,
@@ -345,7 +364,7 @@ begin
 			din1			=>	MEM_2_Din	(63			DOWNTO	48	),
 			dout1			=>	MEM_2_Dout	(63			DOWNTO	48	));
 		----------------------------------------------------------------------------------
-		sram_32X128_4		:	sram_512X16_freepdk45_2rw
+		sram_32X128_4		:	sram_32X16_freepdk45_2rw
 		PORT	MAP(
 			-- Port 0: RW
 			clk0			=>	clk,
@@ -362,7 +381,7 @@ begin
 			din1			=>	MEM_2_Din	(79			DOWNTO	64	),
 			dout1			=>	MEM_2_Dout	(79			DOWNTO	64	));
 		----------------------------------------------------------------------------------
-		sram_32X128_5		:	sram_512X16_freepdk45_2rw
+		sram_32X128_5		:	sram_32X16_freepdk45_2rw
 		PORT	MAP(
 			-- Port 0: RW
 			clk0			=>	clk,
@@ -379,7 +398,7 @@ begin
 			din1			=>	MEM_2_Din	(95			DOWNTO	80	),
 			dout1			=>	MEM_2_Dout	(95			DOWNTO	80	));
 		----------------------------------------------------------------------------------
-		sram_32X128_6		:	sram_512X16_freepdk45_2rw
+		sram_32X128_6		:	sram_32X16_freepdk45_2rw
 		PORT	MAP(
 			-- Port 0: RW
 			clk0			=>	clk,
@@ -396,7 +415,7 @@ begin
 			din1			=>	MEM_2_Din	(111		DOWNTO	96	),
 			dout1			=>	MEM_2_Dout	(111		DOWNTO	96	));
 		----------------------------------------------------------------------------------
-		sram_32X128_7		:	sram_512X16_freepdk45_2rw
+		sram_32X128_7		:	sram_32X16_freepdk45_2rw
 		PORT	MAP(
 			-- Port 0: RW
 			clk0			=>	clk,

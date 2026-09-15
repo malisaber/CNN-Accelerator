@@ -363,9 +363,9 @@ architecture Behavioral of Accelerator is
 	SIGNAL	SIG_LMN_UPA_write			:	Arr_4X4_Plane_sl;
 	SIGNAL	SIG_LMN_UPA_add				:	Arr_4X4_Plane_slv_Addr;
 	SIGNAL	SIG_LMN_UPA_cnt				:	Arr_4X4_Plane_slv_Cont;
-	SIGNAL	SIG_LMN_UPA_data_in			:	Arr_4X4_Plane_slv_Data;
+	SIGNAL	SIG_LMN_UPA_data_in			:	Arr_4X4_Plane_slv_MEMD;
 	SIGNAL	SIG_LMN_UPA_data_rdy		:	Arr_4X4_Plane_sl;
-	SIGNAL	SIG_LMN_UPA_data_out		:	Arr_4X4_Plane_slv_Data;
+	SIGNAL	SIG_LMN_UPA_data_out		:	Arr_4X4_Plane_slv_MEMD;
 	SIGNAL	SIG_LMN_UPA_data_wen		:	Arr_4X4_Plane_sl;
 	SIGNAL	SIG_LMN_STA_wait			:	Arr_4X4_Plane_sl;
 	SIGNAL	SIG_LMN_STA_push			:	Arr_4X4_Plane_sl;

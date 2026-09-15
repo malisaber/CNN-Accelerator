@@ -1,5 +1,6 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+USE IEEE.NUMERIC_STD.ALL;
 USE work.my_pack_v2.ALL;
 
 entity SA_DP is
@@ -166,6 +167,9 @@ architecture Behavioral of SA_DP is
 	SIGNAL	Stor_CNT					:	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
 	SIGNAL	Stor_IVL					:	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 	------------------------------------------------------------------------
+	SIGNAL	N_Colm_val					:	std_logic_vector(P_column_size-1		DOWNTO 0);
+	------------------------------------------------------------------------
+	------------------------------------------------------------------------
 begin
 	------------------------------------------------------------------------
 	State_Memory						:	LMN_memory_2_P 
@@ -216,11 +220,12 @@ begin
 		Kern_inc						=>	CNU_Kern_inc,
 		Kern_val						=>	Kern_val,
 		Kern_eq							=>	CNU_Kern_eq,
-		Colm_Max						=>	"000" & CNF_MAX_Colm(3),
+		Colm_Max						=>	N_Colm_val,
 		Colm_inc						=>	CNU_Colm_inc,
 		Colm_val						=>	Colm_val,
 		Colm_eq							=>	CNU_Colm_eq);
-		Stat_ADD						<=	Kern_val & Colm_val(0) & "000";
+	N_Colm_val							<=	"000" & CNF_MAX_Colm(3);
+	Stat_ADD							<=	Kern_val & Colm_val(0) & "000";
 	------------------------------------------------------------------------
 	PROCESS(clk_w, rst_w)
 	BEGIN

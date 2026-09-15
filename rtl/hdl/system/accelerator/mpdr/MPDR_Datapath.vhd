@@ -344,7 +344,7 @@ begin
 				MPU_Main_Di(127	DOWNTO	112	)	<=	MPU_Hand_Do(127	DOWNTO	112	);	
 			ELSE	
 				MPU_Main_Di(127	DOWNTO	112	)	<=	MPU_Main_Do(127	DOWNTO	112	);	
-			ENDIF;
+			END IF;
 		END IF;
 	END PROCESS;
 	------------------------------------------------------------------------

@@ -139,10 +139,11 @@ architecture Behavioral of LMN is
 	--------------------------------------------------------------------------------------
 	COMPONENT	LMN_Mem_IF
 	GENERIC(
-		mem_depth						:	INTEGER	:=	1024);
+		addr_width						:	INTEGER	:=	10);
 	PORT(		
 		clk								:	IN	std_logic;
 		rst								:	IN	std_logic;
+		
 		BUS_CS							:	IN	std_logic;
 		BUS_done						:	OUT	std_logic;
 		BUS_wait						:	OUT	std_logic;
@@ -150,11 +151,12 @@ architecture Behavioral of LMN is
 		BUS_write						:	IN	std_logic;
 		BUS_Add							:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		BUS_Cnt							:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		BUS_SD_in						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
-		BUS_SD_in_rdy					:	IN	std_logic;
 		BUS_SD_out						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_SD_out_rdy					:	OUT	std_logic;
-		MEM_Add							:	OUT	std_logic_vector(integer(ceil(log2(real(mem_depth))))-1 DOWNTO 0);
+		BUS_SD_in						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_rdy					:	IN	std_logic;
+		
+		MEM_Add							:	OUT	std_logic_vector(addr_width-1		DOWNTO 0);
 		MEM_wen							:	OUT	std_logic;
 		MEM_Din							:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MEM_Dout						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0));
@@ -281,9 +283,9 @@ architecture Behavioral of LMN is
 	SIGNAL	MSB_write					:	Unc_1D_array		(NOM-1	DOWNTO	0);
 	SIGNAL	MSB_Add						:	Unc_1D_P_Addr_array	(NOM-1	DOWNTO	0);
 	SIGNAL	MSB_Cnt						:	Unc_1D_P_Cont_array	(NOM-1	DOWNTO	0);
-	SIGNAL	MSB_Din						:	Unc_1D_P_Data_array	(NOM-1	DOWNTO	0);
+	SIGNAL	MSB_Din						:	Unc_1D_P_MEMD_array	(NOM-1	DOWNTO	0);
 	SIGNAL	MSB_Din_rdy					:	Unc_1D_array		(NOM-1	DOWNTO	0);
-	SIGNAL	MSB_Dout					:	Unc_1D_P_Data_array	(NOM-1	DOWNTO	0);
+	SIGNAL	MSB_Dout					:	Unc_1D_P_MEMD_array	(NOM-1	DOWNTO	0);
 	SIGNAL	MSB_Dout_rdy				:	Unc_1D_array		(NOM-1	DOWNTO	0);
 	--------------------------------------------------------------------------------------
 	SIGNAL	SSB_CS						:	Unc_1D_array		(NOS-1	DOWNTO	0);
@@ -293,9 +295,9 @@ architecture Behavioral of LMN is
 	SIGNAL	SSB_write					:	Unc_1D_array		(NOS-1	DOWNTO	0);
 	SIGNAL	SSB_Add						:	Unc_1D_P_Addr_array	(NOS-1	DOWNTO	0);
 	SIGNAL	SSB_Cnt						:	Unc_1D_P_Cont_array	(NOS-1	DOWNTO	0);
-	SIGNAL	SSB_Din						:	Unc_1D_P_Data_array	(NOS-1	DOWNTO	0);
+	SIGNAL	SSB_Din						:	Unc_1D_P_MEMD_array	(NOS-1	DOWNTO	0);
 	SIGNAL	SSB_Din_rdy					:	Unc_1D_array		(NOS-1	DOWNTO	0);
-	SIGNAL	SSB_Dout					:	Unc_1D_P_Data_array	(NOS-1	DOWNTO	0);
+	SIGNAL	SSB_Dout					:	Unc_1D_P_MEMD_array	(NOS-1	DOWNTO	0);
 	SIGNAL	SSB_Dout_rdy				:	Unc_1D_array		(NOS-1	DOWNTO	0);
 	--------------------------------------------------------------------------------------
 	SIGNAL	MEM_P0_Add					:	std_logic_vector	(P_LMN_Mem_Add_width-1			DOWNTO 0);
@@ -541,7 +543,7 @@ begin
 	--------------------------------------------------------------------------------------
 	Mem_Port_0_IF						:	LMN_Mem_IF
 	GENERIC	MAP(
-		mem_depth						=>	P_LMN_Mem_Add_width)
+		addr_width						=>	P_LMN_Mem_Add_width)
 	PORT	MAP(
 		clk								=>	clk,
 		rst								=>	rst,
@@ -565,7 +567,7 @@ begin
 	--------------------------------------------------------------------------------------
 	Mem_Port_1_IF						:	LMN_Mem_IF
 	GENERIC	MAP(
-		mem_depth						=>	2**P_LMN_Mem_Add_width)
+		addr_width						=>	P_LMN_Mem_Add_width)
 	PORT	MAP(
 		clk								=>	clk,
 		rst								=>	rst,

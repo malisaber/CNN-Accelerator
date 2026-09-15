@@ -118,8 +118,11 @@ architecture Behavioral of UA_datapath is
 	SIGNAL	BAdd_val	:	std_logic_vector(P_USA_Add_size-1	DOWNTO	0);
 	SIGNAL	CAdd_val	:	std_logic_vector(P_USA_Cnt_size-1	DOWNTO	0);
 	SIGNAL	IAdd_val	:	std_logic_vector(P_USA_Add_size-1	DOWNTO	0);
+	SIGNAL	N_Kern_max	:	std_logic_vector(P_kernel_size-1	DOWNTO	0);
+	SIGNAL	N_Colm_max	:	std_logic_vector(P_column_size-1	DOWNTO	0);
 	------------------------------------------------------------------------
 	SIGNAL	tmp			:	std_logic_vector(P_USA_Cnt_size-1	DOWNTO	0);
+	------------------------------------------------------------------------
 	------------------------------------------------------------------------
 begin
 	------------------------------------------------------------------------
@@ -183,14 +186,14 @@ begin
 		clk				=>	clk_w,
 		rst				=>	rst_w,
 		ini				=>	init,
-		Cntr1_Max		=>	"000"	&	Kern_max(3),
+		Cntr1_Max		=>	N_Kern_max,
 		Cntr1_inc		=>	Kern_inc,
 		Cntr1_val		=>	Kern_val,
-		Cntr1_eq		=>	Kern_eq	,
-		Cntr2_Max		=>	"000"	&	Colm_max(3),
+		Cntr1_eq		=>	Kern_eq,
+		Cntr2_Max		=>	N_Colm_max,
 		Cntr2_inc		=>	Colm_inc,
 		Cntr2_val		=>	Colm_val,
-		Cntr2_eq		=>	Colm_eq	,
+		Cntr2_eq		=>	Colm_eq,
 		Cntr3_Max		=>	Chan_max,
 		Cntr3_inc		=>	Chan_inc,
 		Cntr3_val		=>	Chan_val,
@@ -204,6 +207,8 @@ begin
 		Cntr5_val		=>	OPEN,
 		Cntr5_eq		=>	OPEN);
 		Phys_val		<=	Phys_vls;
+	N_Kern_max			<=	"000"	&	Kern_max(3);
+	N_Colm_max			<=	"000"	&	Colm_max(3);
 	------------------------------------------------------------------------
 	PROCESS	(clk_w, rst_w)
 	BEGIN
