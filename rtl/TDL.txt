@@ -42,6 +42,7 @@ To Do List:
 ┃╳│	35	│	Hardware -> considering increasing the Kern, Colm, Chan sizes									│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	36	│	Hardware ->	Removing the local memory node's memories											│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	37	│	Hardware ->	separate clock domain for memory hierarchy											│ ☐	│	VERY HIGH		│					│╳┃
+┃╳│	38	│	Hardware ->	adding support for deconvolution layers												│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│		│																									│	│					│					│╳┃
 ┃╳│		│																									│	│					│					│╳┃
 ┃╳│		│																									│	│					│					│╳┃

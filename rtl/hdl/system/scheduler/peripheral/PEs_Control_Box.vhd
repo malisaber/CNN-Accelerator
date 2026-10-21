@@ -169,9 +169,9 @@ begin
 				FOR C IN 0 TO 3	LOOP
 					mem(4*r+c)(1		DOWNTO 0)	<=	CMD_UPA_status(r+1,c+1);	--	CMD_UPA_status
 					mem(4*r+c)(17)					<=	'0';						--	CMD_ACK
-					IF Edge_detector(r,c) = '1' THEN
+					IF Edge_detector(r+1,c+1) = '1' THEN
 						IF  mem(4*r+c)(31 DOWNTO 20) /= X"000" THEN
-							mem(4*r+c)(31 DOWNTO 20) = std_logic_vector(unsigned(mem(4*r+c)(31 DOWNTO 20))	-	1);
+							mem(4*r+c)(31 DOWNTO 20) <= std_logic_vector(unsigned(mem(4*r+c)(31 DOWNTO 20))	-	1);
 						END IF;
 					END IF;
 				END LOOP;

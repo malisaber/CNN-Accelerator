@@ -71,7 +71,7 @@ void Bline_Initiate_STA_ECs		(	const unsigned int	Capacity,
 		unsigned int vlt = (Control_word[idx] >>	0)	& 0xF;
 		unsigned int pln = (Control_word[idx] >>	4)	& 0xF;
 		unsigned int cnt = (Control_word[idx] >>	20)	& 0xFFF;
-		PSU_EC_CNTR_start_with_config(pln, STA, vlt, cnt, 1, 0, 1);
+		PSU_EC_CNTR_start_with_config(pln, STA, vlt, cnt-1, 1, 0, 1);
 	}
 }
 
