@@ -305,7 +305,7 @@ architecture Behavioral of LMN is
 	COMPONENT	LMN_memory_8_512X16_2_P
 	PORT(		
 		clk								:	IN	std_logic;
-		MEM_1_Add						:	IN	std_logic_vector(9		DOWNTO 0);
+		MEM_1_Add						:	IN	std_logic_vector(11		DOWNTO 0);
 		MEM_1_wen						:	IN	std_logic;
 		MEM_1_Dout_0					:	OUT	std_logic_vector(15		DOWNTO 0);
 		MEM_1_Dout_1					:	OUT	std_logic_vector(15		DOWNTO 0);
@@ -323,7 +323,7 @@ architecture Behavioral of LMN is
 		MEM_1_Din_5						:	IN	std_logic_vector(15		DOWNTO 0);
 		MEM_1_Din_6						:	IN	std_logic_vector(15		DOWNTO 0);
 		MEM_1_Din_7						:	IN	std_logic_vector(15		DOWNTO 0);
-		MEM_2_Add						:	IN	std_logic_vector(9		DOWNTO 0);
+		MEM_2_Add						:	IN	std_logic_vector(11		DOWNTO 0);
 		MEM_2_wen						:	IN	std_logic;
 		MEM_2_Dout_0					:	OUT	std_logic_vector(15		DOWNTO 0);
 		MEM_2_Dout_1					:	OUT	std_logic_vector(15		DOWNTO 0);
@@ -1192,8 +1192,13 @@ begin
 		END GENERATE;
 	END GENERATE;
 	--------------------------------------------------------------------------------------
-	PROCESS (	MSB_MSM,	SSB_SSM,	MSB_read,	MSB_write,		MSB_Add,	SSB_Dout,
-				MSB_Cnt,	MSB_Dout,	MSB_Dout_rdy,	SSB_done,	SSB_wait,	SSB_Dout_rdy)
+	PROCESS (	MSB_MSM,		SSB_SSM,		MSB_read,		MSB_write,			
+				SSB_Dout_0,		SSB_Dout_1,		SSB_Dout_2,		SSB_Dout_3,
+				SSB_Dout_4,		SSB_Dout_5,		SSB_Dout_6,		SSB_Dout_7,
+				MSB_Dout_0,		MSB_Dout_1,		MSB_Dout_2,		MSB_Dout_3,	
+				MSB_Dout_4,		MSB_Dout_5,		MSB_Dout_6,		MSB_Dout_7,	
+				MSB_Dout_rdy,	SSB_done,		SSB_wait,		SSB_Dout_rdy,
+				MSB_Add,		MSB_Cnt)
 	BEGIN
 		----------------------------------------------------------------------------------
 		FOR	i	IN NOM-1	DOWNTO	0	LOOP

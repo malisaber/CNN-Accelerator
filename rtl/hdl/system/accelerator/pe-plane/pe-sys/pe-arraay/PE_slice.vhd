@@ -66,7 +66,7 @@ architecture Behavioral of PE_slice is
 	END COMPONENT;
 	------------------------------------------------------------------------
 	------------------------------------------------------------------------
-	COMPONENT	CH_buffer_8_3X16
+	COMPONENT	CH_buffer_8_32X16
 	PORT(
 		clk								:	IN	std_logic;
 		clk_w							:	IN	std_logic;
@@ -86,7 +86,7 @@ architecture Behavioral of PE_slice is
 	END COMPONENT;
 	------------------------------------------------------------------------
 	------------------------------------------------------------------------
-	COMPONENT	OCH_buffer_8_3X16
+	COMPONENT	OCH_buffer_8_32X16
 	PORT(
 		clk								:	IN	std_logic;
 		wen								:	IN	std_logic;
@@ -96,13 +96,13 @@ architecture Behavioral of PE_slice is
 		wide_R_addr						:	IN	std_logic_vector(P_OFM_Add_size-1		DOWNTO 0);
 		data_in							:	IN	std_logic_vector(P_word_size-1			DOWNTO 0);
 		data_out_1						:	OUT	std_logic_vector(P_word_size-1			DOWNTO 0);
-		wide_R_data_0					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
-		wide_R_data_1					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
-		wide_R_data_2					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
-		wide_R_data_3					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
-		wide_R_data_4					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
-		wide_R_data_5					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
-		wide_R_data_6					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
+		wide_R_data_0					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		wide_R_data_1					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		wide_R_data_2					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		wide_R_data_3					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		wide_R_data_4					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		wide_R_data_5					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		wide_R_data_6					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		wide_R_data_7					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
 	END COMPONENT;      				
 	------------------------------------------------------------------------
@@ -208,7 +208,7 @@ begin
 	-------------------------------------------------------------------
 	Row_WGT_gen							:	FOR r IN 1 TO 3 GENERATE
 		Col_WGT_gen						:	FOR c IN 1 TO 3 GENERATE
-			WCH_buff_rc					:	CH_buffer
+			WCH_buff_rc					:	CH_buffer_8_32X16
 			PORT	MAP(    			
 				clk						=>	clk,
 				clk_w					=>	clk_w,
@@ -283,7 +283,7 @@ begin
 	--	OB_PingPong
 	-------------------------------------------------------------------
 	OB_wen_Ping							<=	OB_wen AND Ping_RR;
-	OCH_buff_Ping						:	OCH_buffer
+	OCH_buff_Ping						:	OCH_buffer_8_32X16
 	PORT	MAP(				
 		clk								=>	clk,
 		wen								=>	OB_wen_Ping,
@@ -303,7 +303,7 @@ begin
 		wide_R_data_7					=>	OFM_data_Pi_7);
 	-------------------------------------------------------------------
 	OB_wen_Pong							<=	OB_wen AND Pong_RR;
-	OCH_buff_Pong						:	OCH_buffer
+	OCH_buff_Pong						:	OCH_buffer_8_32X16
 	PORT	MAP(				
 		clk								=>	clk,
 		wen								=>	OB_wen_Pong,

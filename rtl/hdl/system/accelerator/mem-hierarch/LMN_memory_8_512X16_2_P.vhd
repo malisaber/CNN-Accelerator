@@ -74,8 +74,8 @@ architecture Behavioral of LMN_memory_8_512X16_2_P is
 	SIGNAL	wen1_b			:	std_logic;
 	SIGNAL	wen2_b			:	std_logic;
 	--------------------------------------------------------------------------------------
-	SIGNAL	add1			:	std_logic+vector(8	DOWNTO	0);
-	SIGNAL	add2			:	std_logic+vector(8	DOWNTO	0);
+	SIGNAL	add1			:	std_logic_vector(8	DOWNTO	0);
+	SIGNAL	add2			:	std_logic_vector(8	DOWNTO	0);
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 begin

@@ -2,7 +2,7 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE work.my_pack_v2.ALL;
 
-entity OCH_buffer_8_3X16 is
+entity OCH_buffer_8_32X16 is
 	PORT(
 		clk					:	IN	std_logic;
 		wen					:	IN	std_logic;
@@ -20,9 +20,9 @@ entity OCH_buffer_8_3X16 is
 		wide_R_data_5		:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO	0);
 		wide_R_data_6		:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO	0);
 		wide_R_data_7		:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO	0));
-end OCH_buffer_8_3X16;
+end OCH_buffer_8_32X16;
 
-architecture Behavioral of OCH_buffer_8_3X16 is
+architecture Behavioral of OCH_buffer_8_32X16 is
 	------------------------------------------------------------------------
 	------------------------------------------------------------------------
 	--	COMPONENTS

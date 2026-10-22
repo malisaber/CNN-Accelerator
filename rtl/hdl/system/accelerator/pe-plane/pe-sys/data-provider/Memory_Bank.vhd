@@ -20,7 +20,14 @@ entity Memory_Bank is
 		M_wen			:	IN	std_logic;
 		M_Radd			:	IN	std_logic_vector(P_IFM_Add_size-1	DOWNTO 0);
 		M_Wadd			:	IN	std_logic_vector(P_IFM_Add_size-1	DOWNTO 0);
-		M_Din			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Din_0			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Din_1			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Din_2			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Din_3			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Din_4			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Din_5			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Din_6			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Din_7			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		M_Dout			:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0));
 end Memory_Bank;
 
@@ -29,7 +36,7 @@ architecture Behavioral of Memory_Bank is
 	--------------------------------------------------------------------------
 	--		COMPONENTs
 	--------------------------------------------------------------------------
-	COMPONENT	CH_buffer
+	COMPONENT	CH_buffer_8_32X16
 	PORT(
 		clk				:	IN	std_logic;
 		clk_w			:	IN	std_logic;
@@ -37,7 +44,14 @@ architecture Behavioral of Memory_Bank is
 		wen				:	IN	std_logic;
 		read_add		:	IN	std_logic_vector(P_IFM_Add_size-1	DOWNTO 0);
 		write_add		:	IN	std_logic_vector(P_IFM_Add_size-1	DOWNTO 0);
-		data_in			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		data_in_0		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		data_in_1		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		data_in_2		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		data_in_3		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		data_in_4		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		data_in_5		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		data_in_6		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		data_in_7		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		data_out		:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0));
 	END COMPONENT;
 	--------------------------------------------------------------------------
@@ -52,7 +66,7 @@ begin
 	--------------------------------------------------------------------------
 	--		INSTANCES
 	--------------------------------------------------------------------------
-	Bank				:	CH_buffer
+	Bank				:	CH_buffer_8_32X16
 	PORT	MAP(
 		clk				=>	clk,
 		clk_w			=>	clk_w,
@@ -60,7 +74,14 @@ begin
 		wen				=>	M_wen,
 		read_add		=>	M_Radd,
 		write_add		=>	M_Wadd,
-		data_in			=>	M_Din,
+		data_in_0		=>	M_Din_0,
+		data_in_1		=>	M_Din_1,
+		data_in_2		=>	M_Din_2,
+		data_in_3		=>	M_Din_3,
+		data_in_4		=>	M_Din_4,
+		data_in_5		=>	M_Din_5,
+		data_in_6		=>	M_Din_6,
+		data_in_7		=>	M_Din_7,
 		data_out		=>	M_Dout);
 	--------------------------------------------------------------------------
 	--------------------------------------------------------------------------

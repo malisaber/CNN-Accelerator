@@ -17,7 +17,7 @@ package MY_Pack_v2	IS
 	
 
 	TYPE		P_SEMI_MEM_IF_type				IS	(P_SEMI_MEM_IF_USE_Raw, P_SEMI_MEM_IF_USE_CasHMC);
-	CONSTANT	P_SEMI_MEM_IF_in_use			:	P_SEMI_MEM_IF_type	:=	P_SEMI_MEM_IF_USE_Raw;
+	CONSTANT	P_SEMI_MEM_IF_in_use			:	P_SEMI_MEM_IF_type	:=	P_SEMI_MEM_IF_USE_CasHMC;
 
 
 	-- Main Memory Size, 
@@ -459,7 +459,7 @@ package MY_Pack_v2	IS
 	END RECORD;	
 	
 	
-	TYPE		CU_Low_level_mem_4X4			IS	ARRAY	(1 TO 4, 1 TO 4)	OF	CU_Low_level_mem;
+	--TYPE		CU_Low_level_mem_4X4			IS	ARRAY	(1 TO 4, 1 TO 4)	OF	CU_Low_level_mem;
 	TYPE		WB_Low_level_mem_4X4			IS	ARRAY	(1 TO 4, 1 TO 4)	OF	WB_Low_level_mem;
 	TYPE		MB_Low_level_mem_4X4			IS	ARRAY	(1 TO 4, 1 TO 4)	OF	MB_Low_level_mem;
 	

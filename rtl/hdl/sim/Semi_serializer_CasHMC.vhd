@@ -158,7 +158,14 @@ architecture Behavioral of Semi_serializer_CasHMC is
 	SIGNAL	MEM_Dout_5					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 	SIGNAL	MEM_Dout_6					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 	SIGNAL	MEM_Dout_7					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
-	SIGNAL	OGM_2VCU_MD_out_temp		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp_0		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp_1		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp_2		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp_3		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp_4		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp_5		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp_6		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp_7		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 	SIGNAL	OGM_2VCU_MD_out_rdy_tmp		:	std_logic;
 	--------------------------------------------------------------------------
 	--------------------------------------------------------------------------

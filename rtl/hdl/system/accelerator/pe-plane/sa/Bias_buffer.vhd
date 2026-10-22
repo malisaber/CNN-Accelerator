@@ -8,13 +8,13 @@ entity Bias_buffer is
 		write_add			:	IN	std_logic_vector(3		DOWNTO	0);
 		wide_R_addr			:	IN	std_logic_vector(3		DOWNTO	0);
 		data_in				:	IN	std_logic_vector(15		DOWNTO	0);
-		wide_R_data_0		:	OUT	std_logic_vector(15		DOWNTO	0));
-		wide_R_data_1		:	OUT	std_logic_vector(15		DOWNTO	0));
-		wide_R_data_2		:	OUT	std_logic_vector(15		DOWNTO	0));
-		wide_R_data_3		:	OUT	std_logic_vector(15		DOWNTO	0));
-		wide_R_data_4		:	OUT	std_logic_vector(15		DOWNTO	0));
-		wide_R_data_5		:	OUT	std_logic_vector(15		DOWNTO	0));
-		wide_R_data_6		:	OUT	std_logic_vector(15		DOWNTO	0));
+		wide_R_data_0		:	OUT	std_logic_vector(15		DOWNTO	0);
+		wide_R_data_1		:	OUT	std_logic_vector(15		DOWNTO	0);
+		wide_R_data_2		:	OUT	std_logic_vector(15		DOWNTO	0);
+		wide_R_data_3		:	OUT	std_logic_vector(15		DOWNTO	0);
+		wide_R_data_4		:	OUT	std_logic_vector(15		DOWNTO	0);
+		wide_R_data_5		:	OUT	std_logic_vector(15		DOWNTO	0);
+		wide_R_data_6		:	OUT	std_logic_vector(15		DOWNTO	0);
 		wide_R_data_7		:	OUT	std_logic_vector(15		DOWNTO	0));
 end Bias_buffer;
 

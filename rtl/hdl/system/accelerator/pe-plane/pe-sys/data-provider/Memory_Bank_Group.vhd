@@ -45,7 +45,14 @@ architecture Behavioral of Memory_Bank_Group is
 		M_wen			:	IN	std_logic;
 		M_Radd			:	IN	std_logic_vector(P_IFM_Add_size-1	DOWNTO 0);
 		M_Wadd			:	IN	std_logic_vector(P_IFM_Add_size-1	DOWNTO 0);
-		M_Din			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Din_0			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Din_1			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Din_2			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Din_3			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Din_4			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Din_5			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Din_6			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		M_Din_7			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		M_Dout			:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0));
 	END COMPONENT;
 	--------------------------------------------------------------------------
@@ -71,7 +78,14 @@ begin
 		M_wen			=>	low_lvl_wen(0),
 		M_Radd			=>	M_Radd,
 		M_Wadd			=>	low_lvl_sig.Wadd,
-		M_Din			=>	low_lvl_sig.Wdata,
+		M_Din_0			=>	low_lvl_sig.Wdata_0,
+		M_Din_1			=>	low_lvl_sig.Wdata_1,
+		M_Din_2			=>	low_lvl_sig.Wdata_2,
+		M_Din_3			=>	low_lvl_sig.Wdata_3,
+		M_Din_4			=>	low_lvl_sig.Wdata_4,
+		M_Din_5			=>	low_lvl_sig.Wdata_5,
+		M_Din_6			=>	low_lvl_sig.Wdata_6,
+		M_Din_7			=>	low_lvl_sig.Wdata_7,
 		M_Dout			=>	M_Dout_0);
 	--------------------------------------------------------------------------
 	MB_1				:	Memory_Bank
@@ -90,7 +104,14 @@ begin
 		M_wen			=>	low_lvl_wen(1),
 		M_Radd			=>	M_Radd,
 		M_Wadd			=>	low_lvl_sig.Wadd,
-		M_Din			=>	low_lvl_sig.Wdata,
+		M_Din_0			=>	low_lvl_sig.Wdata_0,
+		M_Din_1			=>	low_lvl_sig.Wdata_1,
+		M_Din_2			=>	low_lvl_sig.Wdata_2,
+		M_Din_3			=>	low_lvl_sig.Wdata_3,
+		M_Din_4			=>	low_lvl_sig.Wdata_4,
+		M_Din_5			=>	low_lvl_sig.Wdata_5,
+		M_Din_6			=>	low_lvl_sig.Wdata_6,
+		M_Din_7			=>	low_lvl_sig.Wdata_7,
 		M_Dout			=>	M_Dout_1);
 	--------------------------------------------------------------------------
 	MB_2				:	Memory_Bank
@@ -109,7 +130,14 @@ begin
 		M_wen			=>	low_lvl_wen(2),
 		M_Radd			=>	M_Radd,
 		M_Wadd			=>	low_lvl_sig.Wadd,
-		M_Din			=>	low_lvl_sig.Wdata,
+		M_Din_0			=>	low_lvl_sig.Wdata_0,
+		M_Din_1			=>	low_lvl_sig.Wdata_1,
+		M_Din_2			=>	low_lvl_sig.Wdata_2,
+		M_Din_3			=>	low_lvl_sig.Wdata_3,
+		M_Din_4			=>	low_lvl_sig.Wdata_4,
+		M_Din_5			=>	low_lvl_sig.Wdata_5,
+		M_Din_6			=>	low_lvl_sig.Wdata_6,
+		M_Din_7			=>	low_lvl_sig.Wdata_7,
 		M_Dout			=>	M_Dout_2);
 	--------------------------------------------------------------------------
 	MB_3				:	Memory_Bank
@@ -128,7 +156,14 @@ begin
 		M_wen			=>	low_lvl_wen(3),
 		M_Radd			=>	M_Radd,
 		M_Wadd			=>	low_lvl_sig.Wadd,
-		M_Din			=>	low_lvl_sig.Wdata,
+		M_Din_0			=>	low_lvl_sig.Wdata_0,
+		M_Din_1			=>	low_lvl_sig.Wdata_1,
+		M_Din_2			=>	low_lvl_sig.Wdata_2,
+		M_Din_3			=>	low_lvl_sig.Wdata_3,
+		M_Din_4			=>	low_lvl_sig.Wdata_4,
+		M_Din_5			=>	low_lvl_sig.Wdata_5,
+		M_Din_6			=>	low_lvl_sig.Wdata_6,
+		M_Din_7			=>	low_lvl_sig.Wdata_7,
 		M_Dout			=>	M_Dout_3);
 	--------------------------------------------------------------------------
 	--------------------------------------------------------------------------

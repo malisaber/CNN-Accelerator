@@ -38,7 +38,7 @@ package MY_Pack_v2	IS
 	CONSTANT	P_OFM_Add_size					:	INTEGER	:=	8;
 				
 	CONSTANT	P_word_size						:	INTEGER	:=	16;
-	CONSTANT	P_MEMH_word_size				:	INTEGER	:=	128;
+	CONSTANT	P_MEMH_word_size				:	INTEGER	:=	P_word_size;
 				
 	CONSTANT	P_Pad_size						:	INTEGER	:=	2;
 	CONSTANT	P_kernel_size					:	INTEGER	:=	4;
@@ -265,21 +265,35 @@ package MY_Pack_v2	IS
 				OFM_add							=>	(OTHERS => '0'));
 					
 					
-	TYPE		CU_Low_level_mem				IS	RECORD
-				Wadd							:	std_logic_vector(P_CU_add_size+4-1	DOWNTO	0);
-				Wdata							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
-	END RECORD;				
+	--TYPE		CU_Low_level_mem				IS	RECORD
+	--			Wadd							:	std_logic_vector(P_CU_add_size+4-1	DOWNTO	0);
+	--			Wdata							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+	--END RECORD;				
 					
 					
 	TYPE		MB_Low_level_mem				IS	RECORD
 				Wadd							:	std_logic_vector(P_IFM_Add_size-1	DOWNTO	0);
-				Wdata							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+				Wdata_0							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+				Wdata_1							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+				Wdata_2							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+				Wdata_3							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+				Wdata_4							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+				Wdata_5							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+				Wdata_6							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+				Wdata_7							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
 	END RECORD;				
 					
 					
 	TYPE		WB_Low_level_mem				IS	RECORD
 				Wadd							:	std_logic_vector(P_WFM_Add_size-1	DOWNTO	0);
-				Wdata							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+				Wdata_0							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+				Wdata_1							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+				Wdata_2							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+				Wdata_3							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+				Wdata_4							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+				Wdata_5							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+				Wdata_6							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
+				Wdata_7							:	std_logic_vector(P_MEMH_word_size-1	DOWNTO	0);
 	END RECORD;	
 		
 		

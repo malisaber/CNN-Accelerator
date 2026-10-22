@@ -2,7 +2,7 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE work.my_pack_v2.ALL;
 
-entity CH_buffer_8_3X16 is
+entity CH_buffer_8_32X16 is
 	PORT(
 		clk					:	IN	std_logic;
 		clk_w				:	IN	std_logic;
@@ -19,9 +19,9 @@ entity CH_buffer_8_3X16 is
 		data_in_6			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		data_in_7			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		data_out			:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0));
-end CH_buffer_8_3X16;
+end CH_buffer_8_32X16;
 
-architecture Behavioral of CH_buffer_8_3X16 is
+architecture Behavioral of CH_buffer_8_32X16 is
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	COMPONENT	sram_32X16_freepdk45_2rw

@@ -334,14 +334,14 @@ begin
 		write_add						=>	TOP_Bias_Add,
 		wide_R_addr						=>	Kern_val,
 		data_in							=>	TOP_Bias_val,
-		wide_R_data_0					=>	OP_BIS,
-		wide_R_data_1					=>	OP_BIS,
-		wide_R_data_2					=>	OP_BIS,
-		wide_R_data_3					=>	OP_BIS,
-		wide_R_data_4					=>	OP_BIS,
-		wide_R_data_5					=>	OP_BIS,
-		wide_R_data_6					=>	OP_BIS,
-		wide_R_data_7					=>	OP_BIS);
+		wide_R_data_0					=>	OP_BIS_0,
+		wide_R_data_1					=>	OP_BIS_1,
+		wide_R_data_2					=>	OP_BIS_2,
+		wide_R_data_3					=>	OP_BIS_3,
+		wide_R_data_4					=>	OP_BIS_4,
+		wide_R_data_5					=>	OP_BIS_5,
+		wide_R_data_6					=>	OP_BIS_6,
+		wide_R_data_7					=>	OP_BIS_7);
 	------------------------------------------------------------------------
 	--Bias_Memory						:	LMN_memory_2_P 
 	--GENERIC	MAP(
