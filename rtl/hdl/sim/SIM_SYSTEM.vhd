@@ -306,7 +306,7 @@ BEGIN
 			
 			-- Generating the CasHMC semi mem interface
 			SEMI_MEM_IF_GEN_CasHMC		:	IF P_SEMI_MEM_IF_in_use = P_SEMI_MEM_IF_USE_CasHMC	GENERATE
-				semi_ser				:	Semi_serializer_CasHMC
+				semi_ser_CasHMC			:	Semi_serializer_CasHMC
 				GENERIC	MAP(
 					BASE_ADDRESS		=>	1,
 					ENDx_ADDRESS		=>	1,

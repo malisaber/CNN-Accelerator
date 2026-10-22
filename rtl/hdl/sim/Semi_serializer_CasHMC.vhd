@@ -103,7 +103,8 @@ architecture Behavioral of Semi_serializer_CasHMC is
 		MEM_Dout_4						:	OUT	std_logic_vector(C_word_size-1 DOWNTO 0);
 		MEM_Dout_5						:	OUT	std_logic_vector(C_word_size-1 DOWNTO 0);
 		MEM_Dout_6						:	OUT	std_logic_vector(C_word_size-1 DOWNTO 0);
-		MEM_Dout_7						:	OUT	std_logic_vector(C_word_size-1 DOWNTO 0));
+		MEM_Dout_7						:	OUT	std_logic_vector(C_word_size-1 DOWNTO 0);
+		dummy							:	OUT	std_logic);
 	END	COMPONENT;
 	--------------------------------------------------------------------------
 	COMPONENT	FILE_IO_Handler	
@@ -173,7 +174,7 @@ begin
 	--------------------------------------------------------------------------
 	--	INSTANCEs
 	--------------------------------------------------------------------------
-	mem_if								:	semi_mem_if_cashmc
+	mem_if_CasHMC						:	semi_mem_if_cashmc
 	GENERIC	MAP(
 		handler_id						=>	handler_id,
 		C_PHY_ADD_SIZE					=>	P_PHY_ADD_SIZE,
@@ -228,7 +229,8 @@ begin
 		MEM_Dout_4						=>	MEM_Din_4,
 		MEM_Dout_5						=>	MEM_Din_5,
 		MEM_Dout_6						=>	MEM_Din_6,
-		MEM_Dout_7						=>	MEM_Din_7);
+		MEM_Dout_7						=>	MEM_Din_7,
+		dummy							=>	OPEN);
 	--------------------------------------------------------------------------
 	FILE_HANDLER						:	FILE_IO_Handler
 	GENERIC	MAP(

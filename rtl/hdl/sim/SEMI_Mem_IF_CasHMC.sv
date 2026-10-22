@@ -56,7 +56,8 @@ module semi_mem_if_cashmc #(
 	output	logic	[C_WORD_SIZE-1:0]		mem_dout_4,
 	output	logic	[C_WORD_SIZE-1:0]		mem_dout_5,
 	output	logic	[C_WORD_SIZE-1:0]		mem_dout_6,
-	output	logic	[C_WORD_SIZE-1:0]		mem_dout_7);
+	output	logic	[C_WORD_SIZE-1:0]		mem_dout_7,
+	output			[2:0]					dummy);
 	// ============================================================
 	// CasHMC DPI interface
 	// ============================================================
@@ -146,15 +147,18 @@ module semi_mem_if_cashmc #(
 	// ---------------------------------------------------------------------
 	// FSM state type
 	// ---------------------------------------------------------------------
-	typedef enum logic [2:0] {IDLE, LD, PUT, RESP, MEM, COMP} fsm_t;
-	fsm_t p_s, n_s;
+	//typedef enum logic [2:0] {3'b000, 3'b001, 3'b010, 3'b011, 3'b100, 3'b101} fsm_t;
+	//typedef enum logic [2:0] {IDLE, LD, PUT, RESP, MEM, COMP} fsm_t;
+	//fsm_t p_s, n_s;
+	logic [2:0] p_s;
+	logic [2:0] n_s;
 
 
 	logic [C_PHY_ADD_SIZE-1:0]	addr;
 	logic [C_PHY_CNT_SIZE:0]	cntr;	// one bit wider than bus_cnt, as in original
 	logic load, cnt, eq, eqRd128;
 	logic sdout_rdy;
-
+	(* keep = "true" *) logic [2:0]	fsm_ps;
 
 	// ============================================================
 	// HMC Clock
@@ -170,7 +174,7 @@ module semi_mem_if_cashmc #(
 	// ---------------------------------------------------------------------
 	always_ff @(posedge clk or posedge rst) begin
 		if (rst)
-			p_s <= IDLE;
+			p_s <= 3'b000;
 		else
 			p_s <= n_s;
 	end
@@ -190,22 +194,26 @@ module semi_mem_if_cashmc #(
 		byte_count	= 128;
 
 		unique case (p_s)
-			IDLE: begin
-				n_s		= bus_cs ? LD : IDLE;
+			3'b000: begin
+				fsm_ps	= 0;
+				n_s		= bus_cs ? 3'b001 : 3'b000;
 				bus_done = 1'b1;
 			end
 
-			LD: begin
-				n_s	= PUT;
+			3'b001: begin
+				fsm_ps	= 1;
+				n_s	= 3'b010;
 				load = 1'b1;
 			end
 
-			PUT: begin
-				n_s	= RESP;
+			3'b010: begin
+				fsm_ps	= 2;
+				n_s	= 3'b011;
 
 				if (bus_read)
 				begin
 					read_ok = HMC_Read(handler_id, addr, byte_count);
+					$fwrite		(log_fid, "FIOH %3d, @%12t: HMC Read	Command Issued.\n", handler_id, $time);
 					if (!read_ok)
 					begin
 						////log_fid	=	$fopen("report/DLL_Log.txt", "a");
@@ -220,6 +228,7 @@ module semi_mem_if_cashmc #(
 				if (bus_write)
 				begin
 					write_ok = HMC_Write(handler_id, addr, byte_count);
+						$fwrite		(log_fid, "FIOH %3d, @%12t: HMC Write Command Issued.\n", handler_id, $time);
 					if (!write_ok)
 					begin
 						////log_fid	=	$fopen("report/DLL_Log.txt", "a");
@@ -232,8 +241,9 @@ module semi_mem_if_cashmc #(
 				end
 			end
 
-			RESP: begin
-				n_s = RESP;
+			3'b011: begin
+				fsm_ps	= 3;
+				n_s = 3'b011;
 				if (HMC_HasResponse(handler_id))
 				begin
 					
@@ -295,21 +305,24 @@ module semi_mem_if_cashmc #(
 							$fatal(1);
 						end
 
-						n_s = MEM;
+						n_s = 3'b100;
+						$fwrite		(log_fid, "FIOH %3d, @%12t: HMC Response Receive.\n", handler_id, $time);
 					end
 				end
 			end
 
-			MEM: begin
-				n_s			= eq	?	COMP	:	(eqRd128	?	PUT		:	MEM);
+			3'b100: begin
+				fsm_ps		= 4;
+				n_s			= eq	?	3'b101	:	(eqRd128	?	3'b010		:	3'b100);
 				sdout_rdy	= bus_read;
 				bus_wait	= 1'b0;
 				cnt			= bus_read ? 1'b1 : bus_sd_in_rdy;
 				mem_wen		= bus_write & bus_sd_in_rdy;
 			end
 
-			COMP: begin
-				n_s			= bus_cs ? COMP : IDLE;
+			3'b101: begin
+				fsm_ps		= 5;
+				n_s			= bus_cs ? 3'b101 : 3'b000;
 				bus_done	= 1'b1;
 			end
 
@@ -376,7 +389,7 @@ module semi_mem_if_cashmc #(
 	assign mem_add		= addr;
 	assign mem_read_op	= bus_read;
 	assign mem_write_op	= bus_write;
-
+	assign dummy		= fsm_ps;
 
 	// ---------------------------------------------------------------------
 	// Initializing CasHMC
