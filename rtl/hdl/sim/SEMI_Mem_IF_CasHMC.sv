@@ -15,20 +15,48 @@ module semi_mem_if_cashmc #(
 	output logic							bus_wait,
 	input	logic							bus_read,
 	input	logic							bus_write,
-	input	logic [C_PHY_ADD_SIZE-1:0]	 bus_add,
-	input	logic [C_PHY_CNT_SIZE-1:0]	 bus_cnt,
-	output logic [C_WORD_SIZE-1:0]		bus_sd_out,
-	output logic							bus_sd_out_rdy,
-	input	logic [C_WORD_SIZE-1:0]		bus_sd_in,
+	input	logic	[C_PHY_ADD_SIZE-1:0]	bus_add,
+	input	logic	[C_PHY_CNT_SIZE-1:0]	bus_cnt,
+	output	logic	[C_WORD_SIZE-1:0]		bus_sd_out_0,
+	output	logic	[C_WORD_SIZE-1:0]		bus_sd_out_1,
+	output	logic	[C_WORD_SIZE-1:0]		bus_sd_out_2,
+	output	logic	[C_WORD_SIZE-1:0]		bus_sd_out_3,
+	output	logic	[C_WORD_SIZE-1:0]		bus_sd_out_4,
+	output	logic	[C_WORD_SIZE-1:0]		bus_sd_out_5,
+	output	logic	[C_WORD_SIZE-1:0]		bus_sd_out_6,
+	output	logic	[C_WORD_SIZE-1:0]		bus_sd_out_7,
+	output	logic							bus_sd_out_rdy,
+	input	logic	[C_WORD_SIZE-1:0]		bus_sd_in_0,
+	input	logic	[C_WORD_SIZE-1:0]		bus_sd_in_1,
+	input	logic	[C_WORD_SIZE-1:0]		bus_sd_in_2,
+	input	logic	[C_WORD_SIZE-1:0]		bus_sd_in_3,
+	input	logic	[C_WORD_SIZE-1:0]		bus_sd_in_4,
+	input	logic	[C_WORD_SIZE-1:0]		bus_sd_in_5,
+	input	logic	[C_WORD_SIZE-1:0]		bus_sd_in_6,
+	input	logic	[C_WORD_SIZE-1:0]		bus_sd_in_7,
 	input	logic							bus_sd_in_rdy,
 
 	// Memory-side interface
-	output logic							mem_read_op,
-	output logic							mem_write_op,
-	output logic [C_PHY_ADD_SIZE-1:0]	 mem_add,
-	output logic							mem_wen,
-	input	logic [C_WORD_SIZE-1:0]		mem_din,
-	output logic [C_WORD_SIZE-1:0]		mem_dout
+	output	logic							mem_read_op,
+	output	logic							mem_write_op,
+	output	logic	[C_PHY_ADD_SIZE-1:0]	mem_add,
+	output	logic							mem_wen,
+	input	logic	[C_WORD_SIZE-1:0]		mem_din_0,
+	input	logic	[C_WORD_SIZE-1:0]		mem_din_1,
+	input	logic	[C_WORD_SIZE-1:0]		mem_din_2,
+	input	logic	[C_WORD_SIZE-1:0]		mem_din_3,
+	input	logic	[C_WORD_SIZE-1:0]		mem_din_4,
+	input	logic	[C_WORD_SIZE-1:0]		mem_din_5,
+	input	logic	[C_WORD_SIZE-1:0]		mem_din_6,
+	input	logic	[C_WORD_SIZE-1:0]		mem_din_7,
+	output	logic	[C_WORD_SIZE-1:0]		mem_dout_0,
+	output	logic	[C_WORD_SIZE-1:0]		mem_dout_1,
+	output	logic	[C_WORD_SIZE-1:0]		mem_dout_2,
+	output	logic	[C_WORD_SIZE-1:0]		mem_dout_3,
+	output	logic	[C_WORD_SIZE-1:0]		mem_dout_4,
+	output	logic	[C_WORD_SIZE-1:0]		mem_dout_5,
+	output	logic	[C_WORD_SIZE-1:0]		mem_dout_6,
+	output	logic	[C_WORD_SIZE-1:0]		mem_dout_7,
 );
 	// ============================================================
 	// CasHMC DPI interface
@@ -243,10 +271,24 @@ module semi_mem_if_cashmc #(
 	always_ff @(posedge clk or posedge rst) begin
 		if (rst) begin
 			bus_sd_out_rdy <= 1'b0;
-			bus_sd_out	 <= '0;
+			bus_sd_out_0	<= '0;
+			bus_sd_out_1	<= '0;
+			bus_sd_out_2	<= '0;
+			bus_sd_out_3	<= '0;
+			bus_sd_out_4	<= '0;
+			bus_sd_out_5	<= '0;
+			bus_sd_out_6	<= '0;
+			bus_sd_out_7	<= '0;
 		end else begin
-			bus_sd_out_rdy <= sdout_rdy;
-			bus_sd_out	 <= mem_din;
+			bus_sd_out_rdy	<= sdout_rdy;
+			bus_sd_out_0	<= mem_din_0;
+			bus_sd_out_1	<= mem_din_1;
+			bus_sd_out_2	<= mem_din_2;
+			bus_sd_out_3	<= mem_din_3;
+			bus_sd_out_4	<= mem_din_4;
+			bus_sd_out_5	<= mem_din_5;
+			bus_sd_out_6	<= mem_din_6;
+			bus_sd_out_7	<= mem_din_7;
 		end
 	end
 
@@ -270,7 +312,14 @@ module semi_mem_if_cashmc #(
 	// Combinational assigns
 	// ---------------------------------------------------------------------
 	assign eq			= (cntr == 1) ? 1'b1 : 1'b0;
-	assign mem_dout		= bus_sd_in;
+	assign mem_dout_0	= bus_sd_in_0;
+	assign mem_dout_1	= bus_sd_in_1;
+	assign mem_dout_2	= bus_sd_in_2;
+	assign mem_dout_3	= bus_sd_in_3;
+	assign mem_dout_4	= bus_sd_in_4;
+	assign mem_dout_5	= bus_sd_in_5;
+	assign mem_dout_6	= bus_sd_in_6;
+	assign mem_dout_7	= bus_sd_in_7;
 	assign mem_add		= addr;
 	assign mem_read_op	= bus_read;
 	assign mem_write_op	= bus_write;

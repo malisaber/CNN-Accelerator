@@ -27,7 +27,14 @@ entity PE_slice is
 		
 		--		High Level Cont
 		OFM_add							:	IN	std_logic_vector(P_OFM_Add_size-1	DOWNTO 0);
-		OFM_data						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OFM_data_0						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OFM_data_1						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OFM_data_2						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OFM_data_3						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OFM_data_4						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OFM_data_5						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OFM_data_6						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OFM_data_7						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		pipo_ready						:	OUT	std_logic;
 		SA_Start						:	OUT	std_logic;
 		SA_ACK							:	IN	std_logic);
@@ -59,7 +66,7 @@ architecture Behavioral of PE_slice is
 	END COMPONENT;
 	------------------------------------------------------------------------
 	------------------------------------------------------------------------
-	COMPONENT	CH_buffer
+	COMPONENT	CH_buffer_8_3X16
 	PORT(
 		clk								:	IN	std_logic;
 		clk_w							:	IN	std_logic;
@@ -67,12 +74,19 @@ architecture Behavioral of PE_slice is
 		wen								:	IN	std_logic;
 		read_add						:	IN	std_logic_vector(P_IFM_Add_size-1	DOWNTO 0);
 		write_add						:	IN	std_logic_vector(P_IFM_Add_size-1	DOWNTO 0);
-		data_in							:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		data_in_0						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		data_in_1						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		data_in_2						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		data_in_3						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		data_in_4						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		data_in_5						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		data_in_6						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		data_in_7						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		data_out						:	OUT	std_logic_vector(P_word_size-1		DOWNTO 0));
 	END COMPONENT;
 	------------------------------------------------------------------------
 	------------------------------------------------------------------------
-	COMPONENT	OCH_buffer
+	COMPONENT	OCH_buffer_8_3X16
 	PORT(
 		clk								:	IN	std_logic;
 		wen								:	IN	std_logic;
@@ -82,7 +96,14 @@ architecture Behavioral of PE_slice is
 		wide_R_addr						:	IN	std_logic_vector(P_OFM_Add_size-1		DOWNTO 0);
 		data_in							:	IN	std_logic_vector(P_word_size-1			DOWNTO 0);
 		data_out_1						:	OUT	std_logic_vector(P_word_size-1			DOWNTO 0);
-		wide_R_data						:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
+		wide_R_data_0					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
+		wide_R_data_1					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
+		wide_R_data_2					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
+		wide_R_data_3					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
+		wide_R_data_4					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
+		wide_R_data_5					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
+		wide_R_data_6					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
+		wide_R_data_7					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0));
 	END COMPONENT;      				
 	------------------------------------------------------------------------
 	------------------------------------------------------------------------
@@ -104,8 +125,22 @@ architecture Behavioral of PE_slice is
 	SIGNAL	OB_Rdata					:	std_logic_vector(P_word_size-1		DOWNTO 0);
 	SIGNAL	OB_Rdata_R					:	std_logic_vector(P_word_size-1		DOWNTO 0);
 	SIGNAL	OB_Rdata_RR					:	std_logic_vector(P_word_size-1		DOWNTO 0);
-	SIGNAL	OFM_data_Pi					:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
-	SIGNAL	OFM_data_Po					:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	OFM_data_Pi_0				:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	OFM_data_Pi_1				:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	OFM_data_Pi_2				:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	OFM_data_Pi_3				:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	OFM_data_Pi_4				:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	OFM_data_Pi_5				:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	OFM_data_Pi_6				:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	OFM_data_Pi_7				:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	OFM_data_Po_0				:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	OFM_data_Po_1				:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	OFM_data_Po_2				:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	OFM_data_Po_3				:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	OFM_data_Po_4				:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	OFM_data_Po_5				:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	OFM_data_Po_6				:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	OFM_data_Po_7				:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 	------------------------------------------------------------------------
 	SIGNAL	Ping						:	std_logic;
 	SIGNAL	Pong						:	std_logic;
@@ -181,7 +216,14 @@ begin
 				wen						=>	WGT_wen(r,c),
 				read_add				=>	PEs_CA_reg.WFM_add,
 				write_add				=>	WGT_Data.Wadd,
-				data_in					=>	WGT_Data.Wdata,
+				data_in_0				=>	WGT_Data.Wdata_0,
+				data_in_1				=>	WGT_Data.Wdata_1,
+				data_in_2				=>	WGT_Data.Wdata_2,
+				data_in_3				=>	WGT_Data.Wdata_3,
+				data_in_4				=>	WGT_Data.Wdata_4,
+				data_in_5				=>	WGT_Data.Wdata_5,
+				data_in_6				=>	WGT_Data.Wdata_6,
+				data_in_7				=>	WGT_Data.Wdata_7,
 				data_out				=>	WFM_data(r,c));
 		END GENERATE;
 	END GENERATE;
@@ -251,7 +293,14 @@ begin
 		wide_R_addr						=>	OFM_add,
 		data_in							=>	OB_Wdata,
 		data_out_1						=>	OB_Rdata_Pi,
-		wide_R_data						=>	OFM_data_Pi);
+		wide_R_data_0					=>	OFM_data_Pi_0,
+		wide_R_data_1					=>	OFM_data_Pi_1,
+		wide_R_data_2					=>	OFM_data_Pi_2,
+		wide_R_data_3					=>	OFM_data_Pi_3,
+		wide_R_data_4					=>	OFM_data_Pi_4,
+		wide_R_data_5					=>	OFM_data_Pi_5,
+		wide_R_data_6					=>	OFM_data_Pi_6,
+		wide_R_data_7					=>	OFM_data_Pi_7);
 	-------------------------------------------------------------------
 	OB_wen_Pong							<=	OB_wen AND Pong_RR;
 	OCH_buff_Pong						:	OCH_buffer
@@ -264,10 +313,24 @@ begin
 		wide_R_addr						=>	OFM_add,
 		data_in							=>	OB_Wdata,
 		data_out_1						=>	OB_Rdata_Po,
-		wide_R_data						=>	OFM_data_Po);
+		wide_R_data_0					=>	OFM_data_Po_0,
+		wide_R_data_1					=>	OFM_data_Po_1,
+		wide_R_data_2					=>	OFM_data_Po_2,
+		wide_R_data_3					=>	OFM_data_Po_3,
+		wide_R_data_4					=>	OFM_data_Po_4,
+		wide_R_data_5					=>	OFM_data_Po_5,
+		wide_R_data_6					=>	OFM_data_Po_6,
+		wide_R_data_7					=>	OFM_data_Po_7);
 	-------------------------------------------------------------------
-	OB_Rdata							<=	OB_Rdata_Pi WHEN Ping = '1' ELSE OB_Rdata_Po;
-	OFM_data							<=	OFM_data_Pi	WHEN Pong = '1' ELSE OFM_data_Po;
+	OB_Rdata							<=	OB_Rdata_Pi 	WHEN Ping = '1' ELSE OB_Rdata_Po;
+	OFM_data_0							<=	OFM_data_Pi_0	WHEN Pong = '1' ELSE OFM_data_Po_0;
+	OFM_data_1							<=	OFM_data_Pi_1	WHEN Pong = '1' ELSE OFM_data_Po_1;
+	OFM_data_2							<=	OFM_data_Pi_2	WHEN Pong = '1' ELSE OFM_data_Po_2;
+	OFM_data_3							<=	OFM_data_Pi_3	WHEN Pong = '1' ELSE OFM_data_Po_3;
+	OFM_data_4							<=	OFM_data_Pi_4	WHEN Pong = '1' ELSE OFM_data_Po_4;
+	OFM_data_5							<=	OFM_data_Pi_5	WHEN Pong = '1' ELSE OFM_data_Po_5;
+	OFM_data_6							<=	OFM_data_Pi_6	WHEN Pong = '1' ELSE OFM_data_Po_6;
+	OFM_data_7							<=	OFM_data_Pi_7	WHEN Pong = '1' ELSE OFM_data_Po_7;
 	-------------------------------------------------------------------
 	PROCESS(clk, rst)
 	BEGIN

@@ -29,14 +29,35 @@ entity SA_DP is
 		--	TO LMN
 		LMN_add							:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LMN_cnt							:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
-		LMN_data_in						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_0					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_1					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_2					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_3					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_4					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_5					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_6					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_7					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LMN_data_rdy					:	IN	std_logic;
-		LMN_data_out					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_0					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_1					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_2					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_3					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_4					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_5					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_6					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_7					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		
 		
 		--	Output Buffer
 		------	Data, Address
-		OBM_DATA						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_0						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_1						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_2						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_3						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_4						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_5						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_6						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_7						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		OBM_ADD							:	OUT	std_logic_vector(P_OFM_Add_size-1		DOWNTO 0);
 		
 		
@@ -65,21 +86,45 @@ architecture Behavioral of SA_DP is
 	------------------------------------------------------------------------
 	--	Components 
 	------------------------------------------------------------------------
-	COMPONENT	LMN_memory_2_P 
-	GENERIC(
-		width							:	INTEGER	:=	10;
-		size							:	INTEGER	:=	P_MEMH_word_size);
+	COMPONENT	LMN_memory_8_32X16_2_P 
 	PORT(
 		clk								:	IN	std_logic;
-		MEM_1_Add						:	IN	std_logic_vector(width-1	DOWNTO 0);
+		MEM_1_Add						:	IN	std_logic_vector(7		DOWNTO 0);
 		MEM_1_wen						:	IN	std_logic;
-		MEM_1_Dout						:	OUT	std_logic_vector(size-1		DOWNTO 0);
-		MEM_1_Din						:	IN	std_logic_vector(size-1		DOWNTO 0);
-			
-		MEM_2_Add						:	IN	std_logic_vector(width-1	DOWNTO 0);
+		MEM_1_Dout_0					:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Dout_1					:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Dout_2					:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Dout_3					:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Dout_4					:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Dout_5					:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Dout_6					:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Dout_7					:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Din_0						:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Din_1						:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Din_2						:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Din_3						:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Din_4						:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Din_5						:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Din_6						:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Din_7						:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Add						:	IN	std_logic_vector(7		DOWNTO 0);
 		MEM_2_wen						:	IN	std_logic;
-		MEM_2_Dout						:	OUT	std_logic_vector(size-1		DOWNTO 0);
-		MEM_2_Din						:	IN	std_logic_vector(size-1		DOWNTO 0));
+		MEM_2_Dout_0					:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Dout_1					:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Dout_2					:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Dout_3					:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Dout_4					:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Dout_5					:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Dout_6					:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Dout_7					:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Din_0						:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Din_1						:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Din_2						:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Din_3						:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Din_4						:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Din_5						:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Din_6						:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Din_7						:	IN	std_logic_vector(15		DOWNTO 0));
 	END COMPONENT;
 	------------------------------------------------------------------------
 	COMPONENT	MOP_ACC
@@ -125,13 +170,20 @@ architecture Behavioral of SA_DP is
 		write_add						:	IN	std_logic_vector(3					DOWNTO	0);
 		wide_R_addr						:	IN	std_logic_vector(3					DOWNTO	0);
 		data_in							:	IN	std_logic_vector(15					DOWNTO	0);
-		wide_R_data						:	OUT	std_logic_vector(127				DOWNTO	0));
+		wide_R_data_0					:	OUT	std_logic_vector(15					DOWNTO	0);
+		wide_R_data_1					:	OUT	std_logic_vector(15					DOWNTO	0);
+		wide_R_data_2					:	OUT	std_logic_vector(15					DOWNTO	0);
+		wide_R_data_3					:	OUT	std_logic_vector(15					DOWNTO	0);
+		wide_R_data_4					:	OUT	std_logic_vector(15					DOWNTO	0);
+		wide_R_data_5					:	OUT	std_logic_vector(15					DOWNTO	0);
+		wide_R_data_6					:	OUT	std_logic_vector(15					DOWNTO	0);
+		wide_R_data_7					:	OUT	std_logic_vector(15					DOWNTO	0));
 	END	COMPONENT;
 	------------------------------------------------------------------------
 	------------------------------------------------------------------------
 	--	Constants
 	------------------------------------------------------------------------
-	CONSTANT	All_0					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0) := (OTHERS => '0');
+	CONSTANT	All_0s					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0) := (OTHERS => '0');
 	------------------------------------------------------------------------
 	--	Signals
 	------------------------------------------------------------------------
@@ -148,17 +200,80 @@ architecture Behavioral of SA_DP is
 	SIGNAL	Stat_ADD_R					:	std_logic_vector(7						DOWNTO 0);
 	SIGNAL	Stat_ADD_R2					:	std_logic_vector(7						DOWNTO 0);
 	------------------------------------------------------------------------
-	SIGNAL	OP_MEM						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
-	SIGNAL	OP_OFM						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
-	SIGNAL	OP_BIS						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_MEM_0					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_MEM_1					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_MEM_2					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_MEM_3					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_MEM_4					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_MEM_5					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_MEM_6					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_MEM_7					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_OFM_0					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_OFM_1					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_OFM_2					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_OFM_3					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_OFM_4					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_OFM_5					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_OFM_6					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_OFM_7					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_BIS_0					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_BIS_1					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_BIS_2					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_BIS_3					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_BIS_4					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_BIS_5					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_BIS_6					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OP_BIS_7					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 	------------------------------------------------------------------------
-	SIGNAL	ACC_OP1						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
-	SIGNAL	ACC_OP2						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
-	SIGNAL	ACC_OP3						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
-	SIGNAL	ACC_OUT						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
-	SIGNAL	ACC_OUT_R					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP1_0					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP1_1					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP1_2					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP1_3					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP1_4					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP1_5					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP1_6					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP1_7					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP2_0					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP2_1					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP2_2					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP2_3					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP2_4					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP2_5					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP2_6					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP2_7					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP3_0					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP3_1					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP3_2					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP3_3					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP3_4					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP3_5					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP3_6					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OP3_7					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_0					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_1					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_2					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_3					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_4					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_5					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_6					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_7					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_R_0					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_R_1					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_R_2					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_R_3					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_R_4					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_R_5					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_R_6					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACC_OUT_R_7					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 	------------------------------------------------------------------------
-	SIGNAL	ACT_out						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACT_out_0					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACT_out_1					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACT_out_2					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACT_out_3					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACT_out_4					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACT_out_5					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACT_out_6					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	ACT_out_7					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 	------------------------------------------------------------------------
 	SIGNAL	Load_BAS					:	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 	SIGNAL	Load_CNT					:	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
@@ -172,20 +287,45 @@ architecture Behavioral of SA_DP is
 	------------------------------------------------------------------------
 begin
 	------------------------------------------------------------------------
-	State_Memory						:	LMN_memory_2_P 
-	GENERIC	MAP(
-		width							=>	8,
-		size							=>	P_MEMH_word_size)
+	State_Memory						:	LMN_memory_8_32X16_2_P 
 	PORT	MAP(
 		clk								=>	clk_w,
 		MEM_1_Add						=>	Stat_ADD,
 		MEM_1_wen						=>	LMN_data_rdy,
-		MEM_1_Dout						=>	OP_MEM,
-		MEM_1_Din						=>	LMN_data_in,
+		MEM_1_Dout_0					=>	OP_MEM_0,
+		MEM_1_Dout_1					=>	OP_MEM_1,
+		MEM_1_Dout_2					=>	OP_MEM_2,
+		MEM_1_Dout_3					=>	OP_MEM_3,
+		MEM_1_Dout_4					=>	OP_MEM_4,
+		MEM_1_Dout_5					=>	OP_MEM_5,
+		MEM_1_Dout_6					=>	OP_MEM_6,
+		MEM_1_Dout_7					=>	OP_MEM_7,
+		MEM_1_Din_0						=>	LMN_data_in_0,
+		MEM_1_Din_1						=>	LMN_data_in_1,
+		MEM_1_Din_2						=>	LMN_data_in_2,
+		MEM_1_Din_3						=>	LMN_data_in_3,
+		MEM_1_Din_4						=>	LMN_data_in_4,
+		MEM_1_Din_5						=>	LMN_data_in_5,
+		MEM_1_Din_6						=>	LMN_data_in_6,
+		MEM_1_Din_7						=>	LMN_data_in_7,
 		MEM_2_Add						=>	Stat_ADD_R2,
 		MEM_2_wen						=>	CNU_Stat_Wen,
-		MEM_2_Dout						=>	OPEN,
-		MEM_2_Din						=>	ACC_OUT_R);
+		MEM_2_Dout_0					=>	OPEN,
+		MEM_2_Dout_1					=>	OPEN,
+		MEM_2_Dout_2					=>	OPEN,
+		MEM_2_Dout_3					=>	OPEN,
+		MEM_2_Dout_4					=>	OPEN,
+		MEM_2_Dout_5					=>	OPEN,
+		MEM_2_Dout_6					=>	OPEN,
+		MEM_2_Dout_7					=>	OPEN,
+		MEM_2_Din_0						=>	ACC_OUT_R_0,
+		MEM_2_Din_1						=>	ACC_OUT_R_1,
+		MEM_2_Din_2						=>	ACC_OUT_R_2,
+		MEM_2_Din_3						=>	ACC_OUT_R_3,
+		MEM_2_Din_4						=>	ACC_OUT_R_4,
+		MEM_2_Din_5						=>	ACC_OUT_R_5,
+		MEM_2_Din_6						=>	ACC_OUT_R_6,
+		MEM_2_Din_7						=>	ACC_OUT_R_7);
 	------------------------------------------------------------------------
 	Bias_Memory							:	Bias_buffer
 	PORT	MAP(
@@ -194,9 +334,16 @@ begin
 		write_add						=>	TOP_Bias_Add,
 		wide_R_addr						=>	Kern_val,
 		data_in							=>	TOP_Bias_val,
-		wide_R_data						=>	OP_BIS);
+		wide_R_data_0					=>	OP_BIS,
+		wide_R_data_1					=>	OP_BIS,
+		wide_R_data_2					=>	OP_BIS,
+		wide_R_data_3					=>	OP_BIS,
+		wide_R_data_4					=>	OP_BIS,
+		wide_R_data_5					=>	OP_BIS,
+		wide_R_data_6					=>	OP_BIS,
+		wide_R_data_7					=>	OP_BIS);
 	------------------------------------------------------------------------
-	--Bias_Memory							:	LMN_memory_2_P 
+	--Bias_Memory						:	LMN_memory_2_P 
 	--GENERIC	MAP(
 	--	depth							=>	2**P_kernel_size,
 	--	size							=>	P_MEMH_word_size)
@@ -209,7 +356,7 @@ begin
 	--	MEM_2_Add						=>	Kern_val,
 	--	MEM_2_wen						=>	'0',
 	--	MEM_2_Dout						=>	OP_BIS,
-	--	MEM_2_Din						=>	All_0);
+	--	MEM_2_Din						=>	All_0s);
 	------------------------------------------------------------------------
 	add_gen								:	SA_Add_gen
 	PORT	MAP(
@@ -238,39 +385,226 @@ begin
 		END IF;
 	END PROCESS;
 	------------------------------------------------------------------------
-	OP_OFM								<=	OBM_DATA;
-	ACC_OP1								<=	OP_MEM	WHEN CNU_MEM_en	= '1' ElSE (OTHERS => '0');
-	ACC_OP2								<=	OP_OFM	WHEN CNU_OFM_en	= '1' ElSE (OTHERS => '0');
-	ACC_OP3								<=	OP_BIS	WHEN CNU_BIS_en	= '1' ElSE (OTHERS => '0');
-	ACC									:	MOP_ACC
+	OP_OFM_0							<=	OBM_DATA_0;
+	OP_OFM_1							<=	OBM_DATA_1;
+	OP_OFM_2							<=	OBM_DATA_2;
+	OP_OFM_3							<=	OBM_DATA_3;
+	OP_OFM_4							<=	OBM_DATA_4;
+	OP_OFM_5							<=	OBM_DATA_5;
+	OP_OFM_6							<=	OBM_DATA_6;
+	OP_OFM_7							<=	OBM_DATA_7;
+	ACC_OP1_0							<=	OP_MEM_0	WHEN CNU_MEM_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP1_1							<=	OP_MEM_1	WHEN CNU_MEM_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP1_2							<=	OP_MEM_2	WHEN CNU_MEM_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP1_3							<=	OP_MEM_3	WHEN CNU_MEM_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP1_4							<=	OP_MEM_4	WHEN CNU_MEM_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP1_5							<=	OP_MEM_5	WHEN CNU_MEM_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP1_6							<=	OP_MEM_6	WHEN CNU_MEM_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP1_7							<=	OP_MEM_7	WHEN CNU_MEM_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP2_0							<=	OP_OFM_0	WHEN CNU_OFM_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP2_1							<=	OP_OFM_1	WHEN CNU_OFM_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP2_2							<=	OP_OFM_2	WHEN CNU_OFM_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP2_3							<=	OP_OFM_3	WHEN CNU_OFM_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP2_4							<=	OP_OFM_4	WHEN CNU_OFM_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP2_5							<=	OP_OFM_5	WHEN CNU_OFM_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP2_6							<=	OP_OFM_6	WHEN CNU_OFM_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP2_7							<=	OP_OFM_7	WHEN CNU_OFM_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP3_0							<=	OP_BIS_0	WHEN CNU_BIS_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP3_1							<=	OP_BIS_1	WHEN CNU_BIS_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP3_2							<=	OP_BIS_2	WHEN CNU_BIS_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP3_3							<=	OP_BIS_3	WHEN CNU_BIS_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP3_4							<=	OP_BIS_4	WHEN CNU_BIS_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP3_5							<=	OP_BIS_5	WHEN CNU_BIS_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP3_6							<=	OP_BIS_6	WHEN CNU_BIS_en	= '1' ElSE (OTHERS => '0');
+	ACC_OP3_7							<=	OP_BIS_7	WHEN CNU_BIS_en	= '1' ElSE (OTHERS => '0');
+	------------------------------------------------------------------------
+	------------------------------------------------------------------------
+	ACC_0								:	MOP_ACC
 	GENERIC	MAP(
 		word_size						=>	P_MEMH_word_size)
 	PORT	MAP(
-		OP_1							=>	ACC_OP1,
-		OP_2							=>	ACC_OP2,
-		OP_3							=>	ACC_OP3,
+		OP_1							=>	ACC_OP1_0,
+		OP_2							=>	ACC_OP2_0,
+		OP_3							=>	ACC_OP3_0,
 		mode							=>	CNF_MAX_mode,
-		OP_out							=>	ACC_OUT);
+		OP_out							=>	ACC_OUT_0);
+	------------------------------------------------------------------------
+	ACC_1								:	MOP_ACC
+	GENERIC	MAP(
+		word_size						=>	P_MEMH_word_size)
+	PORT	MAP(
+		OP_1							=>	ACC_OP1_1,
+		OP_2							=>	ACC_OP2_1,
+		OP_3							=>	ACC_OP3_1,
+		mode							=>	CNF_MAX_mode,
+		OP_out							=>	ACC_OUT_1);
+	------------------------------------------------------------------------
+	ACC_2								:	MOP_ACC
+	GENERIC	MAP(
+		word_size						=>	P_MEMH_word_size)
+	PORT	MAP(
+		OP_1							=>	ACC_OP1_2,
+		OP_2							=>	ACC_OP2_2,
+		OP_3							=>	ACC_OP3_2,
+		mode							=>	CNF_MAX_mode,
+		OP_out							=>	ACC_OUT_2);
+	------------------------------------------------------------------------
+	ACC_3								:	MOP_ACC
+	GENERIC	MAP(
+		word_size						=>	P_MEMH_word_size)
+	PORT	MAP(
+		OP_1							=>	ACC_OP1_3,
+		OP_2							=>	ACC_OP2_3,
+		OP_3							=>	ACC_OP3_3,
+		mode							=>	CNF_MAX_mode,
+		OP_out							=>	ACC_OUT_3);
+	------------------------------------------------------------------------
+	ACC_4								:	MOP_ACC
+	GENERIC	MAP(
+		word_size						=>	P_MEMH_word_size)
+	PORT	MAP(
+		OP_1							=>	ACC_OP1_4,
+		OP_2							=>	ACC_OP2_4,
+		OP_3							=>	ACC_OP3_4,
+		mode							=>	CNF_MAX_mode,
+		OP_out							=>	ACC_OUT_4);
+	------------------------------------------------------------------------
+	ACC_5								:	MOP_ACC
+	GENERIC	MAP(
+		word_size						=>	P_MEMH_word_size)
+	PORT	MAP(
+		OP_1							=>	ACC_OP1_5,
+		OP_2							=>	ACC_OP2_5,
+		OP_3							=>	ACC_OP3_5,
+		mode							=>	CNF_MAX_mode,
+		OP_out							=>	ACC_OUT_5);
+	------------------------------------------------------------------------
+	ACC_6								:	MOP_ACC
+	GENERIC	MAP(
+		word_size						=>	P_MEMH_word_size)
+	PORT	MAP(
+		OP_1							=>	ACC_OP1_6,
+		OP_2							=>	ACC_OP2_6,
+		OP_3							=>	ACC_OP3_6,
+		mode							=>	CNF_MAX_mode,
+		OP_out							=>	ACC_OUT_6);
+	------------------------------------------------------------------------
+	ACC_7								:	MOP_ACC
+	GENERIC	MAP(
+		word_size						=>	P_MEMH_word_size)
+	PORT	MAP(
+		OP_1							=>	ACC_OP1_7,
+		OP_2							=>	ACC_OP2_7,
+		OP_3							=>	ACC_OP3_7,
+		mode							=>	CNF_MAX_mode,
+		OP_out							=>	ACC_OUT_7);
+	------------------------------------------------------------------------
 	PROCESS (clk_w, rst_w)
 	BEGIN
 		IF rst_w = '1' THEN
-			ACC_OUT_R					<=	(OTHERS => '0');
+			ACC_OUT_R_0					<=	(OTHERS => '0');
+			ACC_OUT_R_1					<=	(OTHERS => '0');
+			ACC_OUT_R_2					<=	(OTHERS => '0');
+			ACC_OUT_R_3					<=	(OTHERS => '0');
+			ACC_OUT_R_4					<=	(OTHERS => '0');
+			ACC_OUT_R_5					<=	(OTHERS => '0');
+			ACC_OUT_R_6					<=	(OTHERS => '0');
+			ACC_OUT_R_7					<=	(OTHERS => '0');
 		ELSIF clk_w = '1' AND clk_w'EVENT THEN
-			ACC_OUT_R					<=	ACC_OUT;
+			ACC_OUT_R_0					<=	ACC_OUT_0;
+			ACC_OUT_R_1					<=	ACC_OUT_1;
+			ACC_OUT_R_2					<=	ACC_OUT_2;
+			ACC_OUT_R_3					<=	ACC_OUT_3;
+			ACC_OUT_R_4					<=	ACC_OUT_4;
+			ACC_OUT_R_5					<=	ACC_OUT_5;
+			ACC_OUT_R_6					<=	ACC_OUT_6;
+			ACC_OUT_R_7					<=	ACC_OUT_7;
 		END IF;
 	END PROCESS;
 	------------------------------------------------------------------------
 	OBM_ADD								<=	Kern_val & Colm_val;
 	------------------------------------------------------------------------
-	ReLu								:	Activation
+	ReLu_0								:	Activation
 	GENERIC	MAP(
 		size							=>	P_MEMH_word_size)
 	PORT	MAP(
 		enable							=>	CNU_ACT_en,
 		mode							=>	CNF_MAX_mode,
-		Din								=>	ACC_OUT_R,
-		Dout							=>	ACT_out);
-	LMN_data_out						<=	ACT_out;
+		Din								=>	ACC_OUT_R_0,
+		Dout							=>	ACT_out_0);
+	------------------------------------------------------------------------
+	ReLu_1								:	Activation
+	GENERIC	MAP(
+		size							=>	P_MEMH_word_size)
+	PORT	MAP(
+		enable							=>	CNU_ACT_en,
+		mode							=>	CNF_MAX_mode,
+		Din								=>	ACC_OUT_R_1,
+		Dout							=>	ACT_out_1);
+	------------------------------------------------------------------------
+	ReLu_2								:	Activation
+	GENERIC	MAP(
+		size							=>	P_MEMH_word_size)
+	PORT	MAP(
+		enable							=>	CNU_ACT_en,
+		mode							=>	CNF_MAX_mode,
+		Din								=>	ACC_OUT_R_2,
+		Dout							=>	ACT_out_2);
+	------------------------------------------------------------------------
+	ReLu_3								:	Activation
+	GENERIC	MAP(
+		size							=>	P_MEMH_word_size)
+	PORT	MAP(
+		enable							=>	CNU_ACT_en,
+		mode							=>	CNF_MAX_mode,
+		Din								=>	ACC_OUT_R_3,
+		Dout							=>	ACT_out_3);
+	------------------------------------------------------------------------
+	ReLu_4								:	Activation
+	GENERIC	MAP(
+		size							=>	P_MEMH_word_size)
+	PORT	MAP(
+		enable							=>	CNU_ACT_en,
+		mode							=>	CNF_MAX_mode,
+		Din								=>	ACC_OUT_R_4,
+		Dout							=>	ACT_out_4);
+	------------------------------------------------------------------------
+	ReLu_5								:	Activation
+	GENERIC	MAP(
+		size							=>	P_MEMH_word_size)
+	PORT	MAP(
+		enable							=>	CNU_ACT_en,
+		mode							=>	CNF_MAX_mode,
+		Din								=>	ACC_OUT_R_5,
+		Dout							=>	ACT_out_5);
+	------------------------------------------------------------------------
+	ReLu_6								:	Activation
+	GENERIC	MAP(
+		size							=>	P_MEMH_word_size)
+	PORT	MAP(
+		enable							=>	CNU_ACT_en,
+		mode							=>	CNF_MAX_mode,
+		Din								=>	ACC_OUT_R_6,
+		Dout							=>	ACT_out_6);
+	------------------------------------------------------------------------
+	ReLu_7								:	Activation
+	GENERIC	MAP(
+		size							=>	P_MEMH_word_size)
+	PORT	MAP(
+		enable							=>	CNU_ACT_en,
+		mode							=>	CNF_MAX_mode,
+		Din								=>	ACC_OUT_R_7,
+		Dout							=>	ACT_out_7);
+	------------------------------------------------------------------------
+	------------------------------------------------------------------------
+	LMN_data_out_0						<=	ACT_out_0;
+	LMN_data_out_1						<=	ACT_out_1;
+	LMN_data_out_2						<=	ACT_out_2;
+	LMN_data_out_3						<=	ACT_out_3;
+	LMN_data_out_4						<=	ACT_out_4;
+	LMN_data_out_5						<=	ACT_out_5;
+	LMN_data_out_6						<=	ACT_out_6;
+	LMN_data_out_7						<=	ACT_out_7;
 	------------------------------------------------------------------------
 	PROCESS(clk_w)
 	BEGIN

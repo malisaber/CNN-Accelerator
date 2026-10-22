@@ -22,7 +22,14 @@ entity PEs_v2 is
 		
 		--		High Level Controller
 		PEs_OFM_add						:	IN	PEs_OFM_add_4X4;
-		PEs_OFM_data					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_0					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_1					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_2					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_3					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_4					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_5					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_6					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_7					:	OUT	PEs_OFM_data_4X4;
 		PEs_SA_start					:	OUT	std_logic_4X4;
 		PEs_SA_ACK						:	IN	std_logic_4X4);
 end PEs_v2;
@@ -48,7 +55,14 @@ architecture Behavioral of PEs_v2 is
 		WGT_wen							:	IN	std_logic_3X3;
 		WGT_Data						:	IN	WB_Low_level_mem;
 		OFM_add							:	IN	std_logic_vector(P_OFM_Add_size-1	DOWNTO 0);
-		OFM_data						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OFM_data_0						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OFM_data_1						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OFM_data_2						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OFM_data_3						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OFM_data_4						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OFM_data_5						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OFM_data_6						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OFM_data_7						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		pipo_ready						:	OUT	std_logic;
 		SA_Start						:	OUT	std_logic;
 		SA_ACK							:	IN	std_logic);
@@ -79,7 +93,14 @@ begin
 				WGT_wen					=>	WB_low_lvl_wen	(r,c),
 				WGT_Data				=>	WB_low_lvl_sig	(r,c),
 				OFM_add					=>	PEs_OFM_add		(r,c),
-				OFM_data				=>	PEs_OFM_data	(r,c),
+				OFM_data_0				=>	PEs_OFM_data_0	(r,c),
+				OFM_data_1				=>	PEs_OFM_data_1	(r,c),
+				OFM_data_2				=>	PEs_OFM_data_2	(r,c),
+				OFM_data_3				=>	PEs_OFM_data_3	(r,c),
+				OFM_data_4				=>	PEs_OFM_data_4	(r,c),
+				OFM_data_5				=>	PEs_OFM_data_5	(r,c),
+				OFM_data_6				=>	PEs_OFM_data_6	(r,c),
+				OFM_data_7				=>	PEs_OFM_data_7	(r,c),
 				pipo_ready				=>	PEs_pipo_ready	(r,c),
 				SA_Start				=>	PEs_SA_start	(r,c),
 				SA_ACK					=>	PEs_SA_ACK		(r,c));

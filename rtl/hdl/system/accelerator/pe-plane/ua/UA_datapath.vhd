@@ -24,7 +24,14 @@ entity UA_datapath is
 		
 		
 		--		Low Level (to LMN)
-		LL_data_in		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_0	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_1	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_2	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_3	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_4	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_5	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_6	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_7	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LL_add			:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LL_cnt			:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
 		
@@ -216,9 +223,23 @@ begin
 		
 		ELSIF clk_w = '1' AND clk_w'EVENT THEN
 				MB_low_lvl_sig.Wadd		<=	Chan_val & Colm_val(0)	&	"000";
-				MB_low_lvl_sig.Wdata	<=	LL_data_in;
+				MB_low_lvl_sig.Wdata_0	<=	LL_data_in_0;
+				MB_low_lvl_sig.Wdata_1	<=	LL_data_in_1;
+				MB_low_lvl_sig.Wdata_2	<=	LL_data_in_2;
+				MB_low_lvl_sig.Wdata_3	<=	LL_data_in_3;
+				MB_low_lvl_sig.Wdata_4	<=	LL_data_in_4;
+				MB_low_lvl_sig.Wdata_5	<=	LL_data_in_5;
+				MB_low_lvl_sig.Wdata_6	<=	LL_data_in_6;
+				MB_low_lvl_sig.Wdata_7	<=	LL_data_in_7;
 				WB_low_lvl_sig.Wadd		<=	Chan_val & Kern_val(0)	&	"000";
-				WB_low_lvl_sig.Wdata	<=	LL_data_in;
+				WB_low_lvl_sig.Wdata_0	<=	LL_data_in_0;
+				WB_low_lvl_sig.Wdata_1	<=	LL_data_in_1;
+				WB_low_lvl_sig.Wdata_2	<=	LL_data_in_2;
+				WB_low_lvl_sig.Wdata_3	<=	LL_data_in_3;
+				WB_low_lvl_sig.Wdata_4	<=	LL_data_in_4;
+				WB_low_lvl_sig.Wdata_5	<=	LL_data_in_5;
+				WB_low_lvl_sig.Wdata_6	<=	LL_data_in_6;
+				WB_low_lvl_sig.Wdata_7	<=	LL_data_in_7;
 		END IF;
 	END PROCESS;
 	------------------------------------------------------------------------

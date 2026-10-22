@@ -16,17 +16,45 @@ entity SEMI_Mem_IF is
 		BUS_write						:	IN	std_logic;
 		BUS_Add							:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		BUS_Cnt							:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		BUS_SD_out						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_out_0					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_out_1					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_out_2					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_out_3					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_out_4					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_out_5					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_out_6					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_out_7					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_SD_out_rdy					:	OUT	std_logic;
-		BUS_SD_in						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_0						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_1						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_2						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_3						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_4						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_5						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_6						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_7						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_SD_in_rdy					:	IN	std_logic;
 		
 		MEM_READ_OP						:	OUT	std_logic;
 		MEM_WRITE_OP					:	OUT	std_logic;
 		MEM_Add							:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		MEM_wen							:	OUT	std_logic;
-		MEM_Din							:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
-		MEM_Dout						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0));
+		MEM_Din_0						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_1						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_2						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_3						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_4						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_5						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_6						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_7						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_0						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_1						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_2						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_3						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_4						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_5						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_6						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_7						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0));
 end SEMI_Mem_IF;
 
 architecture Behavioral of SEMI_Mem_IF is
@@ -91,10 +119,24 @@ begin
 	BEGIN
 		IF rst = '1' THEN
 			BUS_SD_out_rdy				<=	'0';
-			BUS_SD_out					<=	(OTHERS	=>	'0');
+			BUS_SD_out_0				<=	(OTHERS	=>	'0');
+			BUS_SD_out_1				<=	(OTHERS	=>	'0');
+			BUS_SD_out_2				<=	(OTHERS	=>	'0');
+			BUS_SD_out_3				<=	(OTHERS	=>	'0');
+			BUS_SD_out_4				<=	(OTHERS	=>	'0');
+			BUS_SD_out_5				<=	(OTHERS	=>	'0');
+			BUS_SD_out_6				<=	(OTHERS	=>	'0');
+			BUS_SD_out_7				<=	(OTHERS	=>	'0');
 		ELSIF clk = '1' AND clk'EVENT THEN
 			BUS_SD_out_rdy				<=	SDout_rdy;
-			BUS_SD_out					<=	MEM_Din;
+			BUS_SD_out_0				<=	MEM_Din_0;
+			BUS_SD_out_1				<=	MEM_Din_1;
+			BUS_SD_out_2				<=	MEM_Din_2;
+			BUS_SD_out_3				<=	MEM_Din_3;
+			BUS_SD_out_4				<=	MEM_Din_4;
+			BUS_SD_out_5				<=	MEM_Din_5;
+			BUS_SD_out_6				<=	MEM_Din_6;
+			BUS_SD_out_7				<=	MEM_Din_7;
 		END IF;
 	END PROCESS;
 	--------------------------------------------------------------------------------------
@@ -119,7 +161,14 @@ begin
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	eq									<=	'1'	WHEN	UNSIGNED(cntr) = 8 ELSE '0'; 
-	MEM_Dout							<=	BUS_SD_in;
+	MEM_Dout_0							<=	BUS_SD_in_0;
+	MEM_Dout_1							<=	BUS_SD_in_1;
+	MEM_Dout_2							<=	BUS_SD_in_2;
+	MEM_Dout_3							<=	BUS_SD_in_3;
+	MEM_Dout_4							<=	BUS_SD_in_4;
+	MEM_Dout_5							<=	BUS_SD_in_5;
+	MEM_Dout_6							<=	BUS_SD_in_6;
+	MEM_Dout_7							<=	BUS_SD_in_7;
 	MEM_Add								<=	Addr;
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------

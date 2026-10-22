@@ -59,9 +59,23 @@ architecture Behavioral of SIM_SYSTEM is
 		OGM_2VCU_write					:	OUT	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_Add					:	OUT	Unc_2D_P_Addr_array	(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_Cnt					:	OUT	Unc_2D_P_Cont_array	(3	DOWNTO	0,	3	DOWNTO 0);
-		OGM_2VCU_MD_in					:	IN	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_in_0				:	IN	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_in_1				:	IN	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_in_2				:	IN	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_in_3				:	IN	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_in_4				:	IN	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_in_5				:	IN	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_in_6				:	IN	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_in_7				:	IN	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_MD_in_rdy				:	IN	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0);
-		OGM_2VCU_MD_out					:	OUT	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_out_0				:	OUT	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_out_1				:	OUT	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_out_2				:	OUT	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_out_3				:	OUT	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_out_4				:	OUT	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_out_5				:	OUT	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_out_6				:	OUT	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+		OGM_2VCU_MD_out_7				:	OUT	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
 		OGM_2VCU_MD_out_rdy				:	OUT	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0));
 	END	COMPONENT;
 	--------------------------------------------------------------------------
@@ -84,9 +98,23 @@ architecture Behavioral of SIM_SYSTEM is
 		OGM_2VCU_write					:	IN	std_logic;
 		OGM_2VCU_Add					:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		OGM_2VCU_Cnt					:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		OGM_2VCU_MD_in					:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_0				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_1				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_2				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_3				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_4				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_5				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_6				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_7				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2VCU_MD_in_rdy				:	IN	std_logic;
-		OGM_2VCU_MD_out					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_0				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_1				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_2				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_3				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_4				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_5				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_6				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_7				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2VCU_MD_out_rdy				:	OUT	std_logic);
 	END	COMPONENT;
 	--------------------------------------------------------------------------
@@ -109,9 +137,23 @@ architecture Behavioral of SIM_SYSTEM is
 		OGM_2VCU_write					:	IN	std_logic;
 		OGM_2VCU_Add					:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		OGM_2VCU_Cnt					:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		OGM_2VCU_MD_in					:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_0				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_1				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_2				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_3				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_4				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_5				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_6				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_7				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2VCU_MD_in_rdy				:	IN	std_logic;
-		OGM_2VCU_MD_out					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_0				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_1				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_2				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_3				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_4				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_5				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_6				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_7				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2VCU_MD_out_rdy				:	OUT	std_logic);
 	END	COMPONENT;
 	--------------------------------------------------------------------------
@@ -142,9 +184,23 @@ architecture Behavioral of SIM_SYSTEM is
 	SIGNAL	OGM_2VCU_write				:	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0);
 	SIGNAL	OGM_2VCU_Add				:	Unc_2D_P_Addr_array	(3	DOWNTO	0,	3	DOWNTO 0);
 	SIGNAL	OGM_2VCU_Cnt				:	Unc_2D_P_Cont_array	(3	DOWNTO	0,	3	DOWNTO 0);
-	SIGNAL	OGM_2VCU_MD_in				:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_in_0			:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_in_1			:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_in_2			:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_in_3			:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_in_4			:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_in_5			:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_in_6			:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_in_7			:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
 	SIGNAL	OGM_2VCU_MD_in_rdy			:	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0);
-	SIGNAL	OGM_2VCU_MD_out				:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_0			:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_1			:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_2			:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_3			:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_4			:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_5			:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_6			:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_7			:	Unc_2D_P_MEMD_array	(3	DOWNTO	0,	3	DOWNTO 0);
 	SIGNAL	OGM_2VCU_MD_out_rdy			:	Unc_2D_array		(3	DOWNTO	0,	3	DOWNTO 0);
 	--------------------------------------------------------------------------
 	--------------------------------------------------------------------------
@@ -185,9 +241,23 @@ BEGIN
 		OGM_2VCU_write					=>	OGM_2VCU_write,
 		OGM_2VCU_Add					=>	OGM_2VCU_Add,
 		OGM_2VCU_Cnt					=>	OGM_2VCU_Cnt,
-		OGM_2VCU_MD_in					=>	OGM_2VCU_MD_out,
+		OGM_2VCU_MD_in_0				=>	OGM_2VCU_MD_out_0,
+		OGM_2VCU_MD_in_1				=>	OGM_2VCU_MD_out_1,
+		OGM_2VCU_MD_in_2				=>	OGM_2VCU_MD_out_2,
+		OGM_2VCU_MD_in_3				=>	OGM_2VCU_MD_out_3,
+		OGM_2VCU_MD_in_4				=>	OGM_2VCU_MD_out_4,
+		OGM_2VCU_MD_in_5				=>	OGM_2VCU_MD_out_5,
+		OGM_2VCU_MD_in_6				=>	OGM_2VCU_MD_out_6,
+		OGM_2VCU_MD_in_7				=>	OGM_2VCU_MD_out_7,
 		OGM_2VCU_MD_in_rdy				=>	OGM_2VCU_MD_out_rdy,
-		OGM_2VCU_MD_out					=>	OGM_2VCU_MD_in,
+		OGM_2VCU_MD_out_0				=>	OGM_2VCU_MD_in_0,
+		OGM_2VCU_MD_out_1				=>	OGM_2VCU_MD_in_1,
+		OGM_2VCU_MD_out_2				=>	OGM_2VCU_MD_in_2,
+		OGM_2VCU_MD_out_3				=>	OGM_2VCU_MD_in_3,
+		OGM_2VCU_MD_out_4				=>	OGM_2VCU_MD_in_4,
+		OGM_2VCU_MD_out_5				=>	OGM_2VCU_MD_in_5,
+		OGM_2VCU_MD_out_6				=>	OGM_2VCU_MD_in_6,
+		OGM_2VCU_MD_out_7				=>	OGM_2VCU_MD_in_7,
 		OGM_2VCU_MD_out_rdy				=>	OGM_2VCU_MD_in_rdy);
 	--------------------------------------------------------------------------
 	SEMI_SERIALIZER_GEN_ROW				:	FOR	r	IN	3	DOWNTO	0							GENERATE
@@ -214,9 +284,23 @@ BEGIN
 					OGM_2VCU_write		=>	OGM_2VCU_write			(r,c),
 					OGM_2VCU_Add		=>	OGM_2VCU_Add			(r,c),
 					OGM_2VCU_Cnt		=>	OGM_2VCU_Cnt			(r,c),
-					OGM_2VCU_MD_in		=>	OGM_2VCU_MD_in			(r,c),
+					OGM_2VCU_MD_in_0	=>	OGM_2VCU_MD_in_0		(r,c),
+					OGM_2VCU_MD_in_1	=>	OGM_2VCU_MD_in_1		(r,c),
+					OGM_2VCU_MD_in_2	=>	OGM_2VCU_MD_in_2		(r,c),
+					OGM_2VCU_MD_in_3	=>	OGM_2VCU_MD_in_3		(r,c),
+					OGM_2VCU_MD_in_4	=>	OGM_2VCU_MD_in_4		(r,c),
+					OGM_2VCU_MD_in_5	=>	OGM_2VCU_MD_in_5		(r,c),
+					OGM_2VCU_MD_in_6	=>	OGM_2VCU_MD_in_6		(r,c),
+					OGM_2VCU_MD_in_7	=>	OGM_2VCU_MD_in_7		(r,c),
 					OGM_2VCU_MD_in_rdy	=>	OGM_2VCU_MD_in_rdy		(r,c),
-					OGM_2VCU_MD_out		=>	OGM_2VCU_MD_out			(r,c),
+					OGM_2VCU_MD_out_0	=>	OGM_2VCU_MD_out_0		(r,c),
+					OGM_2VCU_MD_out_1	=>	OGM_2VCU_MD_out_1		(r,c),
+					OGM_2VCU_MD_out_2	=>	OGM_2VCU_MD_out_2		(r,c),
+					OGM_2VCU_MD_out_3	=>	OGM_2VCU_MD_out_3		(r,c),
+					OGM_2VCU_MD_out_4	=>	OGM_2VCU_MD_out_4		(r,c),
+					OGM_2VCU_MD_out_5	=>	OGM_2VCU_MD_out_5		(r,c),
+					OGM_2VCU_MD_out_6	=>	OGM_2VCU_MD_out_6		(r,c),
+					OGM_2VCU_MD_out_7	=>	OGM_2VCU_MD_out_7		(r,c),
 					OGM_2VCU_MD_out_rdy	=>	OGM_2VCU_MD_out_rdy		(r,c));
 			END GENERATE;
 			
@@ -241,9 +325,23 @@ BEGIN
 					OGM_2VCU_write		=>	OGM_2VCU_write			(r,c),
 					OGM_2VCU_Add		=>	OGM_2VCU_Add			(r,c),
 					OGM_2VCU_Cnt		=>	OGM_2VCU_Cnt			(r,c),
-					OGM_2VCU_MD_in		=>	OGM_2VCU_MD_in			(r,c),
+					OGM_2VCU_MD_in_0	=>	OGM_2VCU_MD_in_0		(r,c),
+					OGM_2VCU_MD_in_1	=>	OGM_2VCU_MD_in_1		(r,c),
+					OGM_2VCU_MD_in_2	=>	OGM_2VCU_MD_in_2		(r,c),
+					OGM_2VCU_MD_in_3	=>	OGM_2VCU_MD_in_3		(r,c),
+					OGM_2VCU_MD_in_4	=>	OGM_2VCU_MD_in_4		(r,c),
+					OGM_2VCU_MD_in_5	=>	OGM_2VCU_MD_in_5		(r,c),
+					OGM_2VCU_MD_in_6	=>	OGM_2VCU_MD_in_6		(r,c),
+					OGM_2VCU_MD_in_7	=>	OGM_2VCU_MD_in_7		(r,c),
 					OGM_2VCU_MD_in_rdy	=>	OGM_2VCU_MD_in_rdy		(r,c),
-					OGM_2VCU_MD_out		=>	OGM_2VCU_MD_out			(r,c),
+					OGM_2VCU_MD_out_0	=>	OGM_2VCU_MD_out_0		(r,c),
+					OGM_2VCU_MD_out_1	=>	OGM_2VCU_MD_out_1		(r,c),
+					OGM_2VCU_MD_out_2	=>	OGM_2VCU_MD_out_2		(r,c),
+					OGM_2VCU_MD_out_3	=>	OGM_2VCU_MD_out_3		(r,c),
+					OGM_2VCU_MD_out_4	=>	OGM_2VCU_MD_out_4		(r,c),
+					OGM_2VCU_MD_out_5	=>	OGM_2VCU_MD_out_5		(r,c),
+					OGM_2VCU_MD_out_6	=>	OGM_2VCU_MD_out_6		(r,c),
+					OGM_2VCU_MD_out_7	=>	OGM_2VCU_MD_out_7		(r,c),
 					OGM_2VCU_MD_out_rdy	=>	OGM_2VCU_MD_out_rdy		(r,c));
 			END GENERATE;
 

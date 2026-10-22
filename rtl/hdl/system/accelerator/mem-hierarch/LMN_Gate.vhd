@@ -16,9 +16,23 @@ entity LMN_Gate is
 		SBUS_write		:	IN	std_logic;
 		SBUS_Add		:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		SBUS_Cnt		:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		SBUS_SD_out		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		SBUS_SD_out_0	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		SBUS_SD_out_1	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		SBUS_SD_out_2	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		SBUS_SD_out_3	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		SBUS_SD_out_4	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		SBUS_SD_out_5	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		SBUS_SD_out_6	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		SBUS_SD_out_7	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		SBUS_SD_out_rdy	:	OUT	std_logic;
-		SBUS_SD_in		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		SBUS_SD_in_0	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		SBUS_SD_in_1	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		SBUS_SD_in_2	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		SBUS_SD_in_3	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		SBUS_SD_in_4	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		SBUS_SD_in_5	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		SBUS_SD_in_6	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		SBUS_SD_in_7	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		SBUS_SD_in_rdy	:	IN	std_logic;
 		
 		
@@ -31,9 +45,23 @@ entity LMN_Gate is
 		MBUS_write		:	OUT	std_logic;
 		MBUS_Add		:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		MBUS_Cnt		:	OUT	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		MBUS_MD_in		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MBUS_MD_in_0	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MBUS_MD_in_1	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MBUS_MD_in_2	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MBUS_MD_in_3	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MBUS_MD_in_4	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MBUS_MD_in_5	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MBUS_MD_in_6	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MBUS_MD_in_7	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MBUS_MD_in_rdy	:	IN	std_logic;
-		MBUS_MD_out		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MBUS_MD_out_0	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MBUS_MD_out_1	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MBUS_MD_out_2	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MBUS_MD_out_3	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MBUS_MD_out_4	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MBUS_MD_out_5	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MBUS_MD_out_6	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MBUS_MD_out_7	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MBUS_MD_out_rdy	:	OUT	std_logic);
 end LMN_Gate;
 
@@ -59,9 +87,23 @@ architecture Behavioral of LMN_Gate is
 	SIGNAL	MReg_Cnt			:	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
 	
 	
-	SIGNAL	tmp_SBUS_SD_out		:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	tmp_SBUS_SD_out_0	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	tmp_SBUS_SD_out_1	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	tmp_SBUS_SD_out_2	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	tmp_SBUS_SD_out_3	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	tmp_SBUS_SD_out_4	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	tmp_SBUS_SD_out_5	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	tmp_SBUS_SD_out_6	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	tmp_SBUS_SD_out_7	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 	SIGNAL	tmp_SBUS_SD_out_rdy	:	std_logic;
-	SIGNAL	tmp_MBUS_MD_out		:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	tmp_MBUS_MD_out_0	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	tmp_MBUS_MD_out_1	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	tmp_MBUS_MD_out_2	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	tmp_MBUS_MD_out_3	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	tmp_MBUS_MD_out_4	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	tmp_MBUS_MD_out_5	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	tmp_MBUS_MD_out_6	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	tmp_MBUS_MD_out_7	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 	SIGNAL	tmp_MBUS_MD_out_rdy	:	std_logic;
 
 	--SIGNAL	TLB_add_in		:	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
@@ -163,15 +205,43 @@ begin
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
-	tmp_SBUS_SD_out		<=	MBUS_MD_in		WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
+	tmp_SBUS_SD_out_0	<=	MBUS_MD_in_0	WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
+	tmp_SBUS_SD_out_1	<=	MBUS_MD_in_1	WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
+	tmp_SBUS_SD_out_2	<=	MBUS_MD_in_2	WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
+	tmp_SBUS_SD_out_3	<=	MBUS_MD_in_3	WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
+	tmp_SBUS_SD_out_4	<=	MBUS_MD_in_4	WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
+	tmp_SBUS_SD_out_5	<=	MBUS_MD_in_5	WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
+	tmp_SBUS_SD_out_6	<=	MBUS_MD_in_6	WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
+	tmp_SBUS_SD_out_7	<=	MBUS_MD_in_7	WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
 	tmp_SBUS_SD_out_rdy	<=	MBUS_MD_in_rdy	WHEN	trans_data = '1' ELSE 'Z';
 	
-	tmp_MBUS_MD_out		<=	SBUS_SD_in		WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
+	tmp_MBUS_MD_out_0	<=	SBUS_SD_in_0	WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
+	tmp_MBUS_MD_out_1	<=	SBUS_SD_in_1	WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
+	tmp_MBUS_MD_out_2	<=	SBUS_SD_in_2	WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
+	tmp_MBUS_MD_out_3	<=	SBUS_SD_in_3	WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
+	tmp_MBUS_MD_out_4	<=	SBUS_SD_in_4	WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
+	tmp_MBUS_MD_out_5	<=	SBUS_SD_in_5	WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
+	tmp_MBUS_MD_out_6	<=	SBUS_SD_in_6	WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
+	tmp_MBUS_MD_out_7	<=	SBUS_SD_in_7	WHEN	trans_data = '1' ELSE (OTHERS => 'Z');
 	tmp_MBUS_MD_out_rdy	<=	SBUS_SD_in_rdy	WHEN	trans_data = '1' ELSE 'Z';
 	
-	SBUS_SD_out			<=	tmp_SBUS_SD_out;
+	SBUS_SD_out_0		<=	tmp_SBUS_SD_out_0;
+	SBUS_SD_out_1		<=	tmp_SBUS_SD_out_1;
+	SBUS_SD_out_2		<=	tmp_SBUS_SD_out_2;
+	SBUS_SD_out_3		<=	tmp_SBUS_SD_out_3;
+	SBUS_SD_out_4		<=	tmp_SBUS_SD_out_4;
+	SBUS_SD_out_5		<=	tmp_SBUS_SD_out_5;
+	SBUS_SD_out_6		<=	tmp_SBUS_SD_out_6;
+	SBUS_SD_out_7		<=	tmp_SBUS_SD_out_7;
 	SBUS_SD_out_rdy		<=	tmp_SBUS_SD_out_rdy;
-	MBUS_MD_out			<=	tmp_MBUS_MD_out;
+	MBUS_MD_out_0		<=	tmp_MBUS_MD_out_0;
+	MBUS_MD_out_1		<=	tmp_MBUS_MD_out_1;
+	MBUS_MD_out_2		<=	tmp_MBUS_MD_out_2;
+	MBUS_MD_out_3		<=	tmp_MBUS_MD_out_3;
+	MBUS_MD_out_4		<=	tmp_MBUS_MD_out_4;
+	MBUS_MD_out_5		<=	tmp_MBUS_MD_out_5;
+	MBUS_MD_out_6		<=	tmp_MBUS_MD_out_6;
+	MBUS_MD_out_7		<=	tmp_MBUS_MD_out_7;
 	MBUS_MD_out_rdy		<=	tmp_MBUS_MD_out_rdy;
 
 

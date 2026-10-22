@@ -24,7 +24,14 @@ entity P_sys is
 		start							:	IN	std_logic_4X4; 
 		init_inc_Rows					:	IN	std_logic_4X4V3;
 		PEs_OFM_add						:	IN	PEs_OFM_add_4X4;
-		PEs_OFM_data					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_0					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_1					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_2					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_3					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_4					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_5					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_6					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_7					:	OUT	PEs_OFM_data_4X4;
 		done							:	OUT	std_logic_4X4;
 		PEs_SA_start					:	OUT	std_logic_4X4;
 		--	CONTROL
@@ -76,7 +83,14 @@ architecture Behavioral of P_sys is
 		WB_low_lvl_wen					:	IN	std_logic_4X4of3X3;
 		WB_low_lvl_sig					:	IN	WB_Low_level_mem_4X4;
 		PEs_OFM_add						:	IN	PEs_OFM_add_4X4;
-		PEs_OFM_data					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_0					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_1					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_2					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_3					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_4					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_5					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_6					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_7					:	OUT	PEs_OFM_data_4X4;
 		PEs_SA_start					:	OUT	std_logic_4X4;
 		PEs_SA_ACK						:	IN	std_logic_4X4);
 	END COMPONENT;
@@ -135,7 +149,14 @@ begin
 		WB_low_lvl_wen					=>	WB_low_lvl_wen,
 		WB_low_lvl_sig					=>	WB_low_lvl_sig,
 		PEs_OFM_add						=>	PEs_OFM_add,
-		PEs_OFM_data					=>	PEs_OFM_data,
+		PEs_OFM_data_0					=>	PEs_OFM_data_0,
+		PEs_OFM_data_1					=>	PEs_OFM_data_1,
+		PEs_OFM_data_2					=>	PEs_OFM_data_2,
+		PEs_OFM_data_3					=>	PEs_OFM_data_3,
+		PEs_OFM_data_4					=>	PEs_OFM_data_4,
+		PEs_OFM_data_5					=>	PEs_OFM_data_5,
+		PEs_OFM_data_6					=>	PEs_OFM_data_6,
+		PEs_OFM_data_7					=>	PEs_OFM_data_7,
 		PEs_SA_start					=>	PEs_SA_start,
 		PEs_SA_ACK						=>	CMD_STA_ACK);
 	------------------------------------------------------------------------

@@ -32,9 +32,23 @@ entity SA is
 		LMN_write		:	OUT	std_logic;
 		LMN_add			:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LMN_cnt			:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
-		LMN_data_in		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_0	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_1	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_2	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_3	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_4	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_5	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_6	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_7	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LMN_data_rdy	:	IN	std_logic;
-		LMN_data_out	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_0	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_1	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_2	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_3	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_4	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_5	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_6	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_7	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LMN_data_wen	:	OUT	std_logic;
 		--	Config
 		CNF_MAX_Kern	:	IN	std_logic_vector(P_kernel_size-1		DOWNTO 0);
@@ -51,7 +65,14 @@ entity SA is
 		TOP_Bias_Wen	:	IN	std_logic;
 		--	Output Buffer
 		------	Data, Address
-		OBM_DATA		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_0		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_1		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_2		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_3		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_4		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_5		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_6		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_7		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		OBM_ADD			:	OUT	std_logic_vector(P_OFM_Add_size-1		DOWNTO 0));
 end SA;
 
@@ -78,12 +99,33 @@ architecture Behavioral of SA is
 		--	TO LMN
 		LMN_add			:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LMN_cnt			:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
-		LMN_data_in		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_0	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_1	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_2	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_3	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_4	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_5	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_6	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_7	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LMN_data_rdy	:	IN	std_logic;
-		LMN_data_out	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_0	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_1	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_2	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_3	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_4	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_5	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_6	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_7	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		--	Output Buffer
 		------	Data, Address
-		OBM_DATA		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_0		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_1		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_2		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_3		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_4		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_5		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_6		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_7		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		OBM_ADD			:	OUT	std_logic_vector(P_OFM_Add_size-1		DOWNTO 0);
 		--	Controller 
 		------	input
@@ -188,10 +230,31 @@ begin
 		TOP_Bias_Wen	=>	TOP_Bias_Wen,
 		LMN_add			=>	LMN_add,
 		LMN_cnt			=>	LMN_cnt,
-		LMN_data_in		=>	LMN_data_in,
+		LMN_data_in_0	=>	LMN_data_in_0,
+		LMN_data_in_1	=>	LMN_data_in_1,
+		LMN_data_in_2	=>	LMN_data_in_2,
+		LMN_data_in_3	=>	LMN_data_in_3,
+		LMN_data_in_4	=>	LMN_data_in_4,
+		LMN_data_in_5	=>	LMN_data_in_5,
+		LMN_data_in_6	=>	LMN_data_in_6,
+		LMN_data_in_7	=>	LMN_data_in_7,
 		LMN_data_rdy	=>	LMN_data_rdy,
-		LMN_data_out	=>	LMN_data_out,
-		OBM_DATA		=>	OBM_DATA,
+		LMN_data_out_0	=>	LMN_data_out_0,
+		LMN_data_out_1	=>	LMN_data_out_1,
+		LMN_data_out_2	=>	LMN_data_out_2,
+		LMN_data_out_3	=>	LMN_data_out_3,
+		LMN_data_out_4	=>	LMN_data_out_4,
+		LMN_data_out_5	=>	LMN_data_out_5,
+		LMN_data_out_6	=>	LMN_data_out_6,
+		LMN_data_out_7	=>	LMN_data_out_7,
+		OBM_DATA_0		=>	OBM_DATA_0,
+		OBM_DATA_1		=>	OBM_DATA_1,
+		OBM_DATA_2		=>	OBM_DATA_2,
+		OBM_DATA_3		=>	OBM_DATA_3,
+		OBM_DATA_4		=>	OBM_DATA_4,
+		OBM_DATA_5		=>	OBM_DATA_5,
+		OBM_DATA_6		=>	OBM_DATA_6,
+		OBM_DATA_7		=>	OBM_DATA_7,
 		OBM_ADD			=>	OBM_ADD,
 		CNU_init		=>	CNU_init,
 		CNU_Kern_inc	=>	CNU_Kern_inc,

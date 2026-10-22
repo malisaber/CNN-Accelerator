@@ -16,9 +16,23 @@ entity LMN_Master is
 		BUS_write		:	OUT	std_logic;
 		BUS_Add			:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		BUS_cnt			:	OUT	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		BUS_MD_in		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_MD_in_0		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_MD_in_1		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_MD_in_2		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_MD_in_3		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_MD_in_4		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_MD_in_5		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_MD_in_6		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_MD_in_7		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_MD_in_rdy	:	IN	std_logic;
-		BUS_MD_out		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_MD_out_0	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_MD_out_1	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_MD_out_2	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_MD_out_3	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_MD_out_4	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_MD_out_5	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_MD_out_6	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_MD_out_7	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_MD_out_rdy	:	OUT	std_logic;
 		
 		--	Native side
@@ -30,9 +44,23 @@ entity LMN_Master is
 		NAT_write		:	IN	std_logic;
 		NAT_Add			:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		NAT_Cnt			:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		NAT_data_out	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		NAT_data_out_0	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		NAT_data_out_1	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		NAT_data_out_2	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		NAT_data_out_3	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		NAT_data_out_4	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		NAT_data_out_5	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		NAT_data_out_6	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		NAT_data_out_7	:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		NAT_data_rdy	:	OUT	std_logic;
-		NAT_data_in		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		NAT_data_in_0	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		NAT_data_in_1	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		NAT_data_in_2	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		NAT_data_in_3	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		NAT_data_in_4	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		NAT_data_in_5	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		NAT_data_in_6	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		NAT_data_in_7	:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		NAT_data_wen	:	IN	std_logic);
 end LMN_Master;
 
@@ -146,9 +174,23 @@ begin
 	BUS_Add			<=	REG_Add;
 	BUS_cnt			<=	REG_Cnt;
 	
-	NAT_data_out	<=	BUS_MD_in		WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
+	NAT_data_out_0	<=	BUS_MD_in_0		WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
+	NAT_data_out_1	<=	BUS_MD_in_1		WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
+	NAT_data_out_2	<=	BUS_MD_in_2		WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
+	NAT_data_out_3	<=	BUS_MD_in_3		WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
+	NAT_data_out_4	<=	BUS_MD_in_4		WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
+	NAT_data_out_5	<=	BUS_MD_in_5		WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
+	NAT_data_out_6	<=	BUS_MD_in_6		WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
+	NAT_data_out_7	<=	BUS_MD_in_7		WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
 	NAT_data_rdy	<=	BUS_MD_in_rdy	WHEN	load_Data = '1'	ELSE	'0';
-	BUS_MD_out		<=	NAT_data_in		WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
+	BUS_MD_out_0	<=	NAT_data_in_0	WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
+	BUS_MD_out_1	<=	NAT_data_in_1	WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
+	BUS_MD_out_2	<=	NAT_data_in_2	WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
+	BUS_MD_out_3	<=	NAT_data_in_3	WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
+	BUS_MD_out_4	<=	NAT_data_in_4	WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
+	BUS_MD_out_5	<=	NAT_data_in_5	WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
+	BUS_MD_out_6	<=	NAT_data_in_6	WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
+	BUS_MD_out_7	<=	NAT_data_in_7	WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
 	BUS_MD_out_rdy	<=	NAT_data_wen	WHEN	load_Data = '1'	ELSE	'0';
 	
 	--------------------------------------------------------------------------------------

@@ -64,9 +64,23 @@ entity PE_Plane is
 		NAT_LMN_UPA_write				:	OUT	std_logic_4X4;
 		NAT_LMN_UPA_add					:	OUT	std_logic_4X4VPAS;
 		NAT_LMN_UPA_cnt					:	OUT	std_logic_4X4VPCS;
-		NAT_LMN_UPA_data_in				:	IN	std_logic_4X4VPMS;
+		NAT_LMN_UPA_data_in_0			:	IN	std_logic_4X4VPMS;
+		NAT_LMN_UPA_data_in_1			:	IN	std_logic_4X4VPMS;
+		NAT_LMN_UPA_data_in_2			:	IN	std_logic_4X4VPMS;
+		NAT_LMN_UPA_data_in_3			:	IN	std_logic_4X4VPMS;
+		NAT_LMN_UPA_data_in_4			:	IN	std_logic_4X4VPMS;
+		NAT_LMN_UPA_data_in_5			:	IN	std_logic_4X4VPMS;
+		NAT_LMN_UPA_data_in_6			:	IN	std_logic_4X4VPMS;
+		NAT_LMN_UPA_data_in_7			:	IN	std_logic_4X4VPMS;
 		NAT_LMN_UPA_data_rdy			:	IN	std_logic_4X4;
-		NAT_LMN_UPA_data_out			:	OUT	std_logic_4X4VPMS;
+		NAT_LMN_UPA_data_out_0			:	OUT	std_logic_4X4VPMS;
+		NAT_LMN_UPA_data_out_1			:	OUT	std_logic_4X4VPMS;
+		NAT_LMN_UPA_data_out_2			:	OUT	std_logic_4X4VPMS;
+		NAT_LMN_UPA_data_out_3			:	OUT	std_logic_4X4VPMS;
+		NAT_LMN_UPA_data_out_4			:	OUT	std_logic_4X4VPMS;
+		NAT_LMN_UPA_data_out_5			:	OUT	std_logic_4X4VPMS;
+		NAT_LMN_UPA_data_out_6			:	OUT	std_logic_4X4VPMS;
+		NAT_LMN_UPA_data_out_7			:	OUT	std_logic_4X4VPMS;
 		NAT_LMN_UPA_data_wen			:	OUT	std_logic_4X4;
 		------	Store	Agent
 		NAT_LMN_STA_wait				:	IN	std_logic_4X4;
@@ -76,9 +90,23 @@ entity PE_Plane is
 		NAT_LMN_STA_write				:	OUT	std_logic_4X4;
 		NAT_LMN_STA_add					:	OUT	std_logic_4X4VPAS;
 		NAT_LMN_STA_cnt					:	OUT	std_logic_4X4VPCS;
-		NAT_LMN_STA_data_in				:	IN	std_logic_4X4VPMS;
+		NAT_LMN_STA_data_in_0			:	IN	std_logic_4X4VPMS;
+		NAT_LMN_STA_data_in_1			:	IN	std_logic_4X4VPMS;
+		NAT_LMN_STA_data_in_2			:	IN	std_logic_4X4VPMS;
+		NAT_LMN_STA_data_in_3			:	IN	std_logic_4X4VPMS;
+		NAT_LMN_STA_data_in_4			:	IN	std_logic_4X4VPMS;
+		NAT_LMN_STA_data_in_5			:	IN	std_logic_4X4VPMS;
+		NAT_LMN_STA_data_in_6			:	IN	std_logic_4X4VPMS;
+		NAT_LMN_STA_data_in_7			:	IN	std_logic_4X4VPMS;
 		NAT_LMN_STA_data_rdy			:	IN	std_logic_4X4;
-		NAT_LMN_STA_data_out			:	OUT	std_logic_4X4VPMS;
+		NAT_LMN_STA_data_out_0			:	OUT	std_logic_4X4VPMS;
+		NAT_LMN_STA_data_out_1			:	OUT	std_logic_4X4VPMS;
+		NAT_LMN_STA_data_out_2			:	OUT	std_logic_4X4VPMS;
+		NAT_LMN_STA_data_out_3			:	OUT	std_logic_4X4VPMS;
+		NAT_LMN_STA_data_out_4			:	OUT	std_logic_4X4VPMS;
+		NAT_LMN_STA_data_out_5			:	OUT	std_logic_4X4VPMS;
+		NAT_LMN_STA_data_out_6			:	OUT	std_logic_4X4VPMS;
+		NAT_LMN_STA_data_out_7			:	OUT	std_logic_4X4VPMS;
 		NAT_LMN_STA_data_wen			:	OUT	std_logic_4X4);
 end PE_Plane;
 
@@ -107,7 +135,14 @@ architecture Behavioral of PE_Plane is
 		init_inc_Rows					:	IN	std_logic_4X4V3;
 		done							:	OUT	std_logic_4X4;
 		PEs_OFM_add						:	IN	PEs_OFM_add_4X4;
-		PEs_OFM_data					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_0					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_1					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_2					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_3					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_4					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_5					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_6					:	OUT	PEs_OFM_data_4X4;
+		PEs_OFM_data_7					:	OUT	PEs_OFM_data_4X4;
 		PEs_SA_start					:	OUT	std_logic_4X4;
 		--	CONTROL
 		------	PAUSE
@@ -143,9 +178,23 @@ architecture Behavioral of PE_Plane is
 		LL_write						:	OUT	std_logic;
 		LL_add							:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LL_cnt							:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
-		LL_data_in						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_0					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_1					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_2					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_3					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_4					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_5					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_6					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_7					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LL_data_rdy						:	IN	std_logic;
-		LL_data_out						:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_0					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_1					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_2					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_3					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_4					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_5					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_6					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_7					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LL_data_wen						:	OUT	std_logic;
 		--		TO PEs
 		MB_low_lvl_wen					:	OUT	std_logic_vector(3 DOWNTO 0);
@@ -182,9 +231,23 @@ architecture Behavioral of PE_Plane is
 		LMN_write						:	OUT	std_logic;
 		LMN_add							:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LMN_cnt							:	OUT	std_logic_vector(P_USA_Cnt_size -1		DOWNTO 0);
-		LMN_data_in						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_0					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_1					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_2					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_3					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_4					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_5					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_6					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_in_7					:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LMN_data_rdy					:	IN	std_logic;
-		LMN_data_out					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_0					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_1					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_2					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_3					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_4					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_5					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_6					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LMN_data_out_7					:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LMN_data_wen					:	OUT	std_logic;
 		--	Config				
 		CNF_MAX_Kern					:	IN	std_logic_vector(P_kernel_size-1		DOWNTO 0);
@@ -204,7 +267,14 @@ architecture Behavioral of PE_Plane is
 		TOP_Bias_Wen					:	IN	std_logic;
 		--	Output Buffer		
 		------	Data, Address		
-		OBM_DATA						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_0						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_1						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_2						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_3						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_4						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_5						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_6						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		OBM_DATA_7						:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		OBM_ADD							:	OUT	std_logic_vector(P_OFM_Add_size-1		DOWNTO 0));
 	END	COMPONENT;
 	------------------------------------------------------------------------
@@ -226,7 +296,14 @@ architecture Behavioral of PE_Plane is
 	--	Store	Agent
 	------	Data
 	SIGNAL	SIG_OB_add					:	PEs_OFM_add_4X4;
-	SIGNAL	SIG_OB_dat					:	PEs_OFM_data_4X4;
+	SIGNAL	SIG_OB_dat_0				:	PEs_OFM_data_4X4;
+	SIGNAL	SIG_OB_dat_1				:	PEs_OFM_data_4X4;
+	SIGNAL	SIG_OB_dat_2				:	PEs_OFM_data_4X4;
+	SIGNAL	SIG_OB_dat_3				:	PEs_OFM_data_4X4;
+	SIGNAL	SIG_OB_dat_4				:	PEs_OFM_data_4X4;
+	SIGNAL	SIG_OB_dat_5				:	PEs_OFM_data_4X4;
+	SIGNAL	SIG_OB_dat_6				:	PEs_OFM_data_4X4;
+	SIGNAL	SIG_OB_dat_7				:	PEs_OFM_data_4X4;
 	SIGNAL	SIG_SA_start				:	std_logic_4X4;
 	------	Initial Data
 	SIGNAL	SIG_SAI_Base_Wen			:	std_logic_4X4;	--
@@ -259,7 +336,14 @@ begin
 		init_inc_Rows					=>	CMD_PEs_init_inc_Rows,
 		done							=>	CMD_PEs_done,
 		PEs_OFM_add						=>	SIG_OB_add,
-		PEs_OFM_data					=>	SIG_OB_dat,
+		PEs_OFM_data_0					=>	SIG_OB_dat_0,
+		PEs_OFM_data_1					=>	SIG_OB_dat_1,
+		PEs_OFM_data_2					=>	SIG_OB_dat_2,
+		PEs_OFM_data_3					=>	SIG_OB_dat_3,
+		PEs_OFM_data_4					=>	SIG_OB_dat_4,
+		PEs_OFM_data_5					=>	SIG_OB_dat_5,
+		PEs_OFM_data_6					=>	SIG_OB_dat_6,
+		PEs_OFM_data_7					=>	SIG_OB_dat_7,
 		PEs_SA_start					=>	SIG_SA_start,
 		--	CONTROL
 		------	PAUSE
@@ -296,9 +380,23 @@ begin
 				LL_write				=>	NAT_LMN_UPA_write				(r,c),
 				LL_add					=>	NAT_LMN_UPA_add					(r,c),
 				LL_cnt					=>	NAT_LMN_UPA_cnt					(r,c),
-				LL_data_in				=>	NAT_LMN_UPA_data_in				(r,c),
+				LL_data_in_0			=>	NAT_LMN_UPA_data_in_0			(r,c),
+				LL_data_in_1			=>	NAT_LMN_UPA_data_in_1			(r,c),
+				LL_data_in_2			=>	NAT_LMN_UPA_data_in_2			(r,c),
+				LL_data_in_3			=>	NAT_LMN_UPA_data_in_3			(r,c),
+				LL_data_in_4			=>	NAT_LMN_UPA_data_in_4			(r,c),
+				LL_data_in_5			=>	NAT_LMN_UPA_data_in_5			(r,c),
+				LL_data_in_6			=>	NAT_LMN_UPA_data_in_6			(r,c),
+				LL_data_in_7			=>	NAT_LMN_UPA_data_in_7			(r,c),
 				LL_data_rdy				=>	NAT_LMN_UPA_data_rdy			(r,c),
-				LL_data_out				=>	NAT_LMN_UPA_data_out			(r,c),
+				LL_data_out_0			=>	NAT_LMN_UPA_data_out_0			(r,c),
+				LL_data_out_1			=>	NAT_LMN_UPA_data_out_1			(r,c),
+				LL_data_out_2			=>	NAT_LMN_UPA_data_out_2			(r,c),
+				LL_data_out_3			=>	NAT_LMN_UPA_data_out_3			(r,c),
+				LL_data_out_4			=>	NAT_LMN_UPA_data_out_4			(r,c),
+				LL_data_out_5			=>	NAT_LMN_UPA_data_out_5			(r,c),
+				LL_data_out_6			=>	NAT_LMN_UPA_data_out_6			(r,c),
+				LL_data_out_7			=>	NAT_LMN_UPA_data_out_7			(r,c),
 				LL_data_wen				=>	NAT_LMN_UPA_data_wen			(r,c),
 				--		TO PEs
 				MB_low_lvl_wen			=>	SIG_MB_wen						(r,c),
@@ -334,9 +432,23 @@ begin
 				LMN_write				=>	NAT_LMN_STA_write				(r,c),
 				LMN_add					=>	NAT_LMN_STA_add					(r,c),
 				LMN_cnt					=>	NAT_LMN_STA_cnt					(r,c),
-				LMN_data_in				=>	NAT_LMN_STA_data_in				(r,c),
+				LMN_data_in_0			=>	NAT_LMN_STA_data_in_0			(r,c),
+				LMN_data_in_1			=>	NAT_LMN_STA_data_in_1			(r,c),
+				LMN_data_in_2			=>	NAT_LMN_STA_data_in_2			(r,c),
+				LMN_data_in_3			=>	NAT_LMN_STA_data_in_3			(r,c),
+				LMN_data_in_4			=>	NAT_LMN_STA_data_in_4			(r,c),
+				LMN_data_in_5			=>	NAT_LMN_STA_data_in_5			(r,c),
+				LMN_data_in_6			=>	NAT_LMN_STA_data_in_6			(r,c),
+				LMN_data_in_7			=>	NAT_LMN_STA_data_in_7			(r,c),
 				LMN_data_rdy			=>	NAT_LMN_STA_data_rdy			(r,c),
-				LMN_data_out			=>	NAT_LMN_STA_data_out			(r,c),
+				LMN_data_out_0			=>	NAT_LMN_STA_data_out_0			(r,c),
+				LMN_data_out_1			=>	NAT_LMN_STA_data_out_1			(r,c),
+				LMN_data_out_2			=>	NAT_LMN_STA_data_out_2			(r,c),
+				LMN_data_out_3			=>	NAT_LMN_STA_data_out_3			(r,c),
+				LMN_data_out_4			=>	NAT_LMN_STA_data_out_4			(r,c),
+				LMN_data_out_5			=>	NAT_LMN_STA_data_out_5			(r,c),
+				LMN_data_out_6			=>	NAT_LMN_STA_data_out_6			(r,c),
+				LMN_data_out_7			=>	NAT_LMN_STA_data_out_7			(r,c),
 				LMN_data_wen			=>	NAT_LMN_STA_data_wen			(r,c),
 				--	Config
 				CNF_MAX_Kern			=>	CNF_ALL_Configurations.Maxs		(r,c).Kern_Max,
@@ -356,7 +468,14 @@ begin
 				TOP_Bias_Wen			=>	SIG_SAI_Bias_Wen				(r,c),
 				--	Output Buffer
 				------	Data, Address
-				OBM_DATA				=>	SIG_OB_dat						(r,c),
+				OBM_DATA_0				=>	SIG_OB_dat_0					(r,c),
+				OBM_DATA_1				=>	SIG_OB_dat_1					(r,c),
+				OBM_DATA_2				=>	SIG_OB_dat_2					(r,c),
+				OBM_DATA_3				=>	SIG_OB_dat_3					(r,c),
+				OBM_DATA_4				=>	SIG_OB_dat_4					(r,c),
+				OBM_DATA_5				=>	SIG_OB_dat_5					(r,c),
+				OBM_DATA_6				=>	SIG_OB_dat_6					(r,c),
+				OBM_DATA_7				=>	SIG_OB_dat_7					(r,c),
 				OBM_ADD					=>	SIG_OB_add						(r,c));
 			
 			END GENERATE;

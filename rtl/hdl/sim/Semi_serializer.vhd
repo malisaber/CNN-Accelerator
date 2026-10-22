@@ -23,9 +23,23 @@ entity Semi_serializer is
 		OGM_2VCU_write					:	IN	std_logic;
 		OGM_2VCU_Add					:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		OGM_2VCU_Cnt					:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		OGM_2VCU_MD_in					:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_0				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_1				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_2				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_3				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_4				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_5				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_6				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_in_7				:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2VCU_MD_in_rdy				:	IN	std_logic;
-		OGM_2VCU_MD_out					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_0				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_1				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_2				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_3				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_4				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_5				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_6				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		OGM_2VCU_MD_out_7				:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		OGM_2VCU_MD_out_rdy				:	OUT	std_logic);
 end Semi_serializer;
  
@@ -46,17 +60,45 @@ architecture Behavioral of Semi_serializer is
 		BUS_write						:	IN	std_logic;
 		BUS_Add							:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		BUS_Cnt							:	IN	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		BUS_SD_out						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_out_0					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_out_1					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_out_2					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_out_3					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_out_4					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_out_5					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_out_6					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_out_7					:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_SD_out_rdy					:	OUT	std_logic;
-		BUS_SD_in						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_0						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_1						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_2						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_3						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_4						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_5						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_6						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		BUS_SD_in_7						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		BUS_SD_in_rdy					:	IN	std_logic;
 						
 		MEM_READ_OP						:	OUT	std_logic;
 		MEM_WRITE_OP					:	OUT	std_logic;
 		MEM_Add							:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		MEM_wen							:	OUT	std_logic;
-		MEM_Din							:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
-		MEM_Dout						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0));
+		MEM_Din_0						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_1						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_2						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_3						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_4						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_5						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_6						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_7						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_0						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_1						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_2						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_3						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_4						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_5						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_6						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_7						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0));
 	END	COMPONENT;
 	--------------------------------------------------------------------------
 	COMPONENT	FILE_IO_Handler	
@@ -70,8 +112,22 @@ architecture Behavioral of Semi_serializer is
 		MEM_WRITE_OP					:	IN	std_logic;
 		MEM_Add							:	IN	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		MEM_wen							:	IN	std_logic;
-		MEM_Din							:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
-		MEM_Dout						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0));
+		MEM_Din_0						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_1						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_2						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_3						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_4						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_5						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_6						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Din_7						:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_0						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_1						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_2						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_3						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_4						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_5						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_6						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MEM_Dout_7						:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0));
 	END	COMPONENT;
 	--------------------------------------------------------------------------
 	--------------------------------------------------------------------------
@@ -81,9 +137,30 @@ architecture Behavioral of Semi_serializer is
 	SIGNAL	MEM_WRITE_OP				:	std_logic;
 	SIGNAL	MEM_Add						:	std_logic_vector(P_Phy_Add_size-1		DOWNTO 0);
 	SIGNAL	MEM_wen						:	std_logic;
-	SIGNAL	MEM_Din						:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
-	SIGNAL	MEM_Dout					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
-	SIGNAL	OGM_2VCU_MD_out_temp		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Din_0					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Din_1					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Din_2					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Din_3					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Din_4					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Din_5					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Din_6					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Din_7					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Dout_0					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Dout_1					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Dout_2					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Dout_3					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Dout_4					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Dout_5					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Dout_6					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	MEM_Dout_7					:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp_0		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp_1		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp_2		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp_3		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp_4		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp_5		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp_6		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+	SIGNAL	OGM_2VCU_MD_out_temp_7		:	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 	SIGNAL	OGM_2VCU_MD_out_rdy_tmp		:	std_logic;
 	--------------------------------------------------------------------------
 	--------------------------------------------------------------------------
@@ -103,17 +180,45 @@ begin
 		BUS_write						=>	OGM_2VCU_write,
 		BUS_Add							=>	OGM_2VCU_Add,
 		BUS_Cnt							=>	OGM_2VCU_Cnt,
-		BUS_SD_out						=>	OGM_2VCU_MD_out_temp,
+		BUS_SD_out_0					=>	OGM_2VCU_MD_out_temp_0,
+		BUS_SD_out_1					=>	OGM_2VCU_MD_out_temp_1,
+		BUS_SD_out_2					=>	OGM_2VCU_MD_out_temp_2,
+		BUS_SD_out_3					=>	OGM_2VCU_MD_out_temp_3,
+		BUS_SD_out_4					=>	OGM_2VCU_MD_out_temp_4,
+		BUS_SD_out_5					=>	OGM_2VCU_MD_out_temp_5,
+		BUS_SD_out_6					=>	OGM_2VCU_MD_out_temp_6,
+		BUS_SD_out_7					=>	OGM_2VCU_MD_out_temp_7,
 		BUS_SD_out_rdy					=>	OGM_2VCU_MD_out_rdy_tmp,
-		BUS_SD_in						=>	OGM_2VCU_MD_in,
+		BUS_SD_in_0						=>	OGM_2VCU_MD_in_0,
+		BUS_SD_in_1						=>	OGM_2VCU_MD_in_1,
+		BUS_SD_in_2						=>	OGM_2VCU_MD_in_2,
+		BUS_SD_in_3						=>	OGM_2VCU_MD_in_3,
+		BUS_SD_in_4						=>	OGM_2VCU_MD_in_4,
+		BUS_SD_in_5						=>	OGM_2VCU_MD_in_5,
+		BUS_SD_in_6						=>	OGM_2VCU_MD_in_6,
+		BUS_SD_in_7						=>	OGM_2VCU_MD_in_7,
 		BUS_SD_in_rdy					=>	OGM_2VCU_MD_in_rdy,
 		--	MEM
 		MEM_READ_OP						=>	MEM_READ_OP,
 		MEM_WRITE_OP					=>	MEM_WRITE_OP,
 		MEM_Add							=>	MEM_Add,
 		MEM_wen							=>	MEM_wen,
-		MEM_Din							=>	MEM_Dout,
-		MEM_Dout						=>	MEM_Din);
+		MEM_Din_0						=>	MEM_Dout_0,
+		MEM_Din_1						=>	MEM_Dout_1,
+		MEM_Din_2						=>	MEM_Dout_2,
+		MEM_Din_3						=>	MEM_Dout_3,
+		MEM_Din_4						=>	MEM_Dout_4,
+		MEM_Din_5						=>	MEM_Dout_5,
+		MEM_Din_6						=>	MEM_Dout_6,
+		MEM_Din_7						=>	MEM_Dout_7,
+		MEM_Dout_0						=>	MEM_Din_0,
+		MEM_Dout_1						=>	MEM_Din_1,
+		MEM_Dout_2						=>	MEM_Din_2,
+		MEM_Dout_3						=>	MEM_Din_3,
+		MEM_Dout_4						=>	MEM_Din_4,
+		MEM_Dout_5						=>	MEM_Din_5,
+		MEM_Dout_6						=>	MEM_Din_6,
+		MEM_Dout_7						=>	MEM_Din_7);
 	--------------------------------------------------------------------------
 	FILE_HANDLER						:	FILE_IO_Handler
 	GENERIC	MAP(
@@ -126,13 +231,34 @@ begin
 		MEM_WRITE_OP					=>	MEM_WRITE_OP,
 		MEM_Add							=>	MEM_Add,
 		MEM_wen							=>	MEM_wen,
-		MEM_Din							=>	MEM_Din,
-		MEM_Dout						=>	MEM_Dout);
+		MEM_Din_0						=>	MEM_Din_0,
+		MEM_Din_1						=>	MEM_Din_1,
+		MEM_Din_2						=>	MEM_Din_2,
+		MEM_Din_3						=>	MEM_Din_3,
+		MEM_Din_4						=>	MEM_Din_4,
+		MEM_Din_5						=>	MEM_Din_5,
+		MEM_Din_6						=>	MEM_Din_6,
+		MEM_Din_7						=>	MEM_Din_7,
+		MEM_Dout_0						=>	MEM_Dout_0,
+		MEM_Dout_1						=>	MEM_Dout_1,
+		MEM_Dout_2						=>	MEM_Dout_2,
+		MEM_Dout_3						=>	MEM_Dout_3,
+		MEM_Dout_4						=>	MEM_Dout_4,
+		MEM_Dout_5						=>	MEM_Dout_5,
+		MEM_Dout_6						=>	MEM_Dout_6,
+		MEM_Dout_7						=>	MEM_Dout_7);
 	--------------------------------------------------------------------------
 	--------------------------------------------------------------------------
 	OGM_2VCU_grant						<=	OGM_2VCU_req;
 	--------------------------------------------------------------------------
-	OGM_2VCU_MD_out						<=	OGM_2VCU_MD_out_temp;
+	OGM_2VCU_MD_out_0					<=	OGM_2VCU_MD_out_temp_0;
+	OGM_2VCU_MD_out_1					<=	OGM_2VCU_MD_out_temp_1;
+	OGM_2VCU_MD_out_2					<=	OGM_2VCU_MD_out_temp_2;
+	OGM_2VCU_MD_out_3					<=	OGM_2VCU_MD_out_temp_3;
+	OGM_2VCU_MD_out_4					<=	OGM_2VCU_MD_out_temp_4;
+	OGM_2VCU_MD_out_5					<=	OGM_2VCU_MD_out_temp_5;
+	OGM_2VCU_MD_out_6					<=	OGM_2VCU_MD_out_temp_6;
+	OGM_2VCU_MD_out_7					<=	OGM_2VCU_MD_out_temp_7;
 	OGM_2VCU_MD_out_rdy					<=	OGM_2VCU_MD_out_rdy_tmp;
 	--------------------------------------------------------------------------
 end Behavioral;

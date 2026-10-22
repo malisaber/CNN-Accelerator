@@ -43,9 +43,23 @@ entity UA is
 		LL_write		:	OUT	std_logic;
 		LL_add			:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LL_cnt			:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
-		LL_data_in		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_0	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_1	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_2	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_3	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_4	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_5	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_6	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_7	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LL_data_rdy		:	IN	std_logic;
-		LL_data_out		:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_0	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_1	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_2	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_3	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_4	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_5	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_6	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_7	:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LL_data_wen		:	OUT	std_logic;
 		
 		
@@ -118,7 +132,14 @@ architecture Behavioral of UA is
 		Count_Wen		:	IN	std_logic;
 		IntVal_Wen		:	IN	std_logic;
 		--		Low Level
-		LL_data_in		:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_0	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_1	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_2	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_3	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_4	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_5	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_6	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_7	:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		LL_add			:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LL_cnt			:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
 		--		TO PEs
@@ -208,7 +229,14 @@ begin
 		Base_Wen		=>	Base_Wen,
 		Count_Wen		=>	Count_Wen,
 		IntVal_Wen		=>	IntVal_Wen,
-		LL_data_in		=>	LL_data_in,
+		LL_data_in_0	=>	LL_data_in_0,
+		LL_data_in_1	=>	LL_data_in_1,
+		LL_data_in_2	=>	LL_data_in_2,
+		LL_data_in_3	=>	LL_data_in_3,
+		LL_data_in_4	=>	LL_data_in_4,
+		LL_data_in_5	=>	LL_data_in_5,
+		LL_data_in_6	=>	LL_data_in_6,
+		LL_data_in_7	=>	LL_data_in_7,
 		LL_add			=>	LL_add,
 		LL_cnt			=>	LL_cnt,
 		MB_low_lvl_sig	=>	MB_low_lvl_sig,
@@ -240,7 +268,14 @@ begin
 	WB_low_lvl_wen(3,2)	<=	WB_wen(7);
 	WB_low_lvl_wen(3,3)	<=	WB_wen(8);
 	------------------------------------------------------------------------
-	LL_data_out			<=	(OTHERS	=>	'0');
+	LL_data_out_0		<=	(OTHERS	=>	'0');
+	LL_data_out_1		<=	(OTHERS	=>	'0');
+	LL_data_out_2		<=	(OTHERS	=>	'0');
+	LL_data_out_3		<=	(OTHERS	=>	'0');
+	LL_data_out_4		<=	(OTHERS	=>	'0');
+	LL_data_out_5		<=	(OTHERS	=>	'0');
+	LL_data_out_6		<=	(OTHERS	=>	'0');
+	LL_data_out_7		<=	(OTHERS	=>	'0');
 	------------------------------------------------------------------------
 end Behavioral;
 

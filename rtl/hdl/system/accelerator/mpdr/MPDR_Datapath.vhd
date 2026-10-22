@@ -26,8 +26,22 @@ entity MPDR_Datapath is
 		--	TO LMN		
 		LL_add					:	OUT	std_logic_vector(P_USA_Add_size-1		DOWNTO 0);
 		LL_cnt					:	OUT	std_logic_vector(P_USA_Cnt_size-1		DOWNTO 0);
-		LL_data_in				:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
-		LL_data_out				:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_0			:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_1			:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_2			:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_3			:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_4			:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_5			:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_6			:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_in_7			:	IN	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_0			:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_1			:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_2			:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_3			:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_4			:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_5			:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_6			:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
+		LL_data_out_7			:	OUT	std_logic_vector(P_MEMH_word_size-1		DOWNTO 0);
 		
 		
 		
@@ -58,20 +72,61 @@ architecture Behavioral of MPDR_Datapath is
 	------------------------------------------------------------------------
 	--	Components 
 	------------------------------------------------------------------------
-	COMPONENT	LMN_memory_2_P 
-	GENERIC(
-		width					:	INTEGER	:=	10;
-		size					:	INTEGER	:=	P_MEMH_word_size);
+	COMPONENT	LMN_memory_8_32X16_2_P
 	PORT(		
 		clk						:	IN	std_logic;
-		MEM_1_Add				:	IN	std_logic_vector(width-1	DOWNTO 0);
+		MEM_1_Add				:	IN	std_logic_vector(7		DOWNTO 0);
 		MEM_1_wen				:	IN	std_logic;
-		MEM_1_Dout				:	OUT	std_logic_vector(size-1		DOWNTO 0);
-		MEM_1_Din				:	IN	std_logic_vector(size-1		DOWNTO 0);
-		MEM_2_Add				:	IN	std_logic_vector(width-1	DOWNTO 0);
+		MEM_1_Dout_0			:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Dout_1			:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Dout_2			:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Dout_3			:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Dout_4			:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Dout_5			:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Dout_6			:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Dout_7			:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Din_0				:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Din_1				:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Din_2				:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Din_3				:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Din_4				:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Din_5				:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Din_6				:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_1_Din_7				:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Add				:	IN	std_logic_vector(7		DOWNTO 0);
 		MEM_2_wen				:	IN	std_logic;
-		MEM_2_Dout				:	OUT	std_logic_vector(size-1		DOWNTO 0);
-		MEM_2_Din				:	IN	std_logic_vector(size-1		DOWNTO 0));
+		MEM_2_Dout_0			:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Dout_1			:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Dout_2			:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Dout_3			:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Dout_4			:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Dout_5			:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Dout_6			:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Dout_7			:	OUT	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Din_0				:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Din_1				:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Din_2				:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Din_3				:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Din_4				:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Din_5				:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Din_6				:	IN	std_logic_vector(15		DOWNTO 0);
+		MEM_2_Din_7				:	IN	std_logic_vector(15		DOWNTO 0));
+	END COMPONENT;
+	------------------------------------------------------------------------
+	COMPONENT	LMN_memory_2_P 
+	GENERIC(
+		width			:	INTEGER	:=	10;
+		size			:	INTEGER	:=	P_word_size);
+	PORT(
+		clk				:	IN	std_logic;
+		MEM_1_Add		:	IN	std_logic_vector(width-1	DOWNTO 0);
+		MEM_1_wen		:	IN	std_logic;
+		MEM_1_Dout		:	OUT	std_logic_vector(size-1		DOWNTO 0);
+		MEM_1_Din		:	IN	std_logic_vector(size-1		DOWNTO 0);
+		MEM_2_Add		:	IN	std_logic_vector(width-1	DOWNTO 0);
+		MEM_2_wen		:	IN	std_logic;
+		MEM_2_Dout		:	OUT	std_logic_vector(size-1		DOWNTO 0);
+		MEM_2_Din		:	IN	std_logic_vector(size-1		DOWNTO 0));
 	END COMPONENT;
 	------------------------------------------------------------------------
 	COMPONENT	Simple_2P_RegFile 
@@ -142,9 +197,30 @@ architecture Behavioral of MPDR_Datapath is
 	SIGNAL	MPU_Side_Main_Addr	:	std_logic_vector(P_column_size + P_channel_size-1	DOWNTO 0);
 	SIGNAL	MPU_Side_Hand_Addr	:	std_logic_vector(P_column_size + P_channel_size-1	DOWNTO 0);
 	------------------------------------------------------------------------
-	SIGNAL	MPU_Main_Do			:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
-	SIGNAL	MPU_Main_Di			:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
-	SIGNAL	MPU_Hand_Do			:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Main_Do_0		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Main_Do_1		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Main_Do_2		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Main_Do_3		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Main_Do_4		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Main_Do_5		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Main_Do_6		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Main_Do_7		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Main_Di_0		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Main_Di_1		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Main_Di_2		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Main_Di_3		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Main_Di_4		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Main_Di_5		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Main_Di_6		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Main_Di_7		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Hand_Do_0		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Hand_Do_1		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Hand_Do_2		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Hand_Do_3		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Hand_Do_4		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Hand_Do_5		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Hand_Do_6		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
+	SIGNAL	MPU_Hand_Do_7		:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
 	------------------------------------------------------------------------
 	------------------------------------------------------------------------
 begin
@@ -203,39 +279,89 @@ begin
 		MEM_2_Dout				=>	IA_Do,
 		MEM_2_Din				=>	Add_Zero);
 	------------------------------------------------------------------------
-	Main_Content				:	LMN_memory_2_P 
-	GENERIC	MAP(
-		width					=>	P_channel_size + P_column_size,
-		size					=>	P_MEMH_word_size)
+	Main_Content				:	LMN_memory_8_32X16_2_P 
 	PORT	MAP(		
 		clk						=>	clk_w,
 		--	LMN Side
 		MEM_1_Add				=>	LMN_Side_Addr,
 		MEM_1_wen				=>	'0',
-		MEM_1_Dout				=>	LL_data_out,
-		MEM_1_Din				=>	Data_Zero,
+		MEM_1_Dout_0			=>	LL_data_out_0,
+		MEM_1_Dout_1			=>	LL_data_out_1,
+		MEM_1_Dout_2			=>	LL_data_out_2,
+		MEM_1_Dout_3			=>	LL_data_out_3,
+		MEM_1_Dout_4			=>	LL_data_out_4,
+		MEM_1_Dout_5			=>	LL_data_out_5,
+		MEM_1_Dout_6			=>	LL_data_out_6,
+		MEM_1_Dout_7			=>	LL_data_out_7,
+		MEM_1_Din_0				=>	Data_Zero,
+		MEM_1_Din_1				=>	Data_Zero,
+		MEM_1_Din_2				=>	Data_Zero,
+		MEM_1_Din_3				=>	Data_Zero,
+		MEM_1_Din_4				=>	Data_Zero,
+		MEM_1_Din_5				=>	Data_Zero,
+		MEM_1_Din_6				=>	Data_Zero,
+		MEM_1_Din_7				=>	Data_Zero,
 		--	MPU Side
 		MEM_2_Add				=>	MPU_Side_Main_Addr,
 		MEM_2_wen				=>	main_wen,
-		MEM_2_Dout				=>	MPU_Main_Do,
-		MEM_2_Din				=>	MPU_Main_Di);
+		MEM_2_Dout_0			=>	MPU_Main_Do_0,
+		MEM_2_Dout_1			=>	MPU_Main_Do_1,
+		MEM_2_Dout_2			=>	MPU_Main_Do_2,
+		MEM_2_Dout_3			=>	MPU_Main_Do_3,
+		MEM_2_Dout_4			=>	MPU_Main_Do_4,
+		MEM_2_Dout_5			=>	MPU_Main_Do_5,
+		MEM_2_Dout_6			=>	MPU_Main_Do_6,
+		MEM_2_Dout_7			=>	MPU_Main_Do_7,
+		MEM_2_Din_0				=>	MPU_Main_Di_0,
+		MEM_2_Din_1				=>	MPU_Main_Di_1,
+		MEM_2_Din_2				=>	MPU_Main_Di_2,
+		MEM_2_Din_3				=>	MPU_Main_Di_3,
+		MEM_2_Din_4				=>	MPU_Main_Di_4,
+		MEM_2_Din_5				=>	MPU_Main_Di_5,
+		MEM_2_Din_6				=>	MPU_Main_Di_6,
+		MEM_2_Din_7				=>	MPU_Main_Di_7);
 	------------------------------------------------------------------------
-	Helper_Content				:	LMN_memory_2_P 
-	GENERIC	MAP(
-		width					=>	P_channel_size + P_column_size,
-		size					=>	P_MEMH_word_size)
+	Helper_Content				:	LMN_memory_8_32X16_2_P
 	PORT	MAP(		
 		clk						=>	clk_w,
 		--	LMN Side
 		MEM_1_Add				=>	LMN_Side_Addr,
 		MEM_1_wen				=>	Hand_wen,
-		MEM_1_Dout				=>	OPEN,
-		MEM_1_Din				=>	LL_data_in,
+		MEM_1_Dout_0			=>	OPEN,
+		MEM_1_Dout_1			=>	OPEN,
+		MEM_1_Dout_2			=>	OPEN,
+		MEM_1_Dout_3			=>	OPEN,
+		MEM_1_Dout_4			=>	OPEN,
+		MEM_1_Dout_5			=>	OPEN,
+		MEM_1_Dout_6			=>	OPEN,
+		MEM_1_Dout_7			=>	OPEN,
+		MEM_1_Din_0				=>	LL_data_in_0,
+		MEM_1_Din_1				=>	LL_data_in_1,
+		MEM_1_Din_2				=>	LL_data_in_2,
+		MEM_1_Din_3				=>	LL_data_in_3,
+		MEM_1_Din_4				=>	LL_data_in_4,
+		MEM_1_Din_5				=>	LL_data_in_5,
+		MEM_1_Din_6				=>	LL_data_in_6,
+		MEM_1_Din_7				=>	LL_data_in_7,
 		--	MPU Side
 		MEM_2_Add				=>	MPU_Side_Hand_Addr,
 		MEM_2_wen				=>	'0',
-		MEM_2_Dout				=>	MPU_Hand_Do,
-		MEM_2_Din				=>	Data_Zero);
+		MEM_2_Dout_0			=>	MPU_Hand_Do_0,
+		MEM_2_Dout_1			=>	MPU_Hand_Do_1,
+		MEM_2_Dout_2			=>	MPU_Hand_Do_2,
+		MEM_2_Dout_3			=>	MPU_Hand_Do_3,
+		MEM_2_Dout_4			=>	MPU_Hand_Do_4,
+		MEM_2_Dout_5			=>	MPU_Hand_Do_5,
+		MEM_2_Dout_6			=>	MPU_Hand_Do_6,
+		MEM_2_Dout_7			=>	MPU_Hand_Do_7,
+		MEM_2_Din_0				=>	Data_Zero,
+		MEM_2_Din_1				=>	Data_Zero,
+		MEM_2_Din_2				=>	Data_Zero,
+		MEM_2_Din_3				=>	Data_Zero,
+		MEM_2_Din_4				=>	Data_Zero,
+		MEM_2_Din_5				=>	Data_Zero,
+		MEM_2_Din_6				=>	Data_Zero,
+		MEM_2_Din_7				=>	Data_Zero);
 	------------------------------------------------------------------------
 	Add_gen						:	address_gen_reduced
 	PORT	MAP(
@@ -293,58 +419,44 @@ begin
 		END IF;
 	END PROCESS;
 	------------------------------------------------------------------------
-	PROCESS	(Pass_Hand,		MPU_Hand_Do,	MPU_Main_Do)
+	PROCESS	(	Pass_Hand,
+				MPU_Hand_Do_0,
+				MPU_Hand_Do_1,
+				MPU_Hand_Do_2,
+				MPU_Hand_Do_3,
+				MPU_Hand_Do_4,
+				MPU_Hand_Do_5,
+				MPU_Hand_Do_6,
+				MPU_Hand_Do_7,
+				MPU_Main_Do_0,
+				MPU_Main_Do_1,
+				MPU_Main_Do_2,
+				MPU_Main_Do_3,
+				MPU_Main_Do_4,
+				MPU_Main_Do_5,
+				MPU_Main_Do_6,
+				MPU_Main_Do_7)
 	BEGIN
 		IF	Pass_Hand = '1' THEN
-			MPU_Main_Di			<=	MPU_Hand_Do;
+			MPU_Main_Di_0		<=	MPU_Hand_Do_0;
+			MPU_Main_Di_1		<=	MPU_Hand_Do_1;
+			MPU_Main_Di_2		<=	MPU_Hand_Do_2;
+			MPU_Main_Di_3		<=	MPU_Hand_Do_3;
+			MPU_Main_Di_4		<=	MPU_Hand_Do_4;
+			MPU_Main_Di_5		<=	MPU_Hand_Do_5;
+			MPU_Main_Di_6		<=	MPU_Hand_Do_6;
+			MPU_Main_Di_7		<=	MPU_Hand_Do_7;
 		ElSE
-			IF unsigned(MPU_Hand_Do(15	DOWNTO	0	)) > unsigned(MPU_Main_Do(15	DOWNTO	0	)) THEN	
-				MPU_Main_Di(15	DOWNTO	0	)	<=	MPU_Hand_Do(15	DOWNTO	0	);	
-			ELSE	
-				MPU_Main_Di(15	DOWNTO	0	)	<=	MPU_Main_Do(15	DOWNTO	0	);	
-			END IF;
-			
-			IF unsigned(MPU_Hand_Do(31	DOWNTO	16	)) > unsigned(MPU_Main_Do(31	DOWNTO	16	)) THEN	
-				MPU_Main_Di(31	DOWNTO	16	)	<=	MPU_Hand_Do(31	DOWNTO	16	);	
-			ELSE	
-				MPU_Main_Di(31	DOWNTO	16	)	<=	MPU_Main_Do(31	DOWNTO	16	);	
-			END IF;
-			
-			IF unsigned(MPU_Hand_Do(47	DOWNTO	32	)) > unsigned(MPU_Main_Do(47	DOWNTO	32	)) THEN	
-				MPU_Main_Di(47	DOWNTO	32	)	<=	MPU_Hand_Do(47	DOWNTO	32	);	
-			ELSE	
-				MPU_Main_Di(47	DOWNTO	32	)	<=	MPU_Main_Do(47	DOWNTO	32	);	
-			END IF;
-			
-			IF unsigned(MPU_Hand_Do(63	DOWNTO	48	)) > unsigned(MPU_Main_Do(63	DOWNTO	48	)) THEN	
-				MPU_Main_Di(63	DOWNTO	48	)	<=	MPU_Hand_Do(63	DOWNTO	48	);	
-			ELSE	
-				MPU_Main_Di(63	DOWNTO	48	)	<=	MPU_Main_Do(63	DOWNTO	48	);	
-			END IF;
-			
-			IF unsigned(MPU_Hand_Do(79	DOWNTO	64	)) > unsigned(MPU_Main_Do(79	DOWNTO	64	)) THEN	
-				MPU_Main_Di(79	DOWNTO	64	)	<=	MPU_Hand_Do(79	DOWNTO	64	);	
-			ELSE	
-				MPU_Main_Di(79	DOWNTO	64	)	<=	MPU_Main_Do(79	DOWNTO	64	);	
-			END IF;
-			
-			IF unsigned(MPU_Hand_Do(95	DOWNTO	80	)) > unsigned(MPU_Main_Do(95	DOWNTO	80	)) THEN	
-				MPU_Main_Di(95	DOWNTO	80	)	<=	MPU_Hand_Do(95	DOWNTO	80	);	
-			ELSE	
-				MPU_Main_Di(95	DOWNTO	80	)	<=	MPU_Main_Do(95	DOWNTO	80	);	
-			END IF;
-			
-			IF unsigned(MPU_Hand_Do(111	DOWNTO	96	)) > unsigned(MPU_Main_Do(111	DOWNTO	96	)) THEN	
-				MPU_Main_Di(111	DOWNTO	96	)	<=	MPU_Hand_Do(111	DOWNTO	96	);	
-			ELSE	
-				MPU_Main_Di(111	DOWNTO	96	)	<=	MPU_Main_Do(111	DOWNTO	96	);	
-			END IF;
-			
-			IF unsigned(MPU_Hand_Do(127	DOWNTO	112	)) > unsigned(MPU_Main_Do(127	DOWNTO	112	)) THEN	
-				MPU_Main_Di(127	DOWNTO	112	)	<=	MPU_Hand_Do(127	DOWNTO	112	);	
-			ELSE	
-				MPU_Main_Di(127	DOWNTO	112	)	<=	MPU_Main_Do(127	DOWNTO	112	);	
-			END IF;
+
+			IF unsigned(MPU_Hand_Do_0) > unsigned(MPU_Main_Do_0) THEN	MPU_Main_Di_0	<=	MPU_Hand_Do_0;	ELSE	MPU_Main_Di_0	<=	MPU_Main_Do_0;	END IF;
+			IF unsigned(MPU_Hand_Do_1) > unsigned(MPU_Main_Do_1) THEN	MPU_Main_Di_1	<=	MPU_Hand_Do_1;	ELSE	MPU_Main_Di_1	<=	MPU_Main_Do_1;	END IF;
+			IF unsigned(MPU_Hand_Do_2) > unsigned(MPU_Main_Do_2) THEN	MPU_Main_Di_2	<=	MPU_Hand_Do_2;	ELSE	MPU_Main_Di_2	<=	MPU_Main_Do_2;	END IF;
+			IF unsigned(MPU_Hand_Do_3) > unsigned(MPU_Main_Do_3) THEN	MPU_Main_Di_3	<=	MPU_Hand_Do_3;	ELSE	MPU_Main_Di_3	<=	MPU_Main_Do_3;	END IF;
+			IF unsigned(MPU_Hand_Do_4) > unsigned(MPU_Main_Do_4) THEN	MPU_Main_Di_4	<=	MPU_Hand_Do_4;	ELSE	MPU_Main_Di_4	<=	MPU_Main_Do_4;	END IF;
+			IF unsigned(MPU_Hand_Do_5) > unsigned(MPU_Main_Do_5) THEN	MPU_Main_Di_5	<=	MPU_Hand_Do_5;	ELSE	MPU_Main_Di_5	<=	MPU_Main_Do_5;	END IF;
+			IF unsigned(MPU_Hand_Do_6) > unsigned(MPU_Main_Do_6) THEN	MPU_Main_Di_6	<=	MPU_Hand_Do_6;	ELSE	MPU_Main_Di_6	<=	MPU_Main_Do_6;	END IF;
+			IF unsigned(MPU_Hand_Do_7) > unsigned(MPU_Main_Do_7) THEN	MPU_Main_Di_7	<=	MPU_Hand_Do_7;	ELSE	MPU_Main_Di_7	<=	MPU_Main_Do_7;	END IF;
+
 		END IF;
 	END PROCESS;
 	------------------------------------------------------------------------

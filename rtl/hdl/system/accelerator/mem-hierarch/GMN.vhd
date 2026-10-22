@@ -17,9 +17,23 @@ entity GMN is
 		GMN_S_write						:	OUT	Unc_1D_array			(15 DOWNTO 0);
 		GMN_S_Add						:	OUT	Unc_1D_P_Addr_array		(15 DOWNTO 0);
 		GMN_S_Cnt						:	OUT	Unc_1D_P_Cont_array		(15 DOWNTO 0);
-		GMN_S_Dout						:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_S_Dout_0					:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_S_Dout_1					:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_S_Dout_2					:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_S_Dout_3					:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_S_Dout_4					:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_S_Dout_5					:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_S_Dout_6					:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_S_Dout_7					:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
 		GMN_S_Dout_rdy					:	OUT	Unc_1D_array			(15 DOWNTO 0);
-		GMN_S_Din						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_S_Din_0						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_S_Din_1						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_S_Din_2						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_S_Din_3						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_S_Din_4						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_S_Din_5						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_S_Din_6						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_S_Din_7						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
 		GMN_S_Din_rdy					:	IN	Unc_1D_array			(15 DOWNTO 0);
 		
 		--	LMN	Out Gates' Master
@@ -31,9 +45,23 @@ entity GMN is
 		GMN_M_write						:	IN	Unc_1D_array			(15 DOWNTO 0);
 		GMN_M_Add						:	IN	Unc_1D_P_Addr_array		(15 DOWNTO 0);
 		GMN_M_Cnt						:	IN	Unc_1D_P_Cont_array		(15 DOWNTO 0);
-		GMN_M_Din						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_M_Din_0						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_M_Din_1						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_M_Din_2						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_M_Din_3						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_M_Din_4						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_M_Din_5						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_M_Din_6						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_M_Din_7						:	IN	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
 		GMN_M_Din_rdy					:	IN	Unc_1D_array			(15 DOWNTO 0);
-		GMN_M_Dout						:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_M_Dout_0					:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_M_Dout_1					:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_M_Dout_2					:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_M_Dout_3					:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_M_Dout_4					:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_M_Dout_5					:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_M_Dout_6					:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
+		GMN_M_Dout_7					:	OUT	Unc_1D_P_MEMD_array		(15 DOWNTO 0);
 		GMN_M_Dout_rdy					:	OUT	Unc_1D_array			(15 DOWNTO 0));
 end GMN;
 
@@ -113,7 +141,14 @@ begin
 	Master_Side_Connection				:	FOR	i	IN	15	DOWNTO	0	GENERATE
 		GMN_M_done		(i)				<=	GMN_S_done		(my_to_uint(Mst_MSM(i)));
 		GMN_M_wait		(i)				<=	GMN_S_wait		(my_to_uint(Mst_MSM(i)));
-		GMN_M_Dout		(i)				<=	GMN_S_Din		(my_to_uint(Mst_MSM(i)));
+		GMN_M_Dout_0	(i)				<=	GMN_S_Din_0		(my_to_uint(Mst_MSM(i)));
+		GMN_M_Dout_1	(i)				<=	GMN_S_Din_1		(my_to_uint(Mst_MSM(i)));
+		GMN_M_Dout_2	(i)				<=	GMN_S_Din_2		(my_to_uint(Mst_MSM(i)));
+		GMN_M_Dout_3	(i)				<=	GMN_S_Din_3		(my_to_uint(Mst_MSM(i)));
+		GMN_M_Dout_4	(i)				<=	GMN_S_Din_4		(my_to_uint(Mst_MSM(i)));
+		GMN_M_Dout_5	(i)				<=	GMN_S_Din_5		(my_to_uint(Mst_MSM(i)));
+		GMN_M_Dout_6	(i)				<=	GMN_S_Din_6		(my_to_uint(Mst_MSM(i)));
+		GMN_M_Dout_7	(i)				<=	GMN_S_Din_7		(my_to_uint(Mst_MSM(i)));
 		GMN_M_Dout_rdy	(i)				<=	GMN_S_Din_rdy	(my_to_uint(Mst_MSM(i)));
 	END GENERATE;
 	--------------------------------------------------------------------------------------
@@ -122,7 +157,14 @@ begin
 		GMN_S_write		(i)				<=	GMN_M_write		(my_to_uint(Slv_SSM(i)));
 		GMN_S_Add		(i)				<=	GMN_M_Add		(my_to_uint(Slv_SSM(i)));
 		GMN_S_Cnt		(i)				<=	GMN_M_Cnt		(my_to_uint(Slv_SSM(i)));
-		GMN_S_Dout		(i)				<=	GMN_M_Din		(my_to_uint(Slv_SSM(i)));
+		GMN_S_Dout_0	(i)				<=	GMN_M_Din_0		(my_to_uint(Slv_SSM(i)));
+		GMN_S_Dout_1	(i)				<=	GMN_M_Din_1		(my_to_uint(Slv_SSM(i)));
+		GMN_S_Dout_2	(i)				<=	GMN_M_Din_2		(my_to_uint(Slv_SSM(i)));
+		GMN_S_Dout_3	(i)				<=	GMN_M_Din_3		(my_to_uint(Slv_SSM(i)));
+		GMN_S_Dout_4	(i)				<=	GMN_M_Din_4		(my_to_uint(Slv_SSM(i)));
+		GMN_S_Dout_5	(i)				<=	GMN_M_Din_5		(my_to_uint(Slv_SSM(i)));
+		GMN_S_Dout_6	(i)				<=	GMN_M_Din_6		(my_to_uint(Slv_SSM(i)));
+		GMN_S_Dout_7	(i)				<=	GMN_M_Din_7		(my_to_uint(Slv_SSM(i)));
 		GMN_S_Dout_rdy	(i)				<=	GMN_M_Din_rdy	(my_to_uint(Slv_SSM(i)));
 	END GENERATE;
 	--------------------------------------------------------------------------------------

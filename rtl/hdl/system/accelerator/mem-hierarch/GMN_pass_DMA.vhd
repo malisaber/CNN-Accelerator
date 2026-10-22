@@ -16,9 +16,23 @@ entity GMN_pass_DMA is
 		MR_write		:	OUT	std_logic;
 		MR_Add			:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		MR_Cnt			:	OUT	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		MR_Din			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MR_Din_0		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MR_Din_1		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MR_Din_2		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MR_Din_3		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MR_Din_4		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MR_Din_5		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MR_Din_6		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MR_Din_7		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MR_Din_rdy		:	IN	std_logic;
-		MR_Dout			:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MR_Dout_0		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MR_Dout_1		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MR_Dout_2		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MR_Dout_3		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MR_Dout_4		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MR_Dout_5		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MR_Dout_6		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MR_Dout_7		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MR_Dout_rdy		:	OUT	std_logic;
 		
 		
@@ -31,9 +45,23 @@ entity GMN_pass_DMA is
 		MW_write		:	OUT	std_logic;
 		MW_Add			:	OUT	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 		MW_Cnt			:	OUT	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
-		MW_Din			:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MW_Din_0		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MW_Din_1		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MW_Din_2		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MW_Din_3		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MW_Din_4		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MW_Din_5		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MW_Din_6		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MW_Din_7		:	IN	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MW_Din_rdy		:	IN	std_logic;
-		MW_Dout			:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MW_Dout_0		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MW_Dout_1		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MW_Dout_2		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MW_Dout_3		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MW_Dout_4		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MW_Dout_5		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MW_Dout_6		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+		MW_Dout_7		:	OUT	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 		MW_Dout_rdy		:	OUT	std_logic;
 		
 		
@@ -63,7 +91,14 @@ architecture Behavioral of GMN_pass_DMA is
 	SIGNAL	W_Add		:	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
 	SIGNAL	W_Cnt		:	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
 	
-	SIGNAL	TR_Data		:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	TR_Data_0	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	TR_Data_1	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	TR_Data_2	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	TR_Data_3	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	TR_Data_4	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	TR_Data_5	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	TR_Data_6	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
+	SIGNAL	TR_Data_7	:	std_logic_vector(P_MEMH_word_size-1	DOWNTO 0);
 	SIGNAL	TR_Data_rdy	:	std_logic;
 	
 begin
@@ -71,7 +106,14 @@ begin
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	MR_write			<=	'0';
-	MR_Dout				<=	(OTHERS => '0');
+	MR_Dout_0			<=	(OTHERS => '0');
+	MR_Dout_1			<=	(OTHERS => '0');
+	MR_Dout_2			<=	(OTHERS => '0');
+	MR_Dout_3			<=	(OTHERS => '0');
+	MR_Dout_4			<=	(OTHERS => '0');
+	MR_Dout_5			<=	(OTHERS => '0');
+	MR_Dout_6			<=	(OTHERS => '0');
+	MR_Dout_7			<=	(OTHERS => '0');
 	MR_Dout_rdy			<=	'0';
 	MW_read				<=	'0';
 	--------------------------------------------------------------------------------------
@@ -146,7 +188,14 @@ begin
 			MW_write			<=	'0';
 			MW_Add				<=	(OTHERS => '0');
 			MW_Cnt				<=	(OTHERS => '0');
-			TR_Data				<=	(OTHERS => '0');
+			TR_Data_0			<=	(OTHERS => '0');
+			TR_Data_1			<=	(OTHERS => '0');
+			TR_Data_2			<=	(OTHERS => '0');
+			TR_Data_3			<=	(OTHERS => '0');
+			TR_Data_4			<=	(OTHERS => '0');
+			TR_Data_5			<=	(OTHERS => '0');
+			TR_Data_6			<=	(OTHERS => '0');
+			TR_Data_7			<=	(OTHERS => '0');
 			TR_Data_rdy			<=	'0';
 		ELSIF clk = '1' AND clk'EVENT THEN
 			IF clr = '1' THEN
@@ -156,7 +205,14 @@ begin
 				MW_write		<=	'0';
 				MW_Add			<=	(OTHERS => '0');
 				MW_Cnt			<=	(OTHERS => '0');
-				TR_Data			<=	(OTHERS => '0');
+				TR_Data_0		<=	(OTHERS => '0');
+				TR_Data_1		<=	(OTHERS => '0');
+				TR_Data_2		<=	(OTHERS => '0');
+				TR_Data_3		<=	(OTHERS => '0');
+				TR_Data_4		<=	(OTHERS => '0');
+				TR_Data_5		<=	(OTHERS => '0');
+				TR_Data_6		<=	(OTHERS => '0');
+				TR_Data_7		<=	(OTHERS => '0');
 				TR_Data_rdy		<=	'0';
 			ELSE
 				IF ld_cmd = '1' THEN
@@ -168,16 +224,37 @@ begin
 					MW_Cnt		<=	TR_W_Cnt;
 				END IF;
 				IF trn = '1' THEN
-					TR_Data		<=	MR_Din;
+					TR_Data_0	<=	MR_Din_0;
+					TR_Data_1	<=	MR_Din_1;
+					TR_Data_2	<=	MR_Din_2;
+					TR_Data_3	<=	MR_Din_3;
+					TR_Data_4	<=	MR_Din_4;
+					TR_Data_5	<=	MR_Din_5;
+					TR_Data_6	<=	MR_Din_6;
+					TR_Data_7	<=	MR_Din_7;
 					TR_Data_rdy	<=	MR_Din_rdy;
 				ELSE
-					TR_Data			<=	(OTHERS => '0');
+					TR_Data_0	<=	(OTHERS => '0');
+					TR_Data_1	<=	(OTHERS => '0');
+					TR_Data_2	<=	(OTHERS => '0');
+					TR_Data_3	<=	(OTHERS => '0');
+					TR_Data_4	<=	(OTHERS => '0');
+					TR_Data_5	<=	(OTHERS => '0');
+					TR_Data_6	<=	(OTHERS => '0');
+					TR_Data_7	<=	(OTHERS => '0');
 					TR_Data_rdy		<=	'0';
 				END IF;
 			END IF;
 		END IF;
 	END PROCESS;
-	MW_Dout			<=	TR_Data;
+	MW_Dout_0		<=	TR_Data_0;
+	MW_Dout_1		<=	TR_Data_1;
+	MW_Dout_2		<=	TR_Data_2;
+	MW_Dout_3		<=	TR_Data_3;
+	MW_Dout_4		<=	TR_Data_4;
+	MW_Dout_5		<=	TR_Data_5;
+	MW_Dout_6		<=	TR_Data_6;
+	MW_Dout_7		<=	TR_Data_7;
 	MW_Dout_rdy		<=	TR_Data_rdy;
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
