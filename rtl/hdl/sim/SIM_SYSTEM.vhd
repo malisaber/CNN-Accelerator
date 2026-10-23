@@ -157,6 +157,11 @@ architecture Behavioral of SIM_SYSTEM is
 		OGM_2VCU_MD_out_rdy				:	OUT	std_logic);
 	END	COMPONENT;
 	--------------------------------------------------------------------------
+	COMPONENT	CasHMC_Clocking
+	PORT(
+		clk								:	IN	std_logic);
+	END	COMPONENT;
+	--------------------------------------------------------------------------
 	--------------------------------------------------------------------------
 	--		SIGNALS
 	--------------------------------------------------------------------------
@@ -343,6 +348,10 @@ BEGIN
 					OGM_2VCU_MD_out_6	=>	OGM_2VCU_MD_out_6		(r,c),
 					OGM_2VCU_MD_out_7	=>	OGM_2VCU_MD_out_7		(r,c),
 					OGM_2VCU_MD_out_rdy	=>	OGM_2VCU_MD_out_rdy		(r,c));
+				-------------------------------------------------------------------------
+				HMC_Clock				:	CasHMC_Clocking
+				PORT	MAP(
+					clk					=>	clk);
 			END GENERATE;
 
 		END GENERATE;

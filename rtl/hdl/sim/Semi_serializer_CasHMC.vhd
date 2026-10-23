@@ -88,23 +88,27 @@ architecture Behavioral of Semi_serializer_CasHMC is
 		MEM_WRITE_OP					:	OUT	std_logic;
 		MEM_Add							:	OUT	std_logic_vector(C_Phy_Add_size-1	DOWNTO 0);
 		MEM_wen							:	OUT	std_logic;
-		MEM_Din_0						:	IN	std_logic_vector(C_word_size-1 DOWNTO 0);
-		MEM_Din_1						:	IN	std_logic_vector(C_word_size-1 DOWNTO 0);
-		MEM_Din_2						:	IN	std_logic_vector(C_word_size-1 DOWNTO 0);
-		MEM_Din_3						:	IN	std_logic_vector(C_word_size-1 DOWNTO 0);
-		MEM_Din_4						:	IN	std_logic_vector(C_word_size-1 DOWNTO 0);
-		MEM_Din_5						:	IN	std_logic_vector(C_word_size-1 DOWNTO 0);
-		MEM_Din_6						:	IN	std_logic_vector(C_word_size-1 DOWNTO 0);
-		MEM_Din_7						:	IN	std_logic_vector(C_word_size-1 DOWNTO 0);
-		MEM_Dout_0						:	OUT	std_logic_vector(C_word_size-1 DOWNTO 0);
-		MEM_Dout_1						:	OUT	std_logic_vector(C_word_size-1 DOWNTO 0);
-		MEM_Dout_2						:	OUT	std_logic_vector(C_word_size-1 DOWNTO 0);
-		MEM_Dout_3						:	OUT	std_logic_vector(C_word_size-1 DOWNTO 0);
-		MEM_Dout_4						:	OUT	std_logic_vector(C_word_size-1 DOWNTO 0);
-		MEM_Dout_5						:	OUT	std_logic_vector(C_word_size-1 DOWNTO 0);
-		MEM_Dout_6						:	OUT	std_logic_vector(C_word_size-1 DOWNTO 0);
-		MEM_Dout_7						:	OUT	std_logic_vector(C_word_size-1 DOWNTO 0);
-		dummy							:	OUT	std_logic);
+		MEM_Din_0						:	IN	std_logic_vector(C_word_size-1		DOWNTO 0);
+		MEM_Din_1						:	IN	std_logic_vector(C_word_size-1		DOWNTO 0);
+		MEM_Din_2						:	IN	std_logic_vector(C_word_size-1		DOWNTO 0);
+		MEM_Din_3						:	IN	std_logic_vector(C_word_size-1		DOWNTO 0);
+		MEM_Din_4						:	IN	std_logic_vector(C_word_size-1		DOWNTO 0);
+		MEM_Din_5						:	IN	std_logic_vector(C_word_size-1		DOWNTO 0);
+		MEM_Din_6						:	IN	std_logic_vector(C_word_size-1		DOWNTO 0);
+		MEM_Din_7						:	IN	std_logic_vector(C_word_size-1		DOWNTO 0);
+		MEM_Dout_0						:	OUT	std_logic_vector(C_word_size-1		DOWNTO 0);
+		MEM_Dout_1						:	OUT	std_logic_vector(C_word_size-1		DOWNTO 0);
+		MEM_Dout_2						:	OUT	std_logic_vector(C_word_size-1		DOWNTO 0);
+		MEM_Dout_3						:	OUT	std_logic_vector(C_word_size-1		DOWNTO 0);
+		MEM_Dout_4						:	OUT	std_logic_vector(C_word_size-1		DOWNTO 0);
+		MEM_Dout_5						:	OUT	std_logic_vector(C_word_size-1		DOWNTO 0);
+		MEM_Dout_6						:	OUT	std_logic_vector(C_word_size-1		DOWNTO 0);
+		MEM_Dout_7						:	OUT	std_logic_vector(C_word_size-1		DOWNTO 0);
+		dummy							:	OUT	std_logic_vector(2			  		DOWNTO 0);
+		out_Maxs						:	OUT	std_logic_vector(C_Phy_Add_size-1	DOWNTO 0);
+		out_cntr						:	OUT	std_logic_vector(C_Phy_Add_size-1	DOWNTO 0);
+		out_eq							:	OUT	std_logic;
+		out_eq_RD128					:	OUT	std_logic);
 	END	COMPONENT;
 	--------------------------------------------------------------------------
 	COMPONENT	FILE_IO_Handler	
@@ -230,7 +234,11 @@ begin
 		MEM_Dout_5						=>	MEM_Din_5,
 		MEM_Dout_6						=>	MEM_Din_6,
 		MEM_Dout_7						=>	MEM_Din_7,
-		dummy							=>	OPEN);
+		dummy							=>	OPEN,
+		out_Maxs						=>	OPEN,
+		out_cntr						=>	OPEN,
+		out_eq							=>	OPEN,
+		out_eq_RD128					=>	OPEN);
 	--------------------------------------------------------------------------
 	FILE_HANDLER						:	FILE_IO_Handler
 	GENERIC	MAP(

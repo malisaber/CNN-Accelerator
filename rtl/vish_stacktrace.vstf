@@ -1,0 +1,52 @@
+# Current time Fri Oct 23 19:20:48 2026
+# ModelSim SE Stack Trace
+# Program = vish
+# Id = "2020.4"
+# Version = "2020.10"
+# Date = "Oct 13 2020"
+# Platform = win64
+
+Exception c0000005 has occurred at address 69e62972. Traceback:
+# 0    0x69e62972: 'Tk_ConfigureWidget + 0xa52'
+# 1    0x69e629d8: 'Tk_ConfigureWidget + 0xab8'
+# 2    0x69e629d8: 'Tk_ConfigureWidget + 0xab8'
+# 3    0x69e629d8: 'Tk_ConfigureWidget + 0xab8'
+# 4    0x69e6431a: 'Tk_GetOption + 0x7a'
+# 5    0x4031d2fe: 'Mtirpc_Init + 0x1ace3e'
+# 6    0x401b0f7b: 'Mtirpc_Init + 0x40abb'
+# 7    0x40201f1d: 'Mtirpc_Init + 0x91a5d'
+# 8    0x40205c78: 'Mtirpc_Init + 0x957b8'
+# 9    0x40206b70: 'Mtirpc_Init + 0x966b0'
+# 10   0x40208e79: 'Mtirpc_Init + 0x989b9'
+# 11   0x401fe585: 'Mtirpc_Init + 0x8e0c5'
+# 12   0x401c05da: 'Mtirpc_Init + 0x5011a'
+# 13   0x401b53ec: 'Mtirpc_Init + 0x44f2c'
+# 14   0x6ab27103: 'TclNRRunCallbacks + 0x63'
+# 15   0xbb260d9a: 'Itcl_EvalMemberCode + 0x3ba'
+# 16   0xbb261f5b: 'Itcl_ExecMethod + 0x23b'
+# 17   0xbb269a19: 'Itcl_EvalArgs + 0x1c9'
+# 18   0xbb264cf1: 'Itcl_HandleInstance + 0x2c1'
+# 19   0x6ab27103: 'TclNRRunCallbacks + 0x63'
+# 20   0x6ab28974: 'Tcl_EvalEx + 0xa34'
+# 21   0x6ab27f68: 'Tcl_EvalEx + 0x28'
+# 22   0x4016d9ad: 'mti_RDO + 0x339d'
+# 23   0x6abbb20a: 'Tcl_NotifyChannel + 0x16a'
+# 24   0x6ac4b96e: 'Tcl_OpenTcpServer + 0xd6e'
+# 25   0x6abda56d: 'Tcl_ServiceEvent + 0xed'
+# 26   0x6abda9e4: 'Tcl_DoOneEvent + 0x184'
+# 27   0x6ab949ee: 'TclInThreadExit + 0x11e'
+# 28   0x6ab27103: 'TclNRRunCallbacks + 0x63'
+# 29   0x6ab27103: 'TclNRRunCallbacks + 0x63'
+# 30   0x6ac12b84: 'TclServiceIdle + 0xa74'
+# 31   0x6ac1217c: 'TclServiceIdle + 0x6c'
+# 32   0x6abda9f3: 'Tcl_DoOneEvent + 0x193'
+# 33   0x69e0aee5: 'Tk_MainLoop + 0x25'
+# 34   0x69e4d282: 'Tk_MainEx + 0x932'
+# 35   0x40193fba: 'Mtirpc_Init + 0x23afa'
+# 36   0x40196947: 'Mtirpc_Init + 0x26487'
+# 37   0x407062af: 'Tclsqlite3_Init + 0x1b9bf'
+# 38   0xf50e7374: 'BaseThreadInitThunk + 0x14'
+# 39   0xf553cc91: 'RtlUserThreadStart + 0x21'
+StackWalk failed 0
+# End of Stack Trace
+
