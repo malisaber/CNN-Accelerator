@@ -95,20 +95,20 @@ begin
 		BUS_wait						<=	'1';
 		MEM_wen							<=	'0';
 		CASE P_S IS
-			WHEN	idle				=>	IF BUS_CS = '1' THEN	N_S		<=	LD;		ELSE	N_S <=	idle;			END IF;
-			WHEN	LD					=>							N_S		<=	mem;					
-			WHEN	mem					=>	IF eq = '1' 	THEN	N_S		<=	comp;	ELSE	N_S <=	mem;			END IF;
-			WHEN	comp				=>	IF BUS_CS = '1' THEN	N_S		<=	comp;	ELSE	N_S	<=	idle;			END IF;
+			WHEN	idle				=>	IF BUS_CS = '1' THEN	N_S				<=	LD;			ELSE	N_S <=	idle;			END IF;
+			WHEN	LD					=>							N_S				<=	mem;						
+			WHEN	mem					=>	IF eq = '1' 	THEN	N_S				<=	comp;		ELSE	N_S <=	mem;			END IF;
+			WHEN	comp				=>	IF BUS_CS = '1' THEN	N_S				<=	comp;		ELSE	N_S	<=	idle;			END IF;
 		END CASE;			
 					
 		CASE P_S IS			
-			WHEN	idle				=>	BUS_done						<=	'1';
-			WHEN	LD					=>	load							<=	'1';
-			WHEN	mem					=>	SDout_rdy						<=	BUS_read;
-											BUS_wait						<=	'0';
-											IF BUS_read	= '1' THEN	cnt		<=	'1';	ELSE	cnt	<=	BUS_SD_in_rdy;	END IF;
-											MEM_wen							<=	BUS_write AND BUS_SD_in_rdy;
-			WHEN	comp				=>	BUS_done						<=	'1';
+			WHEN	idle				=>							BUS_done		<=	'1';
+			WHEN	LD					=>							load			<=	'1';
+			WHEN	mem					=>							SDout_rdy		<=	BUS_read;
+																	BUS_wait		<=	'0';
+											IF BUS_read	= '1' THEN	cnt				<=	'1';		ELSE	cnt	<=	BUS_SD_in_rdy;	END IF;
+																	MEM_wen			<=	BUS_write AND BUS_SD_in_rdy;
+			WHEN	comp				=>							BUS_done		<=	'1';
 		END CASE;
 	END PROCESS;
 	--------------------------------------------------------------------------------------
