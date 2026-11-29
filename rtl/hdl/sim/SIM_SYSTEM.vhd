@@ -2,6 +2,7 @@ library IEEE;
 USE IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.NUMERIC_STD.ALL;
 USE work.my_pack_v2.ALL;
+USE work.MEM_MAPS.ALL;
 USE IEEE.math_real.ALL;
 
 entity SIM_SYSTEM is 
@@ -34,14 +35,34 @@ architecture Behavioral of SIM_SYSTEM is
 		
 		--	NoC
 		------	DRAM MEMORY NoC
-		DNoC_PORT_clk					:	IN	std_logic;
-		DNoC_PORT_Dot_Rdy				:	OUT	std_logic;
-		DNoC_PORT_SEL_This				:	OUT	std_logic;
-		DNoC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
-		DNoC_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
-		DNoC_PORT_WEN					:	IN	std_logic;
-		DNoC_PORT_OEN					:	IN	std_logic;
-		DNoC_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
+		--DNoC_PORT_clk					:	IN	std_logic;
+		--DNoC_PORT_Dot_Rdy				:	OUT	std_logic;
+		--DNoC_PORT_SEL_This				:	OUT	std_logic;
+		--DNoC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
+		--DNoC_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
+		--DNoC_PORT_WEN					:	IN	std_logic;
+		--DNoC_PORT_OEN					:	IN	std_logic;
+		--DNoC_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
+		------	MAIN PORT
+		MEM_MAIN_PORT_clk				:	OUT	std_logic;
+		MEM_MAIN_PORT_Dot_Rdy			:	IN	std_logic;
+		MEM_MAIN_PORT_SEL_This			:	IN	std_logic;
+		MEM_MAIN_PORT_Address			:	OUT	std_logic_vector(31	DOWNTO	0);
+		MEM_MAIN_PORT_Data_in			:	OUT	std_logic_vector(31	DOWNTO	0);
+		MEM_MAIN_PORT_WEN				:	OUT	std_logic;
+		MEM_MAIN_PORT_OEN				:	OUT	std_logic;
+		MEM_MAIN_PORT_Data_out			:	IN	std_logic_vector(31	DOWNTO	0);
+		------	uProcessor PORT
+		uPROC_PORT_clk					:	OUT	std_logic;
+		uPROC_PORT_rst					:	OUT	std_logic;
+		uPROC_PORT_rd_o					:	OUT	std_logic;
+		uPROC_PORT_flush_o				:	OUT	std_logic;
+		uPROC_PORT_invalidate_o			:	OUT	std_logic;
+		uPROC_PORT_valid_i				:	IN	std_logic;
+		uPROC_PORT_error_i				:	IN	std_logic;
+		uPROC_PORT_accept_i				:	IN	std_logic;
+		uPROC_PORT_Address_o			:	OUT	std_logic_vector(31	DOWNTO	0);
+		uPROC_PORT_Data_out_i			:	IN	std_logic_vector(63	DOWNTO	0);
 		------	CONTROL
 		RUN_SYS_ALLOW					:	IN	std_logic;
 		INT_REQ_SYS_PC					:	IN	std_logic;
@@ -157,6 +178,70 @@ architecture Behavioral of SIM_SYSTEM is
 		OGM_2VCU_MD_out_rdy				:	OUT	std_logic);
 	END	COMPONENT;
 	--------------------------------------------------------------------------
+	COMPONENT	Scheduler_Main_Memory
+	GENERIC(
+		MAIN_BASE_ADDRESS				:	INTEGER	:=	to_integer(SIGNED(X_check(X"FFFF0000")));
+		DNoC_BASE_ADDRESS				:	INTEGER	:=	to_integer(SIGNED(X_check(X"FFFF0000")));
+		LINE_COUNT						:	INTEGER	:=	2048);
+	PORT(
+		--	MAIN PORT
+		MAIN_PORT_clk					:	IN	std_logic;
+		MAIN_PORT_Dot_Rdy				:	OUT	std_logic;
+		MAIN_PORT_SEL_This				:	OUT	std_logic;
+		MAIN_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
+		MAIN_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
+		MAIN_PORT_WEN					:	IN	std_logic;
+		MAIN_PORT_OEN					:	IN	std_logic;
+		MAIN_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
+		--	DRAM NoC PORT
+		DNoC_PORT_clk					:	IN	std_logic;
+		DNoC_PORT_Dot_Rdy				:	OUT	std_logic;
+		DNoC_PORT_SEL_This				:	OUT	std_logic;
+		DNoC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
+		DNoC_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
+		DNoC_PORT_WEN					:	IN	std_logic;
+		DNoC_PORT_OEN					:	IN	std_logic;
+		DNoC_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0));
+	END	COMPONENT;
+	--------------------------------------------------------------------------
+	COMPONENT	Scheduler_Main_Memory_64x
+	GENERIC(
+		MAIN_BASE_ADDRESS				:	INTEGER	:=	to_integer(SIGNED(X_check(X"FFFF0000")));
+		DNoC_BASE_ADDRESS				:	INTEGER	:=	to_integer(SIGNED(X_check(X"FFFF0000")));
+		LINE_COUNT						:	INTEGER	:=	4096);
+	PORT(
+		--	MAIN PORT
+		MAIN_PORT_clk					:	IN	std_logic;
+		MAIN_PORT_Dot_Rdy				:	OUT	std_logic;
+		MAIN_PORT_SEL_This				:	OUT	std_logic;
+		MAIN_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
+		MAIN_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
+		MAIN_PORT_WEN					:	IN	std_logic;
+		MAIN_PORT_OEN					:	IN	std_logic;
+		MAIN_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
+		--	DNoC PORT
+		DNoC_PORT_clk					:	IN	std_logic;
+		DNoC_PORT_Dot_Rdy				:	OUT	std_logic;
+		DNoC_PORT_SEL_This				:	OUT	std_logic;
+		DNoC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
+		DNoC_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
+		DNoC_PORT_WEN					:	IN	std_logic;
+		DNoC_PORT_OEN					:	IN	std_logic;
+		DNoC_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
+		--	uProcessor PORT
+		uPROC_PORT_clk					:	IN	std_logic;
+		uPROC_PORT_rst					:	IN	std_logic;
+		uPROC_PORT_rd_i					:	IN	std_logic;
+		uPROC_PORT_flush_i				:	IN	std_logic;
+		uPROC_PORT_invalidate_i			:	IN	std_logic;
+		uPROC_PORT_valid_o				:	OUT	std_logic;
+		uPROC_PORT_error_o				:	OUT	std_logic;
+		uPROC_PORT_accept_o				:	OUT	std_logic;
+		uPROC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
+		uPROC_PORT_Data_out				:	OUT	std_logic_vector(63	DOWNTO	0));
+	END	COMPONENT;
+	--------------------------------------------------------------------------
+	--------------------------------------------------------------------------
 	COMPONENT	CasHMC_Clocking
 	PORT(
 		clk								:	IN	std_logic);
@@ -178,6 +263,26 @@ architecture Behavioral of SIM_SYSTEM is
 	SIGNAL	DNoC_PORT_WEN				:	std_logic;
 	SIGNAL	DNoC_PORT_OEN				:	std_logic;
 	SIGNAL	DNoC_PORT_Data_out			:	std_logic_vector(31	DOWNTO	0);
+	--	DNoC PORT
+	SIGNAL	MEM_MAIN_PORT_clk			:	std_logic;
+	SIGNAL	MEM_MAIN_PORT_Dot_Rdy		:	std_logic;
+	SIGNAL	MEM_MAIN_PORT_SEL_This		:	std_logic;
+	SIGNAL	MEM_MAIN_PORT_Address		:	std_logic_vector(31	DOWNTO	0);
+	SIGNAL	MEM_MAIN_PORT_Data_in		:	std_logic_vector(31	DOWNTO	0);
+	SIGNAL	MEM_MAIN_PORT_WEN			:	std_logic;
+	SIGNAL	MEM_MAIN_PORT_OEN			:	std_logic;
+	SIGNAL	MEM_MAIN_PORT_Data_out		:	std_logic_vector(31	DOWNTO	0);
+	--	uProcessor PORT
+	SIGNAL	uPROC_PORT_clk				:	std_logic;
+	SIGNAL	uPROC_PORT_rst				:	std_logic;
+	SIGNAL	uPROC_PORT_rd_o				:	std_logic;
+	SIGNAL	uPROC_PORT_flush_o			:	std_logic;
+	SIGNAL	uPROC_PORT_invalidate_o		:	std_logic;
+	SIGNAL	uPROC_PORT_valid_i			:	std_logic;
+	SIGNAL	uPROC_PORT_error_i			:	std_logic;
+	SIGNAL	uPROC_PORT_accept_i			:	std_logic;
+	SIGNAL	uPROC_PORT_Address_o		:	std_logic_vector(31	DOWNTO	0);
+	SIGNAL	uPROC_PORT_Data_out_i		:	std_logic_vector(63	DOWNTO	0);
 	SIGNAL	RUN_SYS_ALLOW				:	std_logic;
 	SIGNAL	INT_REQ_SYS_PC				:	std_logic;
 	SIGNAL	INT_ACK_SYS_PC				:	std_logic;
@@ -225,14 +330,34 @@ BEGIN
 		Tx_Tx							=>	Tx_Tx,
 		--	NoC
 		------	DRAM MEMORY NoC
-		DNoC_PORT_clk					=>	DNoC_PORT_clk,
-		DNoC_PORT_Dot_Rdy				=>	DNoC_PORT_Dot_Rdy,
-		DNoC_PORT_SEL_This				=>	DNoC_PORT_SEL_This,
-		DNoC_PORT_Address				=>	DNoC_PORT_Address,
-		DNoC_PORT_Data_in				=>	DNoC_PORT_Data_in,
-		DNoC_PORT_WEN					=>	DNoC_PORT_WEN,
-		DNoC_PORT_OEN					=>	DNoC_PORT_OEN,
-		DNoC_PORT_Data_out				=>	DNoC_PORT_Data_out,
+		--DNoC_PORT_clk					=>	DNoC_PORT_clk,
+		--DNoC_PORT_Dot_Rdy				=>	DNoC_PORT_Dot_Rdy,
+		--DNoC_PORT_SEL_This				=>	DNoC_PORT_SEL_This,
+		--DNoC_PORT_Address				=>	DNoC_PORT_Address,
+		--DNoC_PORT_Data_in				=>	DNoC_PORT_Data_in,
+		--DNoC_PORT_WEN					=>	DNoC_PORT_WEN,
+		--DNoC_PORT_OEN					=>	DNoC_PORT_OEN,
+		--DNoC_PORT_Data_out				=>	DNoC_PORT_Data_out,
+		------	MAIN PORT
+		MEM_MAIN_PORT_clk				=>	MEM_MAIN_PORT_clk,
+		MEM_MAIN_PORT_Dot_Rdy			=>	MEM_MAIN_PORT_Dot_Rdy,
+		MEM_MAIN_PORT_SEL_This			=>	MEM_MAIN_PORT_SEL_This,
+		MEM_MAIN_PORT_Address			=>	MEM_MAIN_PORT_Address,
+		MEM_MAIN_PORT_Data_in			=>	MEM_MAIN_PORT_Data_in,
+		MEM_MAIN_PORT_WEN				=>	MEM_MAIN_PORT_WEN,
+		MEM_MAIN_PORT_OEN				=>	MEM_MAIN_PORT_OEN,
+		MEM_MAIN_PORT_Data_out			=>	MEM_MAIN_PORT_Data_out,
+		------	uProcessor PORT
+		uPROC_PORT_clk					=>	uPROC_PORT_clk,
+		uPROC_PORT_rst					=>	uPROC_PORT_rst,
+		uPROC_PORT_rd_o					=>	uPROC_PORT_rd_o	,
+		uPROC_PORT_flush_o				=>	uPROC_PORT_flush_o,
+		uPROC_PORT_invalidate_o			=>	uPROC_PORT_invalidate_o,
+		uPROC_PORT_valid_i				=>	uPROC_PORT_valid_i,
+		uPROC_PORT_error_i				=>	uPROC_PORT_error_i,
+		uPROC_PORT_accept_i				=>	uPROC_PORT_accept_i,
+		uPROC_PORT_Address_o			=>	uPROC_PORT_Address_o,
+		uPROC_PORT_Data_out_i			=>	uPROC_PORT_Data_out_i,
 		------	CONTROL
 		RUN_SYS_ALLOW					=>	RUN_SYS_ALLOW,
 		INT_REQ_SYS_PC					=>	INT_REQ_SYS_PC,
@@ -264,6 +389,76 @@ BEGIN
 		OGM_2VCU_MD_out_6				=>	OGM_2VCU_MD_in_6,
 		OGM_2VCU_MD_out_7				=>	OGM_2VCU_MD_in_7,
 		OGM_2VCU_MD_out_rdy				=>	OGM_2VCU_MD_in_rdy);
+	--------------------------------------------------------------------------
+	--------------------------------------------------------------------------
+	Scheduler_Main_Memory_GEN			:	IF	P_uProcessor_in_use = P_USE_AFTAB	GENERATE
+		Scheduler_Main_Memory_Unit		:	Scheduler_Main_Memory
+		GENERIC	MAP(
+			MAIN_BASE_ADDRESS			=>	SING_MEMx_BASE_ADDRESS,
+			DNoC_BASE_ADDRESS			=>	my_to_uint(X"00000000"),
+			LINE_COUNT					=>	P_Main_MEMx_LINE_COUNT)
+		PORT	MAP(
+			--	MAIN PORT
+			MAIN_PORT_clk				=>	MEM_MAIN_PORT_clk,
+			MAIN_PORT_Dot_Rdy			=>	MEM_MAIN_PORT_Dot_Rdy,
+			MAIN_PORT_SEL_This			=>	MEM_MAIN_PORT_SEL_This,
+			MAIN_PORT_Address			=>	MEM_MAIN_PORT_Address,
+			MAIN_PORT_Data_in			=>	MEM_MAIN_PORT_Data_in,
+			MAIN_PORT_WEN				=>	MEM_MAIN_PORT_WEN,
+			MAIN_PORT_OEN				=>	MEM_MAIN_PORT_OEN,
+			MAIN_PORT_Data_out			=>	MEM_MAIN_PORT_Data_out,
+			--	MAIN PORT
+			DNoC_PORT_clk				=>	DNoC_PORT_clk,
+			DNoC_PORT_Dot_Rdy			=>	DNoC_PORT_Dot_Rdy,
+			DNoC_PORT_SEL_This			=>	DNoC_PORT_SEL_This,
+			DNoC_PORT_Address			=>	DNoC_PORT_Address,
+			DNoC_PORT_Data_in			=>	DNoC_PORT_Data_in,
+			DNoC_PORT_WEN				=>	DNoC_PORT_WEN,
+			DNoC_PORT_OEN				=>	DNoC_PORT_OEN,
+			DNoC_PORT_Data_out			=>	DNoC_PORT_Data_out);
+		uPROC_PORT_valid_i				<=	'0';
+		uPROC_PORT_error_i				<=	'0';
+		uPROC_PORT_accept_i				<=	'0';
+		uPROC_PORT_Data_out_i			<=	(OTHERS => '0');
+	END GENERATE;
+	--------------------------------------------------------------------------
+	Scheduler_Main_Memory_x64_GEN		:	IF	P_uProcessor_in_use = P_USE_BIRISC	GENERATE
+		Scheduler_Main_Memory_Unit		:	Scheduler_Main_Memory_64x
+		GENERIC	MAP(
+			MAIN_BASE_ADDRESS			=>	SING_MEMx_BASE_ADDRESS,
+			DNoC_BASE_ADDRESS			=>	my_to_uint(X"00000000"),
+			LINE_COUNT					=>	P_Main_MEMx_LINE_COUNT)
+		PORT	MAP(
+			--	MAIN PORT
+			MAIN_PORT_clk				=>	MEM_MAIN_PORT_clk,
+			MAIN_PORT_Dot_Rdy			=>	MEM_MAIN_PORT_Dot_Rdy,
+			MAIN_PORT_SEL_This			=>	MEM_MAIN_PORT_SEL_This,
+			MAIN_PORT_Address			=>	MEM_MAIN_PORT_Address,
+			MAIN_PORT_Data_in			=>	MEM_MAIN_PORT_Data_in,
+			MAIN_PORT_WEN				=>	MEM_MAIN_PORT_WEN,
+			MAIN_PORT_OEN				=>	MEM_MAIN_PORT_OEN,
+			MAIN_PORT_Data_out			=>	MEM_MAIN_PORT_Data_out,
+			--	MAIN PORT
+			DNoC_PORT_clk				=>	DNoC_PORT_clk,
+			DNoC_PORT_Dot_Rdy			=>	DNoC_PORT_Dot_Rdy,
+			DNoC_PORT_SEL_This			=>	DNoC_PORT_SEL_This,
+			DNoC_PORT_Address			=>	DNoC_PORT_Address,
+			DNoC_PORT_Data_in			=>	DNoC_PORT_Data_in,
+			DNoC_PORT_WEN				=>	DNoC_PORT_WEN,
+			DNoC_PORT_OEN				=>	DNoC_PORT_OEN,
+			DNoC_PORT_Data_out			=>	DNoC_PORT_Data_out,
+			--	uProcessor PORT
+			uPROC_PORT_clk				=>	uPROC_PORT_clk,
+			uPROC_PORT_rst				=>	uPROC_PORT_rst,
+			uPROC_PORT_rd_i				=>	uPROC_PORT_rd_o,
+			uPROC_PORT_flush_i			=>	uPROC_PORT_flush_o,
+			uPROC_PORT_invalidate_i		=>	uPROC_PORT_invalidate_o,
+			uPROC_PORT_valid_o			=>	uPROC_PORT_valid_i,
+			uPROC_PORT_error_o			=>	uPROC_PORT_error_i,
+			uPROC_PORT_accept_o			=>	uPROC_PORT_accept_i,
+			uPROC_PORT_Address			=>	uPROC_PORT_Address_o,
+			uPROC_PORT_Data_out			=>	uPROC_PORT_Data_out_i);
+	END GENERATE;
 	--------------------------------------------------------------------------
 	SEMI_SERIALIZER_GEN_ROW				:	FOR	r	IN	3	DOWNTO	0							GENERATE
 		SEMI_SERIALIZER_GEN_COL			:	FOR	c	IN	3	DOWNTO	0							GENERATE

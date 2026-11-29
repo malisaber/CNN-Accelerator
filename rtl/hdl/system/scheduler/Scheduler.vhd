@@ -88,15 +88,38 @@ entity Scheduler is
 		Tx_Tx							:	OUT	std_logic;
 		
 		
-		--	DRAM NoC PORT
-		DNoC_PORT_clk					:	IN	std_logic;
-		DNoC_PORT_Dot_Rdy				:	OUT	std_logic;
-		DNoC_PORT_SEL_This				:	OUT	std_logic;
-		DNoC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
-		DNoC_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
-		DNoC_PORT_WEN					:	IN	std_logic;
-		DNoC_PORT_OEN					:	IN	std_logic;
-		DNoC_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
+		----	DRAM NoC PORT
+		--DNoC_PORT_clk					:	IN	std_logic;
+		--DNoC_PORT_Dot_Rdy				:	OUT	std_logic;
+		--DNoC_PORT_SEL_This				:	OUT	std_logic;
+		--DNoC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
+		--DNoC_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
+		--DNoC_PORT_WEN					:	IN	std_logic;
+		--DNoC_PORT_OEN					:	IN	std_logic;
+		--DNoC_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
+
+		--	MAIN PORT
+		MEM_MAIN_PORT_clk				:	OUT	std_logic;
+		MEM_MAIN_PORT_Dot_Rdy			:	IN	std_logic;
+		MEM_MAIN_PORT_SEL_This			:	IN	std_logic;
+		MEM_MAIN_PORT_Address			:	OUT	std_logic_vector(31	DOWNTO	0);
+		MEM_MAIN_PORT_Data_in			:	OUT	std_logic_vector(31	DOWNTO	0);
+		MEM_MAIN_PORT_WEN				:	OUT	std_logic;
+		MEM_MAIN_PORT_OEN				:	OUT	std_logic;
+		MEM_MAIN_PORT_Data_out			:	IN	std_logic_vector(31	DOWNTO	0);
+
+		--	uProcessor PORT
+		uPROC_PORT_clk					:	OUT	std_logic;
+		uPROC_PORT_rst					:	OUT	std_logic;
+		uPROC_PORT_rd_o					:	OUT	std_logic;
+		uPROC_PORT_flush_o				:	OUT	std_logic;
+		uPROC_PORT_invalidate_o			:	OUT	std_logic;
+		uPROC_PORT_valid_i				:	IN	std_logic;
+		uPROC_PORT_error_i				:	IN	std_logic;
+		uPROC_PORT_accept_i				:	IN	std_logic;
+		uPROC_PORT_Address_o			:	OUT	std_logic_vector(31	DOWNTO	0);
+		uPROC_PORT_Data_out_i			:	IN	std_logic_vector(63	DOWNTO	0);
+
 		
 		--	CONTROL
 		RUN_SYS_ALLOW					:	IN	std_logic;
@@ -123,68 +146,68 @@ architecture Behavioral of Scheduler IS
 	--------------------------------------------------------------------------
 	--		COMPONENTs
 	--------------------------------------------------------------------------
-	COMPONENT	Scheduler_Main_Memory
-	GENERIC(
-		MAIN_BASE_ADDRESS				:	INTEGER	:=	to_integer(SIGNED(X_check(X"FFFF0000")));
-		DNoC_BASE_ADDRESS				:	INTEGER	:=	to_integer(SIGNED(X_check(X"FFFF0000")));
-		LINE_COUNT						:	INTEGER	:=	2048);
-	PORT(
-		--	MAIN PORT
-		MAIN_PORT_clk					:	IN	std_logic;
-		MAIN_PORT_Dot_Rdy				:	OUT	std_logic;
-		MAIN_PORT_SEL_This				:	OUT	std_logic;
-		MAIN_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
-		MAIN_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
-		MAIN_PORT_WEN					:	IN	std_logic;
-		MAIN_PORT_OEN					:	IN	std_logic;
-		MAIN_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
-		--	DRAM NoC PORT
-		DNoC_PORT_clk					:	IN	std_logic;
-		DNoC_PORT_Dot_Rdy				:	OUT	std_logic;
-		DNoC_PORT_SEL_This				:	OUT	std_logic;
-		DNoC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
-		DNoC_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
-		DNoC_PORT_WEN					:	IN	std_logic;
-		DNoC_PORT_OEN					:	IN	std_logic;
-		DNoC_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0));
-	END	COMPONENT;
-	--------------------------------------------------------------------------
-	COMPONENT	Scheduler_Main_Memory_64x
-	GENERIC(
-		MAIN_BASE_ADDRESS				:	INTEGER	:=	to_integer(SIGNED(X_check(X"FFFF0000")));
-		DNoC_BASE_ADDRESS				:	INTEGER	:=	to_integer(SIGNED(X_check(X"FFFF0000")));
-		LINE_COUNT						:	INTEGER	:=	4096);
-	PORT(
-		--	MAIN PORT
-		MAIN_PORT_clk					:	IN	std_logic;
-		MAIN_PORT_Dot_Rdy				:	OUT	std_logic;
-		MAIN_PORT_SEL_This				:	OUT	std_logic;
-		MAIN_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
-		MAIN_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
-		MAIN_PORT_WEN					:	IN	std_logic;
-		MAIN_PORT_OEN					:	IN	std_logic;
-		MAIN_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
-		--	DNoC PORT
-		DNoC_PORT_clk					:	IN	std_logic;
-		DNoC_PORT_Dot_Rdy				:	OUT	std_logic;
-		DNoC_PORT_SEL_This				:	OUT	std_logic;
-		DNoC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
-		DNoC_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
-		DNoC_PORT_WEN					:	IN	std_logic;
-		DNoC_PORT_OEN					:	IN	std_logic;
-		DNoC_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
-		--	uProcessor PORT
-		uPROC_PORT_clk					:	IN	std_logic;
-		uPROC_PORT_rst					:	IN	std_logic;
-		uPROC_PORT_rd_i					:	IN	std_logic;
-		uPROC_PORT_flush_i				:	IN	std_logic;
-		uPROC_PORT_invalidate_i			:	IN	std_logic;
-		uPROC_PORT_valid_o				:	OUT	std_logic;
-		uPROC_PORT_error_o				:	OUT	std_logic;
-		uPROC_PORT_accept_o				:	OUT	std_logic;
-		uPROC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
-		uPROC_PORT_Data_out				:	OUT	std_logic_vector(63	DOWNTO	0));
-	END	COMPONENT;
+	--COMPONENT	Scheduler_Main_Memory
+	--GENERIC(
+	--	MAIN_BASE_ADDRESS				:	INTEGER	:=	to_integer(SIGNED(X_check(X"FFFF0000")));
+	--	DNoC_BASE_ADDRESS				:	INTEGER	:=	to_integer(SIGNED(X_check(X"FFFF0000")));
+	--	LINE_COUNT						:	INTEGER	:=	2048);
+	--PORT(
+	--	--	MAIN PORT
+	--	MAIN_PORT_clk					:	IN	std_logic;
+	--	MAIN_PORT_Dot_Rdy				:	OUT	std_logic;
+	--	MAIN_PORT_SEL_This				:	OUT	std_logic;
+	--	MAIN_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
+	--	MAIN_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
+	--	MAIN_PORT_WEN					:	IN	std_logic;
+	--	MAIN_PORT_OEN					:	IN	std_logic;
+	--	MAIN_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
+	--	--	DRAM NoC PORT
+	--	DNoC_PORT_clk					:	IN	std_logic;
+	--	DNoC_PORT_Dot_Rdy				:	OUT	std_logic;
+	--	DNoC_PORT_SEL_This				:	OUT	std_logic;
+	--	DNoC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
+	--	DNoC_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
+	--	DNoC_PORT_WEN					:	IN	std_logic;
+	--	DNoC_PORT_OEN					:	IN	std_logic;
+	--	DNoC_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0));
+	--END	COMPONENT;
+	----------------------------------------------------------------------------
+	--COMPONENT	Scheduler_Main_Memory_64x
+	--GENERIC(
+	--	MAIN_BASE_ADDRESS				:	INTEGER	:=	to_integer(SIGNED(X_check(X"FFFF0000")));
+	--	DNoC_BASE_ADDRESS				:	INTEGER	:=	to_integer(SIGNED(X_check(X"FFFF0000")));
+	--	LINE_COUNT						:	INTEGER	:=	4096);
+	--PORT(
+	--	--	MAIN PORT
+	--	MAIN_PORT_clk					:	IN	std_logic;
+	--	MAIN_PORT_Dot_Rdy				:	OUT	std_logic;
+	--	MAIN_PORT_SEL_This				:	OUT	std_logic;
+	--	MAIN_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
+	--	MAIN_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
+	--	MAIN_PORT_WEN					:	IN	std_logic;
+	--	MAIN_PORT_OEN					:	IN	std_logic;
+	--	MAIN_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
+	--	--	DNoC PORT
+	--	DNoC_PORT_clk					:	IN	std_logic;
+	--	DNoC_PORT_Dot_Rdy				:	OUT	std_logic;
+	--	DNoC_PORT_SEL_This				:	OUT	std_logic;
+	--	DNoC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
+	--	DNoC_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
+	--	DNoC_PORT_WEN					:	IN	std_logic;
+	--	DNoC_PORT_OEN					:	IN	std_logic;
+	--	DNoC_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
+	--	--	uProcessor PORT
+	--	uPROC_PORT_clk					:	IN	std_logic;
+	--	uPROC_PORT_rst					:	IN	std_logic;
+	--	uPROC_PORT_rd_i					:	IN	std_logic;
+	--	uPROC_PORT_flush_i				:	IN	std_logic;
+	--	uPROC_PORT_invalidate_i			:	IN	std_logic;
+	--	uPROC_PORT_valid_o				:	OUT	std_logic;
+	--	uPROC_PORT_error_o				:	OUT	std_logic;
+	--	uPROC_PORT_accept_o				:	OUT	std_logic;
+	--	uPROC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
+	--	uPROC_PORT_Data_out				:	OUT	std_logic_vector(63	DOWNTO	0));
+	--END	COMPONENT;
 	--------------------------------------------------------------------------
 	COMPONENT	DMA_Control_Box_V2
 	GENERIC(
@@ -565,70 +588,70 @@ architecture Behavioral of Scheduler IS
 begin
 	--------------------------------------------------------------------------
 	--------------------------------------------------------------------------
-	Scheduler_Main_Memory_GEN			:	IF	P_uProcessor_in_use = P_USE_AFTAB	GENERATE
-		Scheduler_Main_Memory_Unit		:	Scheduler_Main_Memory
-		GENERIC	MAP(
-			MAIN_BASE_ADDRESS			=>	BASE_ADDRESS_MEMx,
-			DNoC_BASE_ADDRESS			=>	DNoC_BASE_ADDRESS,
-			LINE_COUNT					=>	P_Main_MEMx_LINE_COUNT)
-		PORT	MAP(
-			--	MAIN PORT
-			MAIN_PORT_clk				=>	clk,
-			MAIN_PORT_Dot_Rdy			=>	MAIN_PORT_Dot_Redy_MEM,
-			MAIN_PORT_SEL_This			=>	MAIN_PORT_SEL_This_MEM,
-			MAIN_PORT_Address			=>	MAIN_PORT_Address,
-			MAIN_PORT_Data_in			=>	MAIN_PORT_Data_in,
-			MAIN_PORT_WEN				=>	MAIN_PORT_WEN,
-			MAIN_PORT_OEN				=>	MAIN_PORT_OEN,
-			MAIN_PORT_Data_out			=>	MAIN_PORT_Data_out,
-			--	MAIN PORT
-			DNoC_PORT_clk				=>	DNoC_PORT_clk,
-			DNoC_PORT_Dot_Rdy			=>	DNoC_PORT_Dot_Rdy,
-			DNoC_PORT_SEL_This			=>	DNoC_PORT_SEL_This,
-			DNoC_PORT_Address			=>	DNoC_PORT_Address,
-			DNoC_PORT_Data_in			=>	DNoC_PORT_Data_in,
-			DNoC_PORT_WEN				=>	DNoC_PORT_WEN,
-			DNoC_PORT_OEN				=>	DNoC_PORT_OEN,
-			DNoC_PORT_Data_out			=>	DNoC_PORT_Data_out);
-	END GENERATE;
-	--------------------------------------------------------------------------
-	Scheduler_Main_Memory_x64_GEN		:	IF	P_uProcessor_in_use = P_USE_BIRISC	GENERATE
-		Scheduler_Main_Memory_Unit		:	Scheduler_Main_Memory_64x
-		GENERIC	MAP(
-			MAIN_BASE_ADDRESS			=>	BASE_ADDRESS_MEMx,
-			DNoC_BASE_ADDRESS			=>	DNoC_BASE_ADDRESS,
-			LINE_COUNT					=>	P_Main_MEMx_LINE_COUNT)
-		PORT	MAP(
-			--	MAIN PORT
-			MAIN_PORT_clk				=>	clk,
-			MAIN_PORT_Dot_Rdy			=>	MAIN_PORT_Dot_Redy_MEM,
-			MAIN_PORT_SEL_This			=>	MAIN_PORT_SEL_This_MEM,
-			MAIN_PORT_Address			=>	MAIN_PORT_Address,
-			MAIN_PORT_Data_in			=>	MAIN_PORT_Data_in,
-			MAIN_PORT_WEN				=>	MAIN_PORT_WEN,
-			MAIN_PORT_OEN				=>	MAIN_PORT_OEN,
-			MAIN_PORT_Data_out			=>	MAIN_PORT_Data_out,
-			--	MAIN PORT
-			DNoC_PORT_clk				=>	DNoC_PORT_clk,
-			DNoC_PORT_Dot_Rdy			=>	DNoC_PORT_Dot_Rdy,
-			DNoC_PORT_SEL_This			=>	DNoC_PORT_SEL_This,
-			DNoC_PORT_Address			=>	DNoC_PORT_Address,
-			DNoC_PORT_Data_in			=>	DNoC_PORT_Data_in,
-			DNoC_PORT_WEN				=>	DNoC_PORT_WEN,
-			DNoC_PORT_OEN				=>	DNoC_PORT_OEN,
-			DNoC_PORT_Data_out			=>	DNoC_PORT_Data_out,
-			--	uProcessor PORT
-			uPROC_PORT_clk				=>	clk,
-			uPROC_PORT_rst				=>	RISCV_rst,
-			uPROC_PORT_rd_i				=>	uPROC_PORT_rd,
-			uPROC_PORT_flush_i			=>	uPROC_PORT_flush,
-			uPROC_PORT_invalidate_i		=>	uPROC_PORT_invalidate,
-			uPROC_PORT_valid_o			=>	uPROC_PORT_valid,
-			uPROC_PORT_error_o			=>	uPROC_PORT_error,
-			uPROC_PORT_accept_o			=>	uPROC_PORT_accept,
-			uPROC_PORT_Address			=>	uPROC_PORT_Address,
-			uPROC_PORT_Data_out			=>	uPROC_PORT_Data_out);
-	END GENERATE;
+	--Scheduler_Main_Memory_GEN			:	IF	P_uProcessor_in_use = P_USE_AFTAB	GENERATE
+	--	Scheduler_Main_Memory_Unit		:	Scheduler_Main_Memory
+	--	GENERIC	MAP(
+	--		MAIN_BASE_ADDRESS			=>	BASE_ADDRESS_MEMx,
+	--		DNoC_BASE_ADDRESS			=>	DNoC_BASE_ADDRESS,
+	--		LINE_COUNT					=>	P_Main_MEMx_LINE_COUNT)
+	--	PORT	MAP(
+	--		--	MAIN PORT
+	--		MAIN_PORT_clk				=>	clk,
+	--		MAIN_PORT_Dot_Rdy			=>	MAIN_PORT_Dot_Redy_MEM,
+	--		MAIN_PORT_SEL_This			=>	MAIN_PORT_SEL_This_MEM,
+	--		MAIN_PORT_Address			=>	MAIN_PORT_Address,
+	--		MAIN_PORT_Data_in			=>	MAIN_PORT_Data_in,
+	--		MAIN_PORT_WEN				=>	MAIN_PORT_WEN,
+	--		MAIN_PORT_OEN				=>	MAIN_PORT_OEN,
+	--		MAIN_PORT_Data_out			=>	MAIN_PORT_Data_out,
+	--		--	MAIN PORT
+	--		DNoC_PORT_clk				=>	DNoC_PORT_clk,
+	--		DNoC_PORT_Dot_Rdy			=>	DNoC_PORT_Dot_Rdy,
+	--		DNoC_PORT_SEL_This			=>	DNoC_PORT_SEL_This,
+	--		DNoC_PORT_Address			=>	DNoC_PORT_Address,
+	--		DNoC_PORT_Data_in			=>	DNoC_PORT_Data_in,
+	--		DNoC_PORT_WEN				=>	DNoC_PORT_WEN,
+	--		DNoC_PORT_OEN				=>	DNoC_PORT_OEN,
+	--		DNoC_PORT_Data_out			=>	DNoC_PORT_Data_out);
+	--END GENERATE;
+	----------------------------------------------------------------------------
+	--Scheduler_Main_Memory_x64_GEN		:	IF	P_uProcessor_in_use = P_USE_BIRISC	GENERATE
+	--	Scheduler_Main_Memory_Unit		:	Scheduler_Main_Memory_64x
+	--	GENERIC	MAP(
+	--		MAIN_BASE_ADDRESS			=>	BASE_ADDRESS_MEMx,
+	--		DNoC_BASE_ADDRESS			=>	DNoC_BASE_ADDRESS,
+	--		LINE_COUNT					=>	P_Main_MEMx_LINE_COUNT)
+	--	PORT	MAP(
+	--		--	MAIN PORT
+	--		MAIN_PORT_clk				=>	clk,
+	--		MAIN_PORT_Dot_Rdy			=>	MAIN_PORT_Dot_Redy_MEM,
+	--		MAIN_PORT_SEL_This			=>	MAIN_PORT_SEL_This_MEM,
+	--		MAIN_PORT_Address			=>	MAIN_PORT_Address,
+	--		MAIN_PORT_Data_in			=>	MAIN_PORT_Data_in,
+	--		MAIN_PORT_WEN				=>	MAIN_PORT_WEN,
+	--		MAIN_PORT_OEN				=>	MAIN_PORT_OEN,
+	--		MAIN_PORT_Data_out			=>	MAIN_PORT_Data_out,
+	--		--	MAIN PORT
+	--		DNoC_PORT_clk				=>	DNoC_PORT_clk,
+	--		DNoC_PORT_Dot_Rdy			=>	DNoC_PORT_Dot_Rdy,
+	--		DNoC_PORT_SEL_This			=>	DNoC_PORT_SEL_This,
+	--		DNoC_PORT_Address			=>	DNoC_PORT_Address,
+	--		DNoC_PORT_Data_in			=>	DNoC_PORT_Data_in,
+	--		DNoC_PORT_WEN				=>	DNoC_PORT_WEN,
+	--		DNoC_PORT_OEN				=>	DNoC_PORT_OEN,
+	--		DNoC_PORT_Data_out			=>	DNoC_PORT_Data_out,
+	--		--	uProcessor PORT
+	--		uPROC_PORT_clk				=>	clk,
+	--		uPROC_PORT_rst				=>	RISCV_rst,
+	--		uPROC_PORT_rd_i				=>	uPROC_PORT_rd,
+	--		uPROC_PORT_flush_i			=>	uPROC_PORT_flush,
+	--		uPROC_PORT_invalidate_i		=>	uPROC_PORT_invalidate,
+	--		uPROC_PORT_valid_o			=>	uPROC_PORT_valid,
+	--		uPROC_PORT_error_o			=>	uPROC_PORT_error,
+	--		uPROC_PORT_accept_o			=>	uPROC_PORT_accept,
+	--		uPROC_PORT_Address			=>	uPROC_PORT_Address,
+	--		uPROC_PORT_Data_out			=>	uPROC_PORT_Data_out);
+	--END GENERATE;
 	--------------------------------------------------------------------------
 	DMA_Control_Box_unit				:	DMA_Control_Box_V2
 	GENERIC	MAP(
@@ -991,6 +1014,26 @@ begin
 	--------------------------------------------------------------------------
 	--MAIN_PORT_ADD_b0					<=			MAIN_PORT_Address(0);
 	--MAIN_PORT_ADD_b1					<=			MAIN_PORT_Address(1);
+	--------------------------------------------------------------------------
+	MEM_MAIN_PORT_clk					<=	clk;
+	MAIN_PORT_Dot_Redy_MEM				<=	MEM_MAIN_PORT_Dot_Rdy;
+	MAIN_PORT_SEL_This_MEM				<=	MEM_MAIN_PORT_SEL_This;
+	MEM_MAIN_PORT_Address				<=	MAIN_PORT_Address;
+	MEM_MAIN_PORT_Data_in				<=	MAIN_PORT_Data_in;
+	MEM_MAIN_PORT_WEN					<=	MAIN_PORT_WEN;
+	MEM_MAIN_PORT_OEN					<=	MAIN_PORT_OEN;
+	MAIN_PORT_Data_out					<=	MEM_MAIN_PORT_Data_out;
+	--------------------------------------------------------------------------
+	uPROC_PORT_clk						<=	clk;
+	uPROC_PORT_rst						<=	RISCV_rst;
+	uPROC_PORT_rd_o						<=	uPROC_PORT_rd;
+	uPROC_PORT_flush_o					<=	uPROC_PORT_flush;
+	uPROC_PORT_invalidate_o				<=	uPROC_PORT_invalidate;
+	uPROC_PORT_valid					<=	uPROC_PORT_valid_i;
+	uPROC_PORT_error					<=	uPROC_PORT_error_i;
+	uPROC_PORT_accept					<=	uPROC_PORT_accept_i;
+	uPROC_PORT_Address_o				<=	uPROC_PORT_Address;
+	uPROC_PORT_Data_out					<=	uPROC_PORT_Data_out_i;
 	--------------------------------------------------------------------------
 	RISCV_rst							<=	rst	OR	ERROR	OR	NOT	RUN_SYS_ALLOW;
 	--------------------------------------------------------------------------

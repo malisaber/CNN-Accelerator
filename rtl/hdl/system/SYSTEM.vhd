@@ -22,14 +22,34 @@ entity SYSTEM is
 		
 		--	NoC
 		------	DRAM MEMORY NoC
-		DNoC_PORT_clk					:	IN	std_logic;
-		DNoC_PORT_Dot_Rdy				:	OUT	std_logic;
-		DNoC_PORT_SEL_This				:	OUT	std_logic;
-		DNoC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
-		DNoC_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
-		DNoC_PORT_WEN					:	IN	std_logic;
-		DNoC_PORT_OEN					:	IN	std_logic;
-		DNoC_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
+		--DNoC_PORT_clk					:	IN	std_logic;
+		--DNoC_PORT_Dot_Rdy				:	OUT	std_logic;
+		--DNoC_PORT_SEL_This				:	OUT	std_logic;
+		--DNoC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
+		--DNoC_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
+		--DNoC_PORT_WEN					:	IN	std_logic;
+		--DNoC_PORT_OEN					:	IN	std_logic;
+		--DNoC_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
+		------	MAIN PORT
+		MEM_MAIN_PORT_clk				:	OUT	std_logic;
+		MEM_MAIN_PORT_Dot_Rdy			:	IN	std_logic;
+		MEM_MAIN_PORT_SEL_This			:	IN	std_logic;
+		MEM_MAIN_PORT_Address			:	OUT	std_logic_vector(31	DOWNTO	0);
+		MEM_MAIN_PORT_Data_in			:	OUT	std_logic_vector(31	DOWNTO	0);
+		MEM_MAIN_PORT_WEN				:	OUT	std_logic;
+		MEM_MAIN_PORT_OEN				:	OUT	std_logic;
+		MEM_MAIN_PORT_Data_out			:	IN	std_logic_vector(31	DOWNTO	0);
+		------	uProcessor PORT
+		uPROC_PORT_clk					:	OUT	std_logic;
+		uPROC_PORT_rst					:	OUT	std_logic;
+		uPROC_PORT_rd_o					:	OUT	std_logic;
+		uPROC_PORT_flush_o				:	OUT	std_logic;
+		uPROC_PORT_invalidate_o			:	OUT	std_logic;
+		uPROC_PORT_valid_i				:	IN	std_logic;
+		uPROC_PORT_error_i				:	IN	std_logic;
+		uPROC_PORT_accept_i				:	IN	std_logic;
+		uPROC_PORT_Address_o			:	OUT	std_logic_vector(31	DOWNTO	0);
+		uPROC_PORT_Data_out_i			:	IN	std_logic_vector(63	DOWNTO	0);
 		------	CONTROL
 		RUN_SYS_ALLOW					:	IN	std_logic;
 		INT_REQ_SYS_PC					:	IN	std_logic;
@@ -145,15 +165,35 @@ architecture Behavioral of SYSTEM is
 		--	Tx line
 		Rx_Rx							:	IN	std_logic;
 		Tx_Tx							:	OUT	std_logic;
-		--	DRAM NoC PORT
-		DNoC_PORT_clk					:	IN	std_logic;
-		DNoC_PORT_Dot_Rdy				:	OUT	std_logic;
-		DNoC_PORT_SEL_This				:	OUT	std_logic;
-		DNoC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
-		DNoC_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
-		DNoC_PORT_WEN					:	IN	std_logic;
-		DNoC_PORT_OEN					:	IN	std_logic;
-		DNoC_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
+		----	DRAM NoC PORT
+		--DNoC_PORT_clk					:	IN	std_logic;
+		--DNoC_PORT_Dot_Rdy				:	OUT	std_logic;
+		--DNoC_PORT_SEL_This				:	OUT	std_logic;
+		--DNoC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
+		--DNoC_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
+		--DNoC_PORT_WEN					:	IN	std_logic;
+		--DNoC_PORT_OEN					:	IN	std_logic;
+		--DNoC_PORT_Data_out				:	OUT	std_logic_vector(31	DOWNTO	0);
+		--	MAIN PORT
+		MEM_MAIN_PORT_clk				:	OUT	std_logic;
+		MEM_MAIN_PORT_Dot_Rdy			:	IN	std_logic;
+		MEM_MAIN_PORT_SEL_This			:	IN	std_logic;
+		MEM_MAIN_PORT_Address			:	OUT	std_logic_vector(31	DOWNTO	0);
+		MEM_MAIN_PORT_Data_in			:	OUT	std_logic_vector(31	DOWNTO	0);
+		MEM_MAIN_PORT_WEN				:	OUT	std_logic;
+		MEM_MAIN_PORT_OEN				:	OUT	std_logic;
+		MEM_MAIN_PORT_Data_out			:	IN	std_logic_vector(31	DOWNTO	0);
+		--	uProcessor PORT
+		uPROC_PORT_clk					:	OUT	std_logic;
+		uPROC_PORT_rst					:	OUT	std_logic;
+		uPROC_PORT_rd_o					:	OUT	std_logic;
+		uPROC_PORT_flush_o				:	OUT	std_logic;
+		uPROC_PORT_invalidate_o			:	OUT	std_logic;
+		uPROC_PORT_valid_i				:	IN	std_logic;
+		uPROC_PORT_error_i				:	IN	std_logic;
+		uPROC_PORT_accept_i				:	IN	std_logic;
+		uPROC_PORT_Address_o			:	OUT	std_logic_vector(31	DOWNTO	0);
+		uPROC_PORT_Data_out_i			:	IN	std_logic_vector(63	DOWNTO	0);
 		--	CONTROL
 		RUN_SYS_ALLOW					:	IN	std_logic;
 		INT_REQ_SYS_PC					:	IN	std_logic;
@@ -415,15 +455,38 @@ begin
 		--	Tx line
 		Rx_Rx							=>	Rx_Rx,
 		Tx_Tx							=>	Tx_Tx,
-		--	DRAM NoC PORT
-		DNoC_PORT_clk					=>	DNoC_PORT_clk,
-		DNoC_PORT_Dot_Rdy				=>	DNoC_PORT_Dot_Rdy,
-		DNoC_PORT_SEL_This				=>	DNoC_PORT_SEL_This,
-		DNoC_PORT_Address				=>	DNoC_PORT_Address,
-		DNoC_PORT_Data_in				=>	DNoC_PORT_Data_in,
-		DNoC_PORT_WEN					=>	DNoC_PORT_WEN,
-		DNoC_PORT_OEN					=>	DNoC_PORT_OEN,
-		DNoC_PORT_Data_out				=>	DNoC_PORT_Data_out,
+		----	DRAM NoC PORT
+		--DNoC_PORT_clk					=>	DNoC_PORT_clk,
+		--DNoC_PORT_Dot_Rdy				=>	DNoC_PORT_Dot_Rdy,
+		--DNoC_PORT_SEL_This				=>	DNoC_PORT_SEL_This,
+		--DNoC_PORT_Address				=>	DNoC_PORT_Address,
+		--DNoC_PORT_Data_in				=>	DNoC_PORT_Data_in,
+		--DNoC_PORT_WEN					=>	DNoC_PORT_WEN,
+		--DNoC_PORT_OEN					=>	DNoC_PORT_OEN,
+		--DNoC_PORT_Data_out				=>	DNoC_PORT_Data_out,
+
+		--	MAIN PORT
+		MEM_MAIN_PORT_clk				=>	MEM_MAIN_PORT_clk,
+		MEM_MAIN_PORT_Dot_Rdy			=>	MEM_MAIN_PORT_Dot_Rdy,
+		MEM_MAIN_PORT_SEL_This			=>	MEM_MAIN_PORT_SEL_This,
+		MEM_MAIN_PORT_Address			=>	MEM_MAIN_PORT_Address,
+		MEM_MAIN_PORT_Data_in			=>	MEM_MAIN_PORT_Data_in,
+		MEM_MAIN_PORT_WEN				=>	MEM_MAIN_PORT_WEN,
+		MEM_MAIN_PORT_OEN				=>	MEM_MAIN_PORT_OEN,
+		MEM_MAIN_PORT_Data_out			=>	MEM_MAIN_PORT_Data_out,
+
+		--	uProcessor PORT
+		uPROC_PORT_clk					=>	uPROC_PORT_clk,
+		uPROC_PORT_rst					=>	uPROC_PORT_rst,
+		uPROC_PORT_rd_o					=>	uPROC_PORT_rd_o,
+		uPROC_PORT_flush_o				=>	uPROC_PORT_flush_o,
+		uPROC_PORT_invalidate_o			=>	uPROC_PORT_invalidate_o,
+		uPROC_PORT_valid_i				=>	uPROC_PORT_valid_i,
+		uPROC_PORT_error_i				=>	uPROC_PORT_error_i,
+		uPROC_PORT_accept_i				=>	uPROC_PORT_accept_i,
+		uPROC_PORT_Address_o			=>	uPROC_PORT_Address_o,
+		uPROC_PORT_Data_out_i			=>	uPROC_PORT_Data_out_i,
+
 		--	CONTROL
 		RUN_SYS_ALLOW					=>	RUN_SYS_ALLOW,
 		INT_REQ_SYS_PC					=>	INT_REQ_SYS_PC,
