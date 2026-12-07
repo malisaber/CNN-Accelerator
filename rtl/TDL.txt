@@ -5,7 +5,7 @@ To Do List:
 ┃╳╭─────┬───────────────────────────────────────────────────────────────────────────────────────────────────┬───┬───────────────────┬───────────────────╮╳┃
 ┃╳│ 🔥	│	option																							│ ■	│	Priority		│	status			│╳┃
 ┃╳├─────┼───────────────────────────────────────────────────────────────────────────────────────────────────┼───┼───────────────────┼───────────────────┤╳┃
-┃╳│	1	│	Overall  ->	run a simulation on system															│ ☐	│					│					│╳┃
+┃╳│	1	│	Overall  ->	run a simulation on system															│ 	│					│	DONE!			│╳┃
 ┃╳│	2	│	Hardware -> dc result for each components 														│ ☐	│					│					│╳┃
 ┃╳│	3	│	Hardware -> ellimination of memory interface's unwanted transfer interval						│ ☐	│					│					│╳┃
 ┃╳│	4	│	Hardware -> memory map correction in LMN_MEM_IF													│ ☐	│					│					│╳┃
@@ -14,13 +14,13 @@ To Do List:
 ┃╳│	7	│	Hardware -> Add memory bound check to converter													│ ☐	│					│					│╳┃
 ┃╳│	8	│	Hardware -> LMN memory size check																│ ☐	│					│					│╳┃
 ┃╳│	9	│	Hardware -> change memory banks so they support two Drivers 									│ ☐	│					│					│╳┃
-┃╳│	10	│	Overall  ->	Git Hub thing 																		│ ☐	│	VERY HIGH		│					│╳┃	
+┃╳│	10	│	Overall  ->	Git Hub thing 																		│ 	│	VERY HIGH		│	DONE!			│╳┃	
 ┃╳│	11	│	Software -> Customized _start function of the software											│ ☐	│					│					│╳┃
 ┃╳│	12	│	Compiler -> Optimize execution time by merging preipheral to Execution							│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	13	│	Compiler -> Dout Allocator fails to place blocks evenly when the last layer is MPDR				│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	14	│	Compiler -> Optimize the required data by adding the intera baseline spacing modification		│ ☐	│	VERY HIGH		│					│╳┃
-┃╳│	15	│	Hardware -> Run a mini simulation on the system													│ ☐	│	URGENT			│					│╳┃
-┃╳│	16	│	Compiler -> Compile the generated code and run a demo on the system								│ ☐	│	VERY HIGH		│					│╳┃
+┃╳│	15	│	Hardware -> Run a mini simulation on the system													│ 	│	URGENT			│	DONE!			│╳┃
+┃╳│	16	│	Compiler -> Compile the generated code and run a demo on the system								│ 	│	VERY HIGH		│	DONE!			│╳┃
 ┃╳│	17	│	Compiler -> Add Concatination Layer																│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	18	│	Compiler -> Add Stride, and Zero Padding to Convolutional Layer									│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	19	│	Compiler -> Add some Mapping Optimization Techniques to mapper when mapping doesnt engage all 	│ ☐	│	VERY HIGH		│					│╳┃
@@ -30,12 +30,12 @@ To Do List:
 ┃╳│	23	│	Compiler -> A single Class, the class of POWER, to Rule them All	🔥 🔥 🔥 🔥					│ 	│	VERY HIGH		│	DONE!			│╳┃
 ┃╳│	24	│	Compiler -> optimize Data movement																│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	25	│	Compiler -> Add Bias Support to the compiler													│ ☐	│	VERY HIGH		│					│╳┃
-┃╳│	26	│	Compiler -> Fix memory Allocation When the last layer is MPDR Layer								│ ☐	│	VERY HIGH		│					│╳┃
+┃╳│	26	│	Compiler -> Fix memory Allocation When the last layer is MPDR Layer								│ 	│	VERY HIGH		│	REDUNDENT!		│╳┃
 ┃╳│	27	│	Compiler -> DATA GEN (Requires Knowing the Weight placement ordering)							│ 	│	VERY HIGH		│	DONE!			│╳┃
 ┃╳│	28	│	Overall  ->	Write a Documentation																│ ☐	│	HIGH			│					│╳┃
 ┃╳│	29	│	Hardware -> Add a register file to each PE for eliminating the inter-channel data comunication	│ ☐	│	VERY HIGH		│					│╳┃
-┃╳│	30	│	Hardware ->	Conver Scheduler_mem_core_verilog	to SRAM modules									│ ☐	│	VERY HIGH		│					│╳┃
-┃╳│	31	│	Hardware ->	Conver Simple_2P_RegFile			to SRAM modules									│ ☐	│	VERY HIGH		│					│╳┃
+┃╳│	30	│	Hardware ->	Convert Scheduler_mem_core_verilog	to SRAM modules									│ ☐	│	VERY HIGH		│					│╳┃
+┃╳│	31	│	Hardware ->	Convert Simple_2P_RegFile			to SRAM modules									│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	32	│	Hardware ->	Reducing the critical path by making wait signal and its responce sequential		│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	33	│	Hardware ->	Single path for Data out and Data in												│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	34	│	Hardware ->	Wide memory bandwidth																│ 	│	VERY HIGH		│	DONE!			│╳┃
