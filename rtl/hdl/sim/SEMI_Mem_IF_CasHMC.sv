@@ -1,13 +1,11 @@
 `timescale 1ns/1ns
 
+
 module semi_mem_if_cashmc #(
 	parameter int handler_id		= 32,
 	parameter int C_PHY_ADD_SIZE	= 32,
 	parameter int C_PHY_CNT_SIZE	= 8,
-	parameter int C_WORD_SIZE		= 32,
-	// Exactly ONE instance in the whole design should set this to 1.
-	// That instance advances the CasHMC model once per clock edge.
-	parameter bit HMC_CLK_MASTER	= 1'b0
+	parameter int C_WORD_SIZE		= 32
 )(
 	input	logic clk,
 	input	logic rst,
@@ -60,10 +58,10 @@ module semi_mem_if_cashmc #(
 	output	logic	[C_WORD_SIZE-1:0]		mem_dout_5,
 	output	logic	[C_WORD_SIZE-1:0]		mem_dout_6,
 	output	logic	[C_WORD_SIZE-1:0]		mem_dout_7,
-	output	logic	[2:0]					dummy, 
-	output	logic	[C_PHY_ADD_SIZE-1:0]	out_Maxs, 
-	output	logic	[C_PHY_ADD_SIZE-1:0]	out_cntr, 
-	output	logic							out_eq, 
+	output	logic	[2:0]					dummy,
+	output	logic	[C_PHY_ADD_SIZE-1:0]	out_Maxs,
+	output	logic	[C_PHY_ADD_SIZE-1:0]	out_cntr,
+	output	logic							out_eq,
 	output	logic							out_eq_RD128
 );
 
@@ -107,12 +105,15 @@ module semi_mem_if_cashmc #(
 	localparam int NUM_VAULTS = 16;
 	localparam int BYTE_COUNT = 112;	// bytes per HMC request (was 'byte_count')
 
-	localparam logic [2:0] S_IDLE = 3'b000;
-	localparam logic [2:0] S_LOAD = 3'b001;
-	localparam logic [2:0] S_ISSUE = 3'b010;
+	localparam logic [2:0] S_IDLE     = 3'b000;
+	localparam logic [2:0] S_LOAD     = 3'b001;
+	localparam logic [2:0] S_ISSUE    = 3'b010;
 	localparam logic [2:0] S_WAITRESP = 3'b011;
-	localparam logic [2:0] S_XFER = 3'b100;
-	localparam logic [2:0] S_DONE = 3'b101;
+	localparam logic [2:0] S_XFER     = 3'b100;
+	localparam logic [2:0] S_DONE     = 3'b101;
+
+	localparam int FIFO_W     = 8 * C_WORD_SIZE;		// one beat = 8 words
+	localparam int FIFO_DEPTH = 64;						// one beat = 8 words
 
 	// ============================================================
 	// Internal signals
@@ -139,11 +140,19 @@ module semi_mem_if_cashmc #(
 	logic [2:0]			n_s;
 
 	logic [C_PHY_ADD_SIZE-1:0]	addr;
-	logic [C_PHY_CNT_SIZE:0]	Maxs;	// one bit wider than bus_cnt, as in original
-	logic [C_PHY_CNT_SIZE:0]	cntr;	// one bit wider than bus_cnt, as in original
+	logic [C_PHY_CNT_SIZE:0]	Maxs;	// total words of the burst (bus_cnt + 1)
+	logic [C_PHY_CNT_SIZE:0]	cntr;	// words already transferred
 	logic load, cnt, eq, eqRd128;
 	logic sdout_rdy;
 	(* keep = "true" *) logic [2:0]	fsm_ps;
+
+	// ---- write FIFO signals ----
+	logic					fifo_push;
+	logic					fifo_pop;
+	logic					fifo_full;
+	logic					fifo_empty;
+	logic [FIFO_W-1:0]		fifo_din;
+	logic [FIFO_W-1:0]		fifo_dout;
 
 	// ============================================================
 	// Helper: log a message, shut the model down, and abort.
@@ -170,6 +179,28 @@ module semi_mem_if_cashmc #(
 		end
 	endtask
 
+	// ============================================================
+	// Write FIFO (VHDL FIFO_v2, show-ahead read: data_out = head word)
+	// ============================================================
+	assign fifo_din = {bus_sd_in_7, bus_sd_in_6, bus_sd_in_5, bus_sd_in_4,
+	                   bus_sd_in_3, bus_sd_in_2, bus_sd_in_1, bus_sd_in_0};
+
+	FIFO_v2 #(
+		.depth        (FIFO_DEPTH),
+		.word_size    (FIFO_W),
+		.reged_output (0)
+	) u_wr_fifo (
+		.clk      (clk),
+		.rst      (rst),
+		.push     (fifo_push),
+		.data_in  (fifo_din),
+		.full     (fifo_full),
+		.pop      (fifo_pop),
+		.data_out (fifo_dout),
+		.empty    (fifo_empty)
+	);
+
+
 	// ---------------------------------------------------------------------
 	// State register (async reset)
 	// ---------------------------------------------------------------------
@@ -189,10 +220,6 @@ module semi_mem_if_cashmc #(
 			hmc_resp_valid <= 1'b0;
 		end else begin
 			hmc_resp_valid <= 1'b0;		// default: single-cycle pulse
-
-			// Advance the CasHMC model (exactly one instance does this).
-			if (HMC_CLK_MASTER)
-				HMC_Update();
 
 			case (p_s)
 				// ----------------------------------------------------
@@ -230,9 +257,9 @@ module semi_mem_if_cashmc #(
 						                     responseVaultID);
 
 						if (ok) begin
-							$display("[%0t] handler %0d: writeAck=%0d tag=%0d addr=0x%0h bytes=%0d vault=%0d",
-							         $time, handler_id, writeAck, tag,
-							         responseAddress, responseBytes, responseVaultID);
+							//$display("[%0t] handler %0d: writeAck=%0d tag=%0d addr=0x%0h bytes=%0d vault=%0d",
+							//         $time, handler_id, writeAck, tag,
+							//         responseAddress, responseBytes, responseVaultID);
 
 							// ---- Verify response ----
 							if (writeAck !== bus_write)
@@ -277,6 +304,8 @@ module semi_mem_if_cashmc #(
 		sdout_rdy	= 1'b0;
 		bus_wait	= 1'b1;
 		mem_wen		= 1'b0;
+		fifo_push	= 1'b0;
+		fifo_pop	= 1'b0;
 		n_s			= p_s;
 		fsm_ps		= p_s;
 
@@ -289,22 +318,31 @@ module semi_mem_if_cashmc #(
 			S_LOAD: begin
 				n_s  = S_ISSUE;
 				load = 1'b1;
+				// writes: the FIFO already accepts data, so release the sender
+				bus_wait = 1'b0;
+				fifo_push = bus_sd_in_rdy;
 			end
 
 			S_ISSUE: begin
 				n_s = S_WAITRESP;	// command is issued by the clocked block
+				bus_wait = 1'b0;
+				fifo_push = bus_sd_in_rdy;
 			end
 
 			S_WAITRESP: begin
 				n_s = hmc_resp_valid ? S_XFER : S_WAITRESP;
+				bus_wait = 1'b0;
+				fifo_push = bus_sd_in_rdy;
 			end
 
 			S_XFER: begin
-				n_s			= eq ? S_DONE : (eqRd128 ? S_ISSUE : S_XFER);
+				fifo_push	= bus_write & bus_sd_in_rdy;
+				fifo_pop	= bus_write & (!fifo_empty);
 				sdout_rdy	= bus_read;
 				bus_wait	= 1'b0;
-				cnt			= bus_read ? 1'b1 : bus_sd_in_rdy;
-				mem_wen		= bus_write & bus_sd_in_rdy;
+				cnt			= bus_read ? 1'b1 : !fifo_empty;
+				mem_wen		= bus_write & (!fifo_empty);
+				n_s			= eq ? S_DONE : (eqRd128 ? S_ISSUE : S_XFER);
 			end
 
 			S_DONE: begin
@@ -368,24 +406,26 @@ module semi_mem_if_cashmc #(
 	// ---------------------------------------------------------------------
 	assign eq			= (cntr 		== (Maxs-8))	? 1'b1 : 1'b0;
 	assign eqRd128		= (cntr[5:0]	== 6'b111000)	? 1'b1 : 1'b0;
-	assign mem_dout_0	= bus_sd_in_0;
-	assign mem_dout_1	= bus_sd_in_1;
-	assign mem_dout_2	= bus_sd_in_2;
-	assign mem_dout_3	= bus_sd_in_3;
-	assign mem_dout_4	= bus_sd_in_4;
-	assign mem_dout_5	= bus_sd_in_5;
-	assign mem_dout_6	= bus_sd_in_6;
-	assign mem_dout_7	= bus_sd_in_7;
+
+	// Memory write data now comes from the FIFO head (show-ahead output)
+	assign mem_dout_0	= fifo_dout[0*C_WORD_SIZE +: C_WORD_SIZE];
+	assign mem_dout_1	= fifo_dout[1*C_WORD_SIZE +: C_WORD_SIZE];
+	assign mem_dout_2	= fifo_dout[2*C_WORD_SIZE +: C_WORD_SIZE];
+	assign mem_dout_3	= fifo_dout[3*C_WORD_SIZE +: C_WORD_SIZE];
+	assign mem_dout_4	= fifo_dout[4*C_WORD_SIZE +: C_WORD_SIZE];
+	assign mem_dout_5	= fifo_dout[5*C_WORD_SIZE +: C_WORD_SIZE];
+	assign mem_dout_6	= fifo_dout[6*C_WORD_SIZE +: C_WORD_SIZE];
+	assign mem_dout_7	= fifo_dout[7*C_WORD_SIZE +: C_WORD_SIZE];
+
 	assign mem_add		= addr;
 	assign mem_read_op	= bus_read;
 	assign mem_write_op	= bus_write;
 	assign dummy		= fsm_ps;
 
-	assign	out_Maxs	= Maxs;
-	assign	out_cntr	= cntr;
-	assign	out_eq		= eq;
-    assign	out_eq_RD128= eqRd128;
-
+	assign out_Maxs		= Maxs;
+	assign out_cntr		= cntr;
+	assign out_eq		= eq;
+	assign out_eq_RD128	= eqRd128;
 
 	// ---------------------------------------------------------------------
 	// Initializing CasHMC

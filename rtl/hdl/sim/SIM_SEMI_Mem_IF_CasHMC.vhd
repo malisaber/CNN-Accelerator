@@ -247,13 +247,13 @@ begin
 	MEM_Din_5						<=	X"0060";
 	MEM_Din_6						<=	X"0070";
 	MEM_Din_7						<=	X"0080";
-	BUS_SD_in_rdy					<=	'1';
 	--------------------------------------------------------------------------
 	PROCESS
 	BEGIN
 		BUS_CS						<=	'0';
 		BUS_read					<=	'0';
 		BUS_write					<=	'0';
+	BUS_SD_in_rdy					<=	'0';
 		BUS_Add						<=	X"00000000";
 		WAIT FOR 10 * clk_per;
 
@@ -263,27 +263,25 @@ begin
 		BUS_Add						<=	X"00010000";
 		WAIT FOR 10 * clk_per;
 		WAIT ON BUS_done;
+		BUS_CS						<=	'0';
+		WAIT FOR 100 * clk_per;
+
 		
 		BUS_CS						<=	'1';
-		BUS_read					<=	'1';
-		BUS_write					<=	'0';
+		BUS_read					<=	'0';
+		BUS_write					<=	'1';
 		BUS_Add						<=	X"00020000";
-		WAIT FOR 10 * clk_per;
+		WAIT ON BUS_wait;
+		BUS_SD_in_rdy				<=	'1';
+		WAIT FOR 32 * clk_per;
+		BUS_SD_in_rdy				<=	'0';
 		WAIT ON BUS_done;
+		BUS_CS						<=	'0';
+		WAIT FOR 100 * clk_per;
+
+
 		
-		BUS_CS						<=	'1';
-		BUS_read					<=	'1';
-		BUS_write					<=	'0';
-		BUS_Add						<=	X"00030000";
-		WAIT FOR 10 * clk_per;
-		WAIT ON BUS_done;
 		
-		BUS_CS						<=	'1';
-		BUS_read					<=	'1';
-		BUS_write					<=	'0';
-		BUS_Add						<=	X"00040000";
-		WAIT FOR 10 * clk_per;
-		WAIT ON BUS_done;
 		
 		WAIT;
 	END PROCESS;
