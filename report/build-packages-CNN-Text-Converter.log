@@ -1,3 +1,2 @@
-+ make -C packages/CNN-Text-Converter all
 make[1]: Entering directory '/mnt/e/Uni/prj/CNN-Accelerator/packages/CNN-Text-Converter'
 make[1]: Leaving directory '/mnt/e/Uni/prj/CNN-Accelerator/packages/CNN-Text-Converter'

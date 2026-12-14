@@ -1,1 +1,1 @@
-+ git submodule update --init --recursive
+Submodule path 'packages/CNN-Compiler': checked out '59af01e0508d19c800fde182105bad2a3fdcc2c4'
