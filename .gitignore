@@ -1,11 +1,3 @@
-warnings.log
-software/ 
-report/
-build/ 
-DDGS/ 
-dram-data/ 
-scheduler-data/
-transcript
 *.rar
 *.ini
 *.do
