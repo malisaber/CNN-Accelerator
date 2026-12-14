@@ -14,6 +14,10 @@ module CasHMC_Clocking (input	logic clk);
 	always @(posedge clk)
 	begin
 		HMC_Update();
+		HMC_Update();
+		HMC_Update();
+		HMC_Update();
+		HMC_Update();
 	end 
 
 
