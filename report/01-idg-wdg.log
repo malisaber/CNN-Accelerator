@@ -1,0 +1,7 @@
++ find materials/dataset/inps/network_7_random_inp/ -type f -name '*.npy' -print0
++ xargs -0 -P 8 -I '{}' sh -c ' f="$1"; name=$(basename "$f" .npy); python3 packages/CNN-DRAM-Data-Gen/IDG.py "$f" "DDGS/ID/${name}.bin" ' sh '{}'
+Saved DDGS/ID/Input_rand.bin from materials/dataset/inps/network_7_random_inp/Input_rand.npy with shape (1, 512, 512, 16)
++ find materials/dataset/wgts/network_7_random_wgt/ -type f -name '*.npy' -print0
++ xargs -0 -P 8 -I '{}' sh -c ' f="$1"; name=$(basename "$f" .npy); python3 packages/CNN-DRAM-Data-Gen/WDG.py "$f" "DDGS/WD/${name}.bin" ' sh '{}'
+Saved DDGS/WD/Weight_1.bin from materials/dataset/wgts/network_7_random_wgt/Weight_1.npy with shape (512, 512, 3, 3)
+Saved DDGS/WD/Weight_2.bin from materials/dataset/wgts/network_7_random_wgt/Weight_2.npy with shape (512, 512, 3, 3)

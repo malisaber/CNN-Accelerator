@@ -1,0 +1,2418 @@
+make[1]: Entering directory '/mnt/e/Uni/prj/CNN-Accelerator/rtl'
+cp ../packages/CasHMC-DLL/ConfigDRAM.ini ./ConfigDRAM.ini
+cp ../packages/CasHMC-DLL/ConfigSim.ini  ./ConfigSim.ini
+mkdir -p build
+mkdir -p build/logs
+mkdir -p report
+vsim -quiet -c -do "source build/project.do; quit -f" -l build/logs/SIM_SYSTEM_project_compile.log
+Reading pref.tcl
+
+# 2020.4
+
+# source build/project.do
+# Loading project rtl_project
+Adding VHDL files
+Adding Verilog files
+Adding SystemVerilog files
+Recalculating compilation order
+Compiling project
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:36:59 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/packages/defines.vh 
+# End time: 19:36:59 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of defines.vh was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:36:59 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/Scheduler_mem_core_verilog.v 
+# -- Compiling module Scheduler_mem_core_verilog
+# 
+# Top level modules:
+# 	Scheduler_mem_core_verilog
+# End time: 19:36:59 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Scheduler_mem_core_verilog.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:36:59 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/Scheduler_mem_core_verilog_64x.v 
+# -- Compiling module Scheduler_mem_core_verilog_64x
+# 
+# Top level modules:
+# 	Scheduler_mem_core_verilog_64x
+# End time: 19:36:59 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Scheduler_mem_core_verilog_64x.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:36:59 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/Simple_2P_RegFile.v 
+# -- Compiling module Simple_2P_RegFile
+# 
+# Top level modules:
+# 	Simple_2P_RegFile
+# End time: 19:36:59 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Simple_2P_RegFile.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:36:59 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/sram_1024X16_freepdk45_2rw.v 
+# -- Compiling module sram_1024X16_freepdk45_2rw
+# 
+# Top level modules:
+# 	sram_1024X16_freepdk45_2rw
+# End time: 19:36:59 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of sram_1024X16_freepdk45_2rw.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:36:59 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/sram_12_16_freepdk45.v 
+# -- Compiling module sram_12_16_freepdk45
+# 
+# Top level modules:
+# 	sram_12_16_freepdk45
+# End time: 19:37:00 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of sram_12_16_freepdk45.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:00 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/sram_16X12_freepdk45_2rw.v 
+# -- Compiling module sram_16X12_freepdk45_2rw
+# 
+# Top level modules:
+# 	sram_16X12_freepdk45_2rw
+# End time: 19:37:00 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of sram_16X12_freepdk45_2rw.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:00 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/sram_16X16_freepdk45_2rw.v 
+# -- Compiling module sram_16X16_freepdk45_2rw
+# 
+# Top level modules:
+# 	sram_16X16_freepdk45_2rw
+# End time: 19:37:00 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of sram_16X16_freepdk45_2rw.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:00 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/sram_16X8_freepdk45_2rw.v 
+# -- Compiling module sram_16X8_freepdk45_2rw
+# 
+# Top level modules:
+# 	sram_16X8_freepdk45_2rw
+# End time: 19:37:00 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of sram_16X8_freepdk45_2rw.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:00 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/sram_16_1024_freepdk45.v 
+# -- Compiling module sram_16_1024_freepdk45
+# 
+# Top level modules:
+# 	sram_16_1024_freepdk45
+# End time: 19:37:00 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of sram_16_1024_freepdk45.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:00 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/sram_16_16_freepdk45.v 
+# -- Compiling module sram_16_16_freepdk45
+# 
+# Top level modules:
+# 	sram_16_16_freepdk45
+# End time: 19:37:00 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of sram_16_16_freepdk45.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:00 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/sram_16_256_freepdk45.v 
+# -- Compiling module sram_16_256_freepdk45
+# 
+# Top level modules:
+# 	sram_16_256_freepdk45
+# End time: 19:37:00 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of sram_16_256_freepdk45.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:00 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/sram_16_32_freepdk45.v 
+# -- Compiling module sram_16_32_freepdk45
+# 
+# Top level modules:
+# 	sram_16_32_freepdk45
+# End time: 19:37:00 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of sram_16_32_freepdk45.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:00 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/sram_16_4096_freepdk45.v 
+# -- Compiling module sram_16_4096_freepdk45
+# 
+# Top level modules:
+# 	sram_16_4096_freepdk45
+# End time: 19:37:01 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of sram_16_4096_freepdk45.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:01 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/sram_16_512_freepdk45.v 
+# -- Compiling module sram_16_512_freepdk45
+# 
+# Top level modules:
+# 	sram_16_512_freepdk45
+# End time: 19:37:01 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of sram_16_512_freepdk45.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:01 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/sram_256X16_freepdk45_2rw.v 
+# -- Compiling module sram_256X16_freepdk45_2rw
+# 
+# Top level modules:
+# 	sram_256X16_freepdk45_2rw
+# End time: 19:37:01 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of sram_256X16_freepdk45_2rw.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:01 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/sram_32X16_freepdk45_2rw.v 
+# -- Compiling module sram_32X16_freepdk45_2rw
+# 
+# Top level modules:
+# 	sram_32X16_freepdk45_2rw
+# End time: 19:37:01 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of sram_32X16_freepdk45_2rw.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:01 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/sram_4096X16_freepdk45_2rw.v 
+# -- Compiling module sram_4096X16_freepdk45_2rw
+# 
+# Top level modules:
+# 	sram_4096X16_freepdk45_2rw
+# End time: 19:37:01 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of sram_4096X16_freepdk45_2rw.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:01 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/sram_512X16_freepdk45_2rw.v 
+# -- Compiling module sram_512X16_freepdk45_2rw
+# 
+# Top level modules:
+# 	sram_512X16_freepdk45_2rw
+# End time: 19:37:01 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of sram_512X16_freepdk45_2rw.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:01 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/sram/sram_8_16_freepdk45.v 
+# -- Compiling module sram_8_16_freepdk45
+# 
+# Top level modules:
+# 	sram_8_16_freepdk45
+# End time: 19:37:01 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of sram_8_16_freepdk45.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:01 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_alu.v 
+# -- Compiling module biriscv_alu
+# 
+# Top level modules:
+# 	biriscv_alu
+# End time: 19:37:01 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_alu.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:01 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_core.v 
+# -- Compiling module riscv_core
+# 
+# Top level modules:
+# 	riscv_core
+# End time: 19:37:02 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of biriscv_core.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:02 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_csr.v 
+# -- Compiling module biriscv_csr
+# 
+# Top level modules:
+# 	biriscv_csr
+# End time: 19:37:02 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_csr.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:02 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_csr_regfile.v 
+# -- Compiling module biriscv_csr_regfile
+# 
+# Top level modules:
+# 	biriscv_csr_regfile
+# End time: 19:37:02 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_csr_regfile.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:02 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_decode.v 
+# -- Compiling module biriscv_decode
+# -- Compiling module fetch_fifo
+# 
+# Top level modules:
+# 	biriscv_decode
+# End time: 19:37:02 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_decode.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:02 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_decoder.v 
+# -- Compiling module biriscv_decoder
+# 
+# Top level modules:
+# 	biriscv_decoder
+# End time: 19:37:02 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_decoder.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:02 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_defs.v 
+# End time: 19:37:02 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_defs.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:02 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_divider.v 
+# -- Compiling module biriscv_divider
+# 
+# Top level modules:
+# 	biriscv_divider
+# End time: 19:37:02 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_divider.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:02 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_exec.v 
+# -- Compiling module biriscv_exec
+# 
+# Top level modules:
+# 	biriscv_exec
+# End time: 19:37:02 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_exec.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:02 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_fetch.v 
+# -- Compiling module biriscv_fetch
+# 
+# Top level modules:
+# 	biriscv_fetch
+# End time: 19:37:03 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of biriscv_fetch.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:03 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_frontend.v 
+# -- Compiling module biriscv_frontend
+# 
+# Top level modules:
+# 	biriscv_frontend
+# End time: 19:37:03 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_frontend.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:03 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_issue.v 
+# -- Compiling module biriscv_issue
+# 
+# Top level modules:
+# 	biriscv_issue
+# End time: 19:37:03 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_issue.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:03 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_lsu.v 
+# -- Compiling module biriscv_lsu
+# -- Compiling module biriscv_lsu_fifo
+# 
+# Top level modules:
+# 	biriscv_lsu
+# End time: 19:37:03 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_lsu.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:03 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_mmu.v 
+# -- Compiling module biriscv_mmu
+# 
+# Top level modules:
+# 	biriscv_mmu
+# End time: 19:37:03 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_mmu.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:03 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_multiplier.v 
+# -- Compiling module biriscv_multiplier
+# 
+# Top level modules:
+# 	biriscv_multiplier
+# End time: 19:37:03 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_multiplier.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:03 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_npc.v 
+# -- Compiling module biriscv_npc
+# -- Compiling module biriscv_npc_lfsr
+# 
+# Top level modules:
+# 	biriscv_npc
+# End time: 19:37:03 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_npc.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:04 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_pipe_ctrl.v 
+# -- Compiling module biriscv_pipe_ctrl
+# 
+# Top level modules:
+# 	biriscv_pipe_ctrl
+# End time: 19:37:04 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_pipe_ctrl.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:04 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_regfile.v 
+# -- Compiling module biriscv_regfile
+# 
+# Top level modules:
+# 	biriscv_regfile
+# End time: 19:37:04 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_regfile.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:04 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/biriscv_xilinx_2r1w.v 
+# -- Compiling module biriscv_xilinx_2r1w
+# 
+# Top level modules:
+# 	biriscv_xilinx_2r1w
+# End time: 19:37:04 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_xilinx_2r1w.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:04 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/FILE_IO_Handler.v 
+# -- Compiling module FILE_IO_Handler
+# 
+# Top level modules:
+# 	FILE_IO_Handler
+# End time: 19:37:04 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of FILE_IO_Handler.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:04 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/Main_Port_Tracker.v 
+# -- Compiling module Main_Port_Tracker
+# 
+# Top level modules:
+# 	Main_Port_Tracker
+# End time: 19:37:04 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Main_Port_Tracker.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:04 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/SIM_FILE_IO_Handler.v 
+# -- Compiling module SIM_FILE_IO_Handler
+# 
+# Top level modules:
+# 	SIM_FILE_IO_Handler
+# End time: 19:37:04 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of SIM_FILE_IO_Handler.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:04 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/Tx_Tracker.v 
+# -- Compiling module Tx_Tracker
+# 
+# Top level modules:
+# 	Tx_Tracker
+# End time: 19:37:04 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Tx_Tracker.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:05 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/biriscv_pc_tracer2.v 
+# -- Compiling module biriscv_pc_tracer2
+# 
+# Top level modules:
+# 	biriscv_pc_tracer2
+# End time: 19:37:05 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_pc_tracer2.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:05 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/biriscv_regfile_tracer.v 
+# -- Compiling module biriscv_regfile_tracer
+# 
+# Top level modules:
+# 	biriscv_regfile_tracer
+# End time: 19:37:05 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of biriscv_regfile_tracer.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:05 on Dec 14,2026
+# vlog -work work -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/uPROC_Port_Tracker.v 
+# -- Compiling module uPROC_Port_Tracker
+# 
+# Top level modules:
+# 	uPROC_Port_Tracker
+# End time: 19:37:05 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of uPROC_Port_Tracker.v was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:05 on Dec 14,2026
+# vlog -work work -vopt -sv E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/CasHMC_Clocking.sv 
+# -- Compiling module CasHMC_Clocking
+# 
+# Top level modules:
+# 	CasHMC_Clocking
+# End time: 19:37:05 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of CasHMC_Clocking.sv was successful.
+# Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:05 on Dec 14,2026
+# vlog -work work -vopt -sv E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/SEMI_Mem_IF_CasHMC.sv 
+# -- Compiling module semi_mem_if_cashmc
+# 
+# Top level modules:
+# 	semi_mem_if_cashmc
+# End time: 19:37:05 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of SEMI_Mem_IF_CasHMC.sv was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:05 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/packages/MEM_MAPS.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# ** Error: (vcom-11) Could not find work.my_pack_v2.
+# ** Error (suppressible): E:/Uni/prj/CNN-Accelerator/rtl/hdl/packages/MEM_MAPS.vhd(6): (vcom-1195) Cannot find expanded name "work.my_pack_v2".
+# ** Error: E:/Uni/prj/CNN-Accelerator/rtl/hdl/packages/MEM_MAPS.vhd(6): Unknown expanded name.
+# ** Note: E:/Uni/prj/CNN-Accelerator/rtl/hdl/packages/MEM_MAPS.vhd(9): VHDL Compiler exiting
+# End time: 19:37:06 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 3, Warnings: 0
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:06 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/packages/Port_Adapter_Pack.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# ** Error: (vcom-11) Could not find work.my_pack_v2.
+# ** Error (suppressible): E:/Uni/prj/CNN-Accelerator/rtl/hdl/packages/Port_Adapter_Pack.vhd(5): (vcom-1195) Cannot find expanded name "work.MY_Pack_v2".
+# ** Error: E:/Uni/prj/CNN-Accelerator/rtl/hdl/packages/Port_Adapter_Pack.vhd(5): Unknown expanded name.
+# ** Note: E:/Uni/prj/CNN-Accelerator/rtl/hdl/packages/Port_Adapter_Pack.vhd(10): VHDL Compiler exiting
+# End time: 19:37:06 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 3, Warnings: 0
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:06 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/packages/MY_Pack_v2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Compiling package MY_Pack_v2
+# -- Compiling package body MY_Pack_v2
+# -- Loading package MY_Pack_v2
+# End time: 19:37:06 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of MY_Pack_v2.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:06 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/CH_buffer_8_32X16.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity CH_buffer_8_32X16
+# -- Compiling architecture Behavioral of CH_buffer_8_32X16
+# End time: 19:37:06 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of CH_buffer_8_32X16.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:06 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/Incrementer.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Compiling entity Incrementer
+# -- Compiling architecture Behavioral of Incrementer
+# End time: 19:37:06 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Incrementer.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:06 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/OCH_buffer_8_32X16.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity OCH_buffer_8_32X16
+# -- Compiling architecture Behavioral of OCH_buffer_8_32X16
+# End time: 19:37:07 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of OCH_buffer_8_32X16.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:07 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/address_gen_reduced.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity address_gen_reduced
+# -- Compiling architecture Behavioral of address_gen_reduced
+# End time: 19:37:07 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of address_gen_reduced.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:07 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/fifo/FIFO_Controller_V2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Compiling entity FIFO_Controller_V2
+# -- Compiling architecture Behavioral of FIFO_Controller_V2
+# End time: 19:37:07 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of FIFO_Controller_V2.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:07 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/fifo/FIFO_DataPath_V2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Compiling entity FIFO_DataPath_V2
+# -- Compiling architecture Behavioral of FIFO_DataPath_V2
+# End time: 19:37:07 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of FIFO_DataPath_V2.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:07 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/fifo/FIFO_RAM.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Compiling entity FIFO_RAM
+# -- Compiling architecture Behavioral of FIFO_RAM
+# End time: 19:37:07 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of FIFO_RAM.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:07 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/fifo/FIFO_v2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Compiling entity FIFO_v2
+# -- Compiling architecture Behavioral of FIFO_v2
+# End time: 19:37:07 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of FIFO_v2.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:07 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/inc_dec_v2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Compiling entity inc_dec_v2
+# -- Compiling architecture Behavioral of inc_dec_v2
+# End time: 19:37:08 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of inc_dec_v2.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:08 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/shared/incr.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity incr
+# -- Compiling architecture Behavioral of incr
+# End time: 19:37:08 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of incr.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:08 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/Accelerator.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Accelerator
+# -- Compiling architecture Behavioral of Accelerator
+# End time: 19:37:08 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Accelerator.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:08 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mem-hierarch/Connector_complete.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Connector_complete
+# -- Compiling architecture Behavioral of Connector_complete
+# End time: 19:37:08 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Connector_complete.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:08 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mem-hierarch/Connector_double_mem_map_address.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Connector_double_mem_map_address
+# -- Compiling architecture Behavioral of Connector_double_mem_map_address
+# End time: 19:37:08 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Connector_double_mem_map_address.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:08 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mem-hierarch/GMN.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity GMN
+# -- Compiling architecture Behavioral of GMN
+# End time: 19:37:08 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of GMN.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:08 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mem-hierarch/GMN_pass_DMA.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity GMN_pass_DMA
+# -- Compiling architecture Behavioral of GMN_pass_DMA
+# End time: 19:37:09 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of GMN_pass_DMA.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:09 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mem-hierarch/LMN.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity LMN
+# -- Compiling architecture Behavioral of LMN
+# End time: 19:37:09 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of LMN.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:09 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mem-hierarch/LMN_Arbiter_Fixed_way_complete.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity LMN_Arbiter_Fixed_way_complete
+# -- Compiling architecture Behavioral of LMN_Arbiter_Fixed_way_complete
+# End time: 19:37:09 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of LMN_Arbiter_Fixed_way_complete.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:09 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mem-hierarch/LMN_Arbiter_Fixed_way_double_address.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity LMN_Arbiter_Fixed_way_double_address
+# -- Compiling architecture Behavioral of LMN_Arbiter_Fixed_way_double_address
+# End time: 19:37:09 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of LMN_Arbiter_Fixed_way_double_address.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:09 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mem-hierarch/LMN_Gate.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MATH_REAL
+# -- Loading package NUMERIC_STD
+# -- Loading package MY_Pack_v2
+# -- Compiling entity LMN_Gate
+# -- Compiling architecture Behavioral of LMN_Gate
+# End time: 19:37:09 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of LMN_Gate.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:09 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mem-hierarch/LMN_Master.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity LMN_Master
+# -- Compiling architecture Behavioral of LMN_Master
+# End time: 19:37:09 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of LMN_Master.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:09 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mem-hierarch/LMN_Mem_IF.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity LMN_Mem_IF
+# -- Compiling architecture Behavioral of LMN_Mem_IF
+# End time: 19:37:10 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of LMN_Mem_IF.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:10 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mem-hierarch/LMN_memory_2_P.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity LMN_memory_2_P
+# -- Compiling architecture Behavioral of LMN_memory_2_P
+# End time: 19:37:10 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of LMN_memory_2_P.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:10 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mem-hierarch/LMN_memory_8_32X16_2_P.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity LMN_memory_8_32X16_2_P
+# -- Compiling architecture Behavioral of LMN_memory_8_32X16_2_P
+# End time: 19:37:10 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of LMN_memory_8_32X16_2_P.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:10 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mem-hierarch/LMN_memory_8_512X16_2_P.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity LMN_memory_8_512X16_2_P
+# -- Compiling architecture Behavioral of LMN_memory_8_512X16_2_P
+# End time: 19:37:10 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of LMN_memory_8_512X16_2_P.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:10 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mem-hierarch/Mannager_complete.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Manager_complete
+# -- Compiling architecture Behavioral of Manager_complete
+# End time: 19:37:10 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Mannager_complete.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:10 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mpdr/MPDR.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity MPDR
+# -- Compiling architecture Behavioral of MPDR
+# End time: 19:37:10 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of MPDR.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:10 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mpdr/MPDR_Controller.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity MPDR_Controller
+# -- Compiling architecture Behavioral of MPDR_Controller
+# End time: 19:37:11 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of MPDR_Controller.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:11 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/mpdr/MPDR_Datapath.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity MPDR_Datapath
+# -- Compiling architecture Behavioral of MPDR_Datapath
+# End time: 19:37:11 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of MPDR_Datapath.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:11 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/PE_Plane.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MATH_REAL
+# -- Loading package NUMERIC_STD
+# -- Loading package MY_Pack_v2
+# -- Compiling entity PE_Plane
+# -- Compiling architecture Behavioral of PE_Plane
+# End time: 19:37:11 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of PE_Plane.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:11 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/P_sys.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity P_sys
+# -- Compiling architecture Behavioral of P_sys
+# End time: 19:37:11 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of P_sys.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:11 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/data-provider/BM_selector_v2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity BM_selector_v2
+# -- Compiling architecture Behavioral of BM_selector_v2
+# End time: 19:37:11 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of BM_selector_v2.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:11 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/data-provider/CNT_FSM_0.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity CNT_FSM_0
+# -- Compiling architecture Behavioral of CNT_FSM_0
+# End time: 19:37:12 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of CNT_FSM_0.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:12 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/data-provider/CNT_FSM_1.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity CNT_FSM_1
+# -- Compiling architecture Behavioral of CNT_FSM_1
+# End time: 19:37:12 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of CNT_FSM_1.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:12 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/data-provider/Cont_add_unit_v3.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Cont_add_unit_v3
+# -- Compiling architecture Behavioral of Cont_add_unit_v3
+# End time: 19:37:12 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Cont_add_unit_v3.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:12 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/data-provider/Controller_v5.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Controller_v5
+# -- Compiling architecture Behavioral of Controller_v5
+# End time: 19:37:12 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Controller_v5.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:12 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/data-provider/Data_provider_v2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Data_provider_v2
+# -- Compiling architecture Behavioral of Data_provider_v2
+# End time: 19:37:12 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Data_provider_v2.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:12 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/data-provider/Memory_Bank.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Memory_Bank
+# -- Compiling architecture Behavioral of Memory_Bank
+# End time: 19:37:12 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Memory_Bank.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:12 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/data-provider/Memory_Bank_Group.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Memory_Bank_Group
+# -- Compiling architecture Behavioral of Memory_Bank_Group
+# End time: 19:37:13 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of Memory_Bank_Group.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:13 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/data-provider/address_gen_v3.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity address_gen_v3
+# -- Compiling architecture Behavioral of address_gen_v3
+# End time: 19:37:13 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of address_gen_v3.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:13 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/pe-arraay/Barrel_Shifter.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Barrel_Shifter
+# -- Compiling architecture Behavioral of Barrel_Shifter
+# End time: 19:37:13 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Barrel_Shifter.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:13 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/pe-arraay/Full_Adder.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Full_Adder
+# -- Compiling architecture Behavioral of Full_Adder
+# End time: 19:37:13 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Full_Adder.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:13 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/pe-arraay/MOA_slice.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity MOA_slice
+# -- Compiling architecture Behavioral of MOA_slice
+# End time: 19:37:13 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of MOA_slice.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:13 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/pe-arraay/MOP_ACC.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity MOP_ACC
+# -- Compiling architecture Behavioral of MOP_ACC
+# End time: 19:37:13 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of MOP_ACC.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:13 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/pe-arraay/MUL_v4.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity MUL_v4
+# -- Compiling architecture Behavioral of MUL_v4
+# End time: 19:37:14 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of MUL_v4.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:14 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/pe-arraay/MY_Adder.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity MY_Adder
+# -- Compiling architecture Behavioral of MY_Adder
+# End time: 19:37:14 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of MY_Adder.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:14 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/pe-arraay/MultiOpAdder.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity MultiOpAdder
+# -- Compiling architecture Behavioral of MultiOpAdder
+# End time: 19:37:14 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of MultiOpAdder.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:14 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/pe-arraay/PE_slice.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MATH_REAL
+# -- Loading package NUMERIC_STD
+# -- Loading package MY_Pack_v2
+# -- Compiling entity PE_slice
+# -- Compiling architecture Behavioral of PE_slice
+# End time: 19:37:14 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of PE_slice.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:14 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/pe-arraay/PEs_v2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity PEs_v2
+# -- Compiling architecture Behavioral of PEs_v2
+# End time: 19:37:14 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of PEs_v2.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:14 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/pe-arraay/Reg.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Reg
+# -- Compiling architecture Behavioral of Reg
+# End time: 19:37:14 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Reg.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:14 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/pe-sys/pe-arraay/dataPath_v3.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MATH_REAL
+# -- Loading package NUMERIC_STD
+# -- Loading package MY_Pack_v2
+# -- Compiling entity dataPath_v3
+# -- Compiling architecture Behavioral of dataPath_v3
+# End time: 19:37:15 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of dataPath_v3.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:15 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/sa/Activation.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Activation
+# -- Compiling architecture Behavioral of Activation
+# End time: 19:37:15 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Activation.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:15 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/sa/Bias_buffer.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Bias_buffer
+# -- Compiling architecture Behavioral of Bias_buffer
+# End time: 19:37:15 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Bias_buffer.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:15 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/sa/SA.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package MATH_REAL
+# -- Loading package NUMERIC_STD
+# -- Loading package MY_Pack_v2
+# -- Compiling entity SA
+# -- Compiling architecture Behavioral of SA
+# End time: 19:37:15 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of SA.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:15 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/sa/SA_Add_gen.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity SA_Add_gen
+# -- Compiling architecture Behavioral of SA_Add_gen
+# End time: 19:37:15 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of SA_Add_gen.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:15 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/sa/SA_CU.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity SA_CU
+# -- Compiling architecture Behavioral of SA_CU
+# End time: 19:37:15 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of SA_CU.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:15 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/sa/SA_DP.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity SA_DP
+# -- Compiling architecture Behavioral of SA_DP
+# End time: 19:37:15 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of SA_DP.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:16 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/ua/UA.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity UA
+# -- Compiling architecture Behavioral of UA
+# End time: 19:37:16 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of UA.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:16 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/ua/UA_controller.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity UA_controller
+# -- Compiling architecture Behavioral of UA_controller
+# End time: 19:37:16 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of UA_controller.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:16 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/accelerator/pe-plane/ua/UA_datapath.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity UA_datapath
+# -- Compiling architecture Behavioral of UA_datapath
+# End time: 19:37:16 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of UA_datapath.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:16 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/Scheduler.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# ** Error: (vcom-11) Could not find work.mem_maps.
+# ** Error (suppressible): E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/Scheduler.vhd(6): (vcom-1195) Cannot find expanded name "work.MEM_MAPS".
+# ** Error: E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/Scheduler.vhd(6): Unknown expanded name.
+# ** Note: E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/Scheduler.vhd(8): VHDL Compiler exiting
+# End time: 19:37:16 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 3, Warnings: 0
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:16 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/AFTAB_Wrapper.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity AFTAB_Wrapper
+# -- Compiling architecture Behavioral of AFTAB_Wrapper
+# End time: 19:37:16 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of AFTAB_Wrapper.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:16 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_aau.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_aau
+# -- Compiling architecture behavioral of aftab_aau
+# End time: 19:37:16 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_aau.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:16 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_adder.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_adder
+# -- Compiling architecture behavioral of aftab_adder
+# End time: 19:37:17 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of aftab_adder.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:17 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_adder_subtractor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Loading package NUMERIC_STD
+# -- Compiling entity aftab_adder_subtractor
+# -- Compiling architecture behavioral of aftab_adder_subtractor
+# End time: 19:37:17 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_adder_subtractor.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:17 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_barrel_shifter.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Loading package NUMERIC_STD
+# -- Compiling entity aftab_barrel_shifter
+# -- Compiling architecture behavioral of aftab_barrel_shifter
+# End time: 19:37:17 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_barrel_shifter.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:17 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_booth_multiplier.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity aftab_booth_multiplier
+# -- Compiling architecture behavioral of aftab_booth_multiplier
+# End time: 19:37:17 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_booth_multiplier.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:17 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_comparator.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_comparator
+# -- Compiling architecture behavioral of aftab_comparator
+# End time: 19:37:17 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_comparator.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:17 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_controller.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_controller
+# -- Compiling architecture behavioral of aftab_controller
+# End time: 19:37:17 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_controller.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:18 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_core.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity aftab_core
+# -- Compiling architecture procedural of aftab_core
+# End time: 19:37:18 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_core.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:18 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_counter.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_counter
+# -- Compiling architecture Behavioral of aftab_counter
+# End time: 19:37:18 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_counter.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:18 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_csr_address_ctrl.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity aftab_csr_address_ctrl
+# -- Compiling architecture behavioral of aftab_csr_address_ctrl
+# End time: 19:37:18 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_csr_address_ctrl.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:18 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_csr_address_logic.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_csr_address_logic
+# -- Compiling architecture behavioral of aftab_csr_address_logic
+# End time: 19:37:18 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_csr_address_logic.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:18 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_csr_addressing_decoder.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity aftab_csr_addressing_decoder
+# -- Compiling architecture functional of aftab_csr_addressing_decoder
+# End time: 19:37:18 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_csr_addressing_decoder.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:18 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_csr_counter.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_csr_counter
+# -- Compiling architecture Behavioral of aftab_csr_counter
+# End time: 19:37:18 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_csr_counter.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:19 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_csr_isl.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_csr_isl
+# -- Compiling architecture behavioral of aftab_csr_isl
+# End time: 19:37:19 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_csr_isl.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:19 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_csr_registers.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity aftab_csr_registers
+# -- Compiling architecture behavioral of aftab_csr_registers
+# End time: 19:37:19 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_csr_registers.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:19 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_daru.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity aftab_daru
+# -- Compiling architecture behavioral of aftab_daru
+# End time: 19:37:19 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_daru.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:19 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_daru_controller.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity aftab_daru_controller
+# -- Compiling architecture behavioral of aftab_daru_controller
+# End time: 19:37:19 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_daru_controller.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:19 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_daru_datapath.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_daru_datapath
+# -- Compiling architecture behavioral of aftab_daru_datapath
+# End time: 19:37:19 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_daru_datapath.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:19 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_daru_error_detector.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_daru_error_detector
+# -- Compiling architecture behavioral of aftab_daru_error_detector
+# End time: 19:37:19 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_daru_error_detector.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:19 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_datapath.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity aftab_datapath
+# -- Compiling architecture behavioral of aftab_datapath
+# End time: 19:37:20 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of aftab_datapath.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:20 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_dawu.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_dawu
+# -- Compiling architecture Behavioral of aftab_dawu
+# End time: 19:37:20 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_dawu.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:20 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_dawu_controller.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity aftab_dawu_controller
+# -- Compiling architecture behavioral of aftab_dawu_controller
+# End time: 19:37:20 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_dawu_controller.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:20 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_dawu_datapath.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_dawu_datapath
+# -- Compiling architecture Behavioral of aftab_dawu_datapath
+# End time: 19:37:20 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_dawu_datapath.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:20 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_dawu_error_detector.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_dawu_error_detector
+# -- Compiling architecture behavioral of aftab_dawu_error_detector
+# End time: 19:37:20 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_dawu_error_detector.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:20 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_divider.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity aftab_divider
+# -- Compiling architecture behavioral of aftab_divider
+# End time: 19:37:20 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_divider.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:20 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_divider_controller.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Loading package NUMERIC_STD
+# -- Compiling entity aftab_divider_controller
+# -- Compiling architecture behavioral of aftab_divider_controller
+# End time: 19:37:21 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of aftab_divider_controller.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:21 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_divider_datapath.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_divider_datapath
+# -- Compiling architecture behavioral of aftab_divider_datapath
+# End time: 19:37:21 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_divider_datapath.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:21 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_iccd.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Loading package NUMERIC_STD
+# -- Compiling entity aftab_iccd
+# -- Compiling architecture behavioral of aftab_iccd
+# End time: 19:37:21 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_iccd.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:21 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_isagu.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_isagu
+# -- Compiling architecture Behavioral of aftab_isagu
+# End time: 19:37:21 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_isagu.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:21 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_isseu.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity aftab_isseu
+# -- Compiling architecture Behavioral of aftab_isseu
+# End time: 19:37:21 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_isseu.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:21 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_llu.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_llu
+# -- Compiling architecture behavioral of aftab_llu
+# End time: 19:37:21 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_llu.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:21 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_multiplexer.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity aftab_multiplexer
+# -- Compiling architecture procedural of aftab_multiplexer
+# End time: 19:37:22 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of aftab_multiplexer.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:22 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_one_bit_register.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_one_bit_register
+# -- Compiling architecture behavioral of aftab_one_bit_register
+# End time: 19:37:22 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_one_bit_register.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:22 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_register.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_register
+# -- Compiling architecture behavioral of aftab_register
+# End time: 19:37:22 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_register.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:22 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_register_PC.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Loading package std_logic_textio
+# -- Compiling entity aftab_register_PC
+# -- Compiling architecture behavioral of aftab_register_PC
+# End time: 19:37:22 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_register_PC.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:22 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_register_bank.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity aftab_register_bank
+# -- Compiling architecture behavioral of aftab_register_bank
+# End time: 19:37:22 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_register_bank.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:22 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_register_file.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity aftab_register_file
+# -- Compiling architecture behavioral of aftab_register_file
+# End time: 19:37:22 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_register_file.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:23 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_shift_register.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_shift_register
+# -- Compiling architecture behavioral of aftab_shift_register
+# End time: 19:37:23 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_shift_register.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:23 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_su_divider.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity aftab_su_divider
+# -- Compiling architecture behavioral of aftab_su_divider
+# End time: 19:37:23 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_su_divider.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:23 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_sulu.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity aftab_sulu
+# -- Compiling architecture Behavioral of aftab_sulu
+# End time: 19:37:23 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_sulu.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:23 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/aftab/aftab_tcl.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity aftab_tcl
+# -- Compiling architecture behavioral of aftab_tcl
+# End time: 19:37:23 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of aftab_tcl.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:23 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/biriscv/BIRISC_Wrapper.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity BIRISC_Wrapper
+# -- Compiling architecture Behavioral of BIRISC_Wrapper
+# End time: 19:37:23 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of BIRISC_Wrapper.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:24 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/Control_Status_Box.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Control_Status_Box
+# -- Compiling architecture Behavioral of Control_Status_Box
+# End time: 19:37:24 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Control_Status_Box.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:24 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/DMA_Control_Box_V2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity DMA_Control_Box_V2
+# -- Compiling architecture Behavioral of DMA_Control_Box_V2
+# End time: 19:37:24 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of DMA_Control_Box_V2.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:24 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/Event_cntr.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity Event_cntr
+# -- Compiling architecture Behavioral of Event_cntr
+# End time: 19:37:24 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Event_cntr.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:24 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/Initiator_Box.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Initiator_Box
+# -- Compiling architecture Behavioral of Initiator_Box
+# End time: 19:37:25 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of Initiator_Box.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:25 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/Interrupt_handler.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Interrupt_handler
+# -- Compiling architecture Behavioral of Interrupt_handler
+# End time: 19:37:25 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Interrupt_handler.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:25 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/MPDR_Control_Box.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity MPDR_Control_Box
+# -- Compiling architecture Behavioral of MPDR_Control_Box
+# End time: 19:37:25 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of MPDR_Control_Box.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:25 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/PEs_Control_Box.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity PEs_Control_Box
+# -- Compiling architecture Behavioral of PEs_Control_Box
+# End time: 19:37:25 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of PEs_Control_Box.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:25 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/Plane_Event_Box.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Plane_Event_Box
+# -- Compiling architecture Behavioral of Plane_Event_Box
+# End time: 19:37:25 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Plane_Event_Box.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:25 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/RX.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity RX
+# -- Compiling architecture Behavioral of RX
+# End time: 19:37:26 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of RX.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:26 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/RXCU.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity RXCU
+# -- Compiling architecture Behavioral of RXCU
+# End time: 19:37:26 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of RXCU.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:26 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/RXDP.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity RXDP
+# -- Compiling architecture Behavioral of RXDP
+# End time: 19:37:26 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of RXDP.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:26 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/Scheduler_Main_Memory.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Scheduler_Main_Memory
+# -- Compiling architecture Behavioral of Scheduler_Main_Memory
+# End time: 19:37:26 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Scheduler_Main_Memory.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:26 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/Scheduler_Main_Memory_64x.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Scheduler_Main_Memory_64x
+# -- Compiling architecture Behavioral of Scheduler_Main_Memory_64x
+# End time: 19:37:26 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Scheduler_Main_Memory_64x.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:26 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/Scheduler_mem_core.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity Scheduler_mem_core
+# -- Compiling architecture Behavioral of Scheduler_mem_core
+# End time: 19:37:26 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Scheduler_mem_core.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:26 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/Singular_Event_Box.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Singular_Event_Box
+# -- Compiling architecture Behavioral of Singular_Event_Box
+# End time: 19:37:27 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of Singular_Event_Box.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:27 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/TIMER.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity TIMER
+# -- Compiling architecture Behavioral of TIMER
+# End time: 19:37:27 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of TIMER.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:27 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/TRx.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity TRx
+# -- Compiling architecture Behavioral of TRx
+# End time: 19:37:27 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of TRx.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:27 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/TRx_Box.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity TRx_Box
+# -- Compiling architecture Behavioral of TRx_Box
+# End time: 19:37:27 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of TRx_Box.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:27 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/TX.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity TX
+# -- Compiling architecture Behavioral of TX
+# End time: 19:37:27 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of TX.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:27 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/TXCU.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity TXCU
+# -- Compiling architecture Behavioral of TXCU
+# End time: 19:37:28 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of TXCU.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:28 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/TXDP.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity TXDP
+# -- Compiling architecture Behavioral of TXDP
+# End time: 19:37:28 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of TXDP.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:28 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/Timer_Box.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Timer_Box
+# -- Compiling architecture Behavioral of Timer_Box
+# End time: 19:37:28 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Timer_Box.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:28 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/config_holder_v2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity config_holder_v2
+# -- Compiling architecture Behavioral of config_holder_v2
+# End time: 19:37:28 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of config_holder_v2.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:28 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/planar_CSR_Box.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# ** Error: (vcom-11) Could not find work.mem_maps.
+# ** Error (suppressible): E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/planar_CSR_Box.vhd(6): (vcom-1195) Cannot find expanded name "work.MEM_MAPS".
+# ** Error: E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/planar_CSR_Box.vhd(6): Unknown expanded name.
+# ** Note: E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/planar_CSR_Box.vhd(8): VHDL Compiler exiting
+# End time: 19:37:28 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 3, Warnings: 0
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:28 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/SYSTEM.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity SYSTEM
+# -- Compiling architecture Behavioral of SYSTEM
+# End time: 19:37:29 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of SYSTEM.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:29 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/SEMI_Mem_IF.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity SEMI_Mem_IF
+# -- Compiling architecture Behavioral of SEMI_Mem_IF
+# End time: 19:37:29 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of SEMI_Mem_IF.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:29 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/SIM_FIFO_V2.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Compiling entity SIM_FIFO_V2
+# -- Compiling architecture behavior of SIM_FIFO_V2
+# End time: 19:37:29 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of SIM_FIFO_V2.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:29 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/SIM_MY_ADDER.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity SIM_MY_Adder
+# -- Compiling architecture Behavioral of SIM_MY_Adder
+# End time: 19:37:29 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of SIM_MY_ADDER.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:29 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/SIM_SEMI_Mem_IF_CasHMC.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity SIM_SEMI_Mem_IF_CasHMC
+# -- Compiling architecture Behavioral of SIM_SEMI_Mem_IF_CasHMC
+# End time: 19:37:29 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of SIM_SEMI_Mem_IF_CasHMC.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:29 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/SIM_SYSTEM.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# ** Error: (vcom-11) Could not find work.mem_maps.
+# ** Error (suppressible): E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/SIM_SYSTEM.vhd(5): (vcom-1195) Cannot find expanded name "work.MEM_MAPS".
+# ** Error: E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/SIM_SYSTEM.vhd(5): Unknown expanded name.
+# ** Note: E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/SIM_SYSTEM.vhd(8): VHDL Compiler exiting
+# End time: 19:37:29 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 3, Warnings: 0
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:29 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/SIM_TEMP.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity SIM_TEMP
+# -- Compiling architecture Behavioral of SIM_TEMP
+# End time: 19:37:30 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of SIM_TEMP.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:30 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/Semi_serializer.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Semi_serializer
+# -- Compiling architecture Behavioral of Semi_serializer
+# End time: 19:37:30 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Semi_serializer.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:30 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/Semi_serializer_CasHMC.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling entity Semi_serializer_CasHMC
+# -- Compiling architecture Behavioral of Semi_serializer_CasHMC
+# End time: 19:37:30 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Semi_serializer_CasHMC.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:30 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/packages/MEM_MAPS.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling package MEM_MAPS
+# -- Compiling package body MEM_MAPS
+# -- Loading package MEM_MAPS
+# End time: 19:37:30 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of MEM_MAPS.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:30 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/packages/Port_Adapter_Pack.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Compiling package Port_Adapter_Pack
+# -- Compiling package body Port_Adapter_Pack
+# -- Loading package Port_Adapter_Pack
+# End time: 19:37:30 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of Port_Adapter_Pack.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:30 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/Scheduler.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Loading package MEM_MAPS
+# -- Compiling entity Scheduler
+# -- Compiling architecture Behavioral of Scheduler
+# End time: 19:37:31 on Dec 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Compile of Scheduler.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:31 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/system/scheduler/peripheral/planar_CSR_Box.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Loading package MEM_MAPS
+# -- Compiling entity Planar_CSR_Box
+# -- Compiling architecture Behavioral of Planar_CSR_Box
+# End time: 19:37:31 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of planar_CSR_Box.vhd was successful.
+# Model Technology ModelSim SE-64 vcom 2020.4 Compiler 2020.10 Oct 13 2020
+# Start time: 19:37:31 on Dec 14,2026
+# vcom -work work -2002 -explicit -vopt E:/Uni/prj/CNN-Accelerator/rtl/hdl/sim/SIM_SYSTEM.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package MATH_REAL
+# -- Loading package MY_Pack_v2
+# -- Loading package MEM_MAPS
+# -- Compiling entity SIM_SYSTEM
+# -- Compiling architecture Behavioral of SIM_SYSTEM
+# End time: 19:37:31 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Compile of SIM_SYSTEM.vhd was successful.
+# All compile dependencies have been resolved. quit -f
+make[1]: Leaving directory '/mnt/e/Uni/prj/CNN-Accelerator/rtl'
