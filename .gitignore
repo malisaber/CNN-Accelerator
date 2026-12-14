@@ -2,4 +2,4 @@
 *.ini
 *.do
 *.log
-
+tmp/*
