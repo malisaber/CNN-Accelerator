@@ -16,7 +16,7 @@ module CasHMC_Clocking (input	logic clk);
 		HMC_Update();
 		HMC_Update();
 		HMC_Update();
-		HMC_Update();
+		HMC_Update(); 
 		HMC_Update();
 	end 
 
