@@ -3,3 +3,4 @@
 *.do
 *.log
 tmp/*
+dc_rep/
