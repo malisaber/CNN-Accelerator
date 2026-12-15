@@ -1,8 +1,0 @@
-+ riscv32-unknown-elf-gcc -mabi=ilp32 -O2 -march=rv32im_zicsr_zifencei -Wa,-march=rv32im_zicsr_zifencei -Wextra -Wall -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -fdata-sections -ffunction-sections -fdiagnostics-color=always -Isoftware/include -T materials/boot/biriscv/link.riscv.ld -Wl,-L,materials/boot/biriscv/ -nostartfiles -Wl,--gc-sections -lm software/src/Accelerator.cpp software/src/Data.cpp software/src/MiniString.cpp software/src/Utilities.cpp software/src/common.cpp software/src/hal_serial.cpp software/src/main.cpp materials/boot/biriscv/crt0.boot_M.S -o build/main.elf
-[01m[Ksoftware/src/Accelerator.cpp:[m[K In function '[01m[Kvoid[01;32m[K PE_CONT_Configure_Update_Start[m[K(unsigned int, unsigned int, unsigned int)[m[K':
-[01m[Ksoftware/src/Accelerator.cpp:1166:49:[m[K [01;35m[Kwarning: [m[Kresult of '[01m[K(65535 << 20)[m[K' requires 37 bits to represent, but '[01m[Kint[m[K' only has 32 bits [[01;35m[K-Wshift-overflow=[m[K]
- 1166 |                                         (0xFFFF << C_AUTOMATIC_STA_CNTR_pos));
-[01m[Ksoftware/src/main.cpp:[m[K In function '[01m[Kvoid[01;32m[K DMA_CallBack[m[K(unsigned int)[m[K':
-[01m[Ksoftware/src/main.cpp:383:9:[m[K [01;35m[Kwarning: [m[Kvalue computed is not used [[01;35m[K-Wunused-value[m[K]
-  383 |         [01;35m[K*control++[m[K;
-      |         [01;35m[K^~~~~~~~~~[m[K

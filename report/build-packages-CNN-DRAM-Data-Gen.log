@@ -1,3 +1,0 @@
-+ make -C packages/CNN-DRAM-Data-Gen all
-make[1]: Entering directory '/mnt/e/Uni/prj/CNN-Accelerator/packages/CNN-DRAM-Data-Gen'
-make[1]: Leaving directory '/mnt/e/Uni/prj/CNN-Accelerator/packages/CNN-DRAM-Data-Gen'

@@ -6,11 +6,12 @@
 make 
 
 make firmware \
+	MINIMAL=1 \
 	VERBOSE=3 \
 	REPORTS=40 \
-	         NETWORK=materials/networks/network_7.json \
-	 DRAM_INPUTS=materials/dataset/inps/network_7_random_inp/  \
-	DRAM_WEIGHTS=materials/dataset/wgts/network_7_random_wgt/ \
+	         NETWORK=materials/networks/network_3.json \
+	 DRAM_INPUTS=materials/dataset/inps/network_3_random_inp/  \
+	DRAM_WEIGHTS=materials/dataset/wgts/network_3_random_wgt/ \
 	CORE=biriscv
 
 make rtl-project

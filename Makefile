@@ -44,6 +44,7 @@ REPORT_DIR := report
 # VERBOSE=1 reaches them too -- see rtl/Makefile, which uses it to
 # drop vsim's -quiet flag.
 VERBOSE  ?= 0
+MINIMAL  ?= 0
 REPORTS  ?= 0
 JOBS     ?= 8
 
@@ -330,13 +331,21 @@ check-run-tools:
 #			python3 packages/CNN-DRAM-Data-Gen/WDG.py "$$f" "$(DDG_DIR)/WD/$${name}.bin" || exit 1; \
 #			i=$$((i+1)); \
 #		done)
+
+
+ifeq ($(MINIMAL),1)
+MINIMAL_FLAG := -m
+else
+MINIMAL_FLAG :=
+endif
+
 firmware: check-run-vars check-run-tools packages
 	rm -r -f $(DDG_DIR) 
-	rm -r -f $(DRAM_DIR)
 	rm -r -f $(SOFTWARE_DIR)
 	rm -r -f $(BUILD_DIR)
 	rm -r -f $(MEM_INIT_DIR)
 	rm -r -f $(DUMP_DIR)
+	rm -r -f $(DRAM_DIR)
 
 	@mkdir -p $(DDG_DIR)/ID $(DDG_DIR)/WD $(SOFTWARE_DIR) $(DRAM_DIR) $(BUILD_DIR) $(MEM_INIT_DIR) $(DUMP_DIR)
 	
@@ -358,10 +367,12 @@ firmware: check-run-vars check-run-tools packages
 		' sh {} \
 	)
 
+
 	@echo ">>> [2/6] CNN-Compiler ($(NETWORK) -> $(SOFTWARE_DIR)/, dump in $(DUMP_DIR)/)"
 	$(call LOG,02-cnn-compiler,\
 		packages/CNN-Compiler/build/CNN-Compiler \
 			-a \
+			$(MINIMAL_FLAG) \
 			-p $(REPORTS) \
 			-v $(VERBOSE) \
 			-n "$(NETWORK)" \

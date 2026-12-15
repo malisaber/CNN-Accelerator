@@ -1,119 +1,0 @@
-++ find DDGS/ID -type f -name '*.bin'
-++ sort -V
-++ sed 's/^/-i /'
-++ find DDGS/WD -type f -name '*.bin'
-++ sort -V
-++ sed 's/^/-w /'
-+ packages/CNN-Compiler/build/CNN-Compiler -a -p 40 -v 3 -n materials/networks/network_7.json -l materials/hal -d packages/CNN-Compiler/dump -o software -r dram-data -i DDGS/ID/Input_rand.bin -w DDGS/WD/Weight_1.bin -w DDGS/WD/Weight_2.bin
-[1/7] Compiling the Network ... 
-[1/7]		L0: Input Layer;
-[1/7]		L1: Convolution Layer;	Number of Needed Block for (Inp, Wgt, PSum, Out) : 	(16384, 2304, 262144, 16384)
-[1/7]		L2: Max Pooling Layer;
-[1/7]		L3: Convolution Layer;	Number of Needed Block for (Inp, Wgt, PSum, Out) : 	(4096, 2304, 65536, 4096)
-[1/7]		L4: Output Layer;
-[1/7] Network Compilation Was Suucessfull
-[2/7] Running Scheduling Engine ...
-[2/7] Total Node: 418827
-[2/7]		Building Level #0		Node of this Level:      1		Progress: 0%
-[2/7]		Building Level #1		Node of this Level:  20996		Progress: 5%
-[2/7]		Building Level #2		Node of this Level:  20996		Progress: 10%
-[2/7]		Building Level #3		Node of this Level: 262144		Progress: 72%
-[2/7]		Building Level #4		Node of this Level:  16384		Progress: 76%
-[2/7]		Building Level #5		Node of this Level:  16384		Progress: 80%
-[2/7]		Building Level #6		Node of this Level:   4096		Progress: 81%
-[2/7]		Building Level #7		Node of this Level:   4096		Progress: 82%
-[2/7]		Building Level #8		Node of this Level:  65536		Progress: 98%
-[2/7]		Building Level #9		Node of this Level:   4096		Progress: 99%
-[2/7]		Building Level #10		Node of this Level:   4096		Progress: 99%
-[2/7]		Building Level #11		Node of this Level:      1		Progress: 100%
-[2/7]		Compiling ...
-[2/7]		Compilation Complete.
-[2/7] Scheduling Engine Done!
-[2/7] Nodes that did not scheduled: 0
-[3/7] Running Thread Building Engine ...
-[3/7]		Building Execution Threads:	LeveL#0
-[3/7]		Building Execution Threads:	LeveL#1
-[3/7]		Building Execution Threads:	LeveL#2
-[3/7]		Building Execution Threads:	LeveL#3
-[3/7]		Building Execution Threads:	LeveL#4
-[3/7]		Building Execution Threads:	LeveL#5
-[3/7]		Building Execution Threads:	LeveL#6
-[3/7]		Building Execution Threads:	LeveL#7
-[3/7]		Building Execution Threads:	LeveL#8
-[3/7]		Building Execution Threads:	LeveL#9
-[3/7]		Building Execution Threads:	LeveL#10
-[3/7]		Building Execution Threads:	LeveL#11
-[3/7]		Building Execution Threads:	Done!
-[3/7]		Building Periphral Threads:	LeveL#0
-[3/7]		Building Periphral Threads:	LeveL#1
-[3/7]		Building Periphral Threads:	LeveL#2
-[3/7]		Building Periphral Threads:	LeveL#3
-[3/7]		Building Periphral Threads:	LeveL#4
-[3/7]		Building Periphral Threads:	LeveL#5
-[3/7]		Building Periphral Threads:	LeveL#6
-[3/7]		Building Periphral Threads:	LeveL#7
-[3/7]		Building Periphral Threads:	LeveL#8
-[3/7]		Building Periphral Threads:	LeveL#9
-[3/7]		Building Periphral Threads:	LeveL#10
-[3/7]		Building Periphral Threads:	LeveL#11
-[3/7]		Building Periphral Threads:	Done!
-[3/7] Thread Building Engine Done!
-[3/7] Result of Thread Building Engine: Suucessfull
-[3/7] Running Thread Optimization Engine ...
-[3/7] Thread Optimization Engine Done!
-[4/7] Running Mapping Engine ...
-[4/7]		Mapping Level #   0
-[4/7]		Mapping Level #   1
-[4/7]		Mapping Level #   2
-[4/7]		Mapping Level #   3
-[4/7]		Mapping Level #   4
-[4/7]		Mapping Level #   5
-[4/7]		Mapping Level #   6
-[4/7]		Mapping Level #   7
-[4/7]		Mapping Level #   8
-[4/7]		Mapping Level #   9
-[4/7]		Mapping Level #  10
-[4/7]		Mapping Level #  11
-[4/7] Mapping Engine Done!
-[4/7] Nodes that did not Mapped: 0
-[4/7] Calculating Timing ...
-[4/7] Timing Calculation Done!
-[4/7] Last Time: 3
-[5/7] Running Allocation Engine ...
-[5/7]		Mapping Input Data Blocks ...
-[5/7]		Mapping Weight Blocks ...
-[5/7]		Mapping Output Data Blocks ...
-[5/7]		Mapping Partial Result Blocks ...
-[5/7]		Constructing Data Block Usage Matrix for: 
-[5/7] Number of Input  Data Block Needed:    16386		Starting At:        1
-[5/7] Number of Weight Data Block Needed:     4608		Starting At:    16904
-[5/7] Number of Output Data Block Needed:     4096		Starting At:    17200
-[5/7] Number of P-Sums Data Block Needed:    20482		Starting At:    17464
-[5/7] 							  Ending At:    19264
-[5/7] Allocation Engine Done!
-[6/7] Running Code Generator Engine ...
-[6/7]		Coppying Header and Source files
-[6/7]		Generating Main.cpp Source file:
-[6/7]		Generating platform Convolutional Layer execution functions ...
-[6/7]		Generating platform Max Pooling   Layer execution functions ...
-[6/7]		Generating Data.h Header file:
-[6/7] Code Generator Engine Done!
-[7/7] Running Data Re-arrengement Engine ...
-[7/7]		Total number of generatable files are: 279040
-[7/7]		[                                                  ]   1%[7/7]		[=                                                 ]   2%[7/7]		[=                                                 ]   3%[7/7]		[==                                                ]   4%[7/7]		[==                                                ]   5%[7/7]		[===                                               ]   6%[7/7]		[===                                               ]   7%[7/7]		[====                                              ]   8%[7/7]		[====                                              ]   9%[7/7]		[=====                                             ]  10%[7/7]		[=====                                             ]  11%[7/7]		[======                                            ]  12%[7/7]		[======                                            ]  13%[7/7]		[=======                                           ]  14%[7/7]		[=======                                           ]  15%[7/7]		[========                                          ]  16%[7/7]		[========                                          ]  17%[7/7]		[=========                                         ]  18%[7/7]		[=========                                         ]  19%[7/7]		[==========                                        ]  20%[7/7]		[==========                                        ]  21%[7/7]		[===========                                       ]  22%[7/7]		[===========                                       ]  23%[7/7]		[============                                      ]  24%[7/7]		[============                                      ]  25%[7/7]		[=============                                     ]  26%[7/7]		[=============                                     ]  27%[7/7]		[==============                                    ]  28%[7/7]		[==============                                    ]  29%[7/7]		[===============                                   ]  30%[7/7]		[===============                                   ]  31%[7/7]		[================                                  ]  32%[7/7]		[================                                  ]  33%[7/7]		[=================                                 ]  34%[7/7]		[=================                                 ]  35%[7/7]		[==================                                ]  36%[7/7]		[==================                                ]  37%[7/7]		[===================                               ]  38%[7/7]		[===================                               ]  39%[7/7]		[====================                              ]  40%[7/7]		[====================                              ]  41%[7/7]		[=====================                             ]  42%[7/7]		[=====================                             ]  43%[7/7]		[======================                            ]  44%[7/7]		[======================                            ]  45%[7/7]		[=======================                           ]  46%[7/7]		[=======================                           ]  47%[7/7]		[========================                          ]  48%[7/7]		[========================                          ]  49%[7/7]		[=========================                         ]  50%[7/7]		[=========================                         ]  51%[7/7]		[==========================                        ]  52%[7/7]		[==========================                        ]  53%[7/7]		[===========================                       ]  54%[7/7]		[===========================                       ]  55%[7/7]		[============================                      ]  56%[7/7]		[============================                      ]  57%[7/7]		[=============================                     ]  58%[7/7]		[=============================                     ]  59%[7/7]		[==============================                    ]  60%[7/7]		[==============================                    ]  61%[7/7]		[===============================                   ]  62%[7/7]		[===============================                   ]  63%[7/7]		[================================                  ]  64%[7/7]		[================================                  ]  65%[7/7]		[=================================                 ]  66%[7/7]		[=================================                 ]  67%[7/7]		[==================================                ]  68%[7/7]		[==================================                ]  69%[7/7]		[===================================               ]  70%[7/7]		[===================================               ]  71%[7/7]		[====================================              ]  72%[7/7]		[====================================              ]  73%[7/7]		[=====================================             ]  74%[7/7]		[=====================================             ]  75%[7/7]		[======================================            ]  76%[7/7]		[======================================            ]  77%[7/7]		[=======================================           ]  78%[7/7]		[=======================================           ]  79%[7/7]		[========================================          ]  80%[7/7]		[========================================          ]  81%[7/7]		[=========================================         ]  82%[7/7]		[=========================================         ]  83%[7/7]		[==========================================        ]  84%[7/7]		[==========================================        ]  85%[7/7]		[===========================================       ]  86%[7/7]		[===========================================       ]  87%[7/7]		[============================================      ]  88%[7/7]		[============================================      ]  89%[7/7]		[=============================================     ]  90%[7/7]		[=============================================     ]  91%[7/7]		[==============================================    ]  92%[7/7]		[==============================================    ]  93%[7/7]		[===============================================   ]  94%[7/7]		[===============================================   ]  95%[7/7]		[================================================  ]  96%[7/7]		[================================================  ]  97%[7/7]		[================================================= ]  98%[7/7]		[================================================= ]  99%[7/7]		[==================================================] 100%[7/7]		[==================================================] 100%
-[7/7] Running Data Re-arrengement Engine Done!
-
-
-Compilation is Done!
-Size of Data_Log_Eng: 676869
-Size of Dpnd_Log_Eng: 676871
-Size of Data_Gen_Eng: 279040
-		Inputs:     262144
-		Weights:      4608
-		Zeros:       12288
-Generating report files:
-Generatable Data files    information report file:
-Threads (OPT)             information report file:
-
-Files are Generated
-Ellapsed Time = 1575[s]
