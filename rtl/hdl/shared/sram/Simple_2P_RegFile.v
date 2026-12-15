@@ -22,14 +22,11 @@ module Simple_2P_RegFile
 	
 	always @(posedge clk)
 	begin
-		if(MEM_1_wen)
-			mem[MEM_1_Add] <= MEM_1_Din;
-	end
-	
-	always @(posedge clk)
-	begin
+		// Port 2 has priority if both ports write the same address.
 		if(MEM_2_wen)
 			mem[MEM_2_Add] <= MEM_2_Din;
+		if(MEM_1_wen && !(MEM_2_wen && MEM_1_Add == MEM_2_Add))
+			mem[MEM_1_Add] <= MEM_1_Din;
 	end
 	
 	always @(*)	MEM_1_Dout = mem[MEM_1_Add];

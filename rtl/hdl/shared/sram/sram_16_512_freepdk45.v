@@ -72,12 +72,14 @@ module sram_16_512_freepdk45(
   end
 
 
-  // Memory Write Block Port 0
-  // Write Operation : When web0 = 0, csb0 = 0
-  always @ (negedge clk0)
+  // Single process owns memory writes from both ports. If simultaneous
+  // writes target the same word, port 1 takes priority.
+  always @ (negedge clk0 or negedge clk1)
   begin : MEM_WRITE0
-    if ( !csb0_reg && !web0_reg ) begin
-        mem[addr0_reg][15:0] = din0_reg[15:0];
+    if (!csb1_reg && !web1_reg) begin
+        mem[addr1_reg][DATA_WIDTH-1:0] = din1_reg[DATA_WIDTH-1:0];
+    end else if (!csb0_reg && !web0_reg) begin
+        mem[addr0_reg][DATA_WIDTH-1:0] = din0_reg[DATA_WIDTH-1:0];
     end
   end
 
@@ -87,15 +89,6 @@ module sram_16_512_freepdk45(
   begin : MEM_READ0
     if (!csb0_reg && web0_reg)
        dout0 <= #(DELAY) mem[addr0_reg];
-  end
-
-  // Memory Write Block Port 1
-  // Write Operation : When web1 = 0, csb1 = 0
-  always @ (negedge clk1)
-  begin : MEM_WRITE1
-    if ( !csb1_reg && !web1_reg ) begin
-        mem[addr1_reg][15:0] = din1_reg[15:0];
-    end
   end
 
   // Memory Read Block Port 1
