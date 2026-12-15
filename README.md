@@ -12,7 +12,8 @@ make firmware \
 	         NETWORK=materials/networks/network_7.json \
 	 DRAM_INPUTS=materials/dataset/inps/network_7_random_inp/  \
 	DRAM_WEIGHTS=materials/dataset/wgts/network_7_random_wgt/ \
-	CORE=biriscv
+	CORE=biriscv \
+	UART=both
 
 make rtl-project
 

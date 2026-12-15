@@ -30,6 +30,7 @@
 #       HAL_DIR=materials/hal \
 #       BOOT_DIR=materials/boot \
 #       CORE=aftab            # or: CORE=biriscv
+#       UART=hw               # or: UART=sw or UART=both
 #
 # See the "run" target below for exactly what each step does.
 
@@ -283,6 +284,7 @@ DRAM_WEIGHTS ?=
 HAL_DIR      ?= materials/hal
 BOOT_DIR     ?= materials/boot
 CORE         ?= biriscv
+UART         ?= hw
 comma        := ,
 
 DDG_DIR       := DDGS
@@ -305,6 +307,7 @@ check-run-vars:
 	@test -n "$(DRAM_INPUTS)"  || { echo 'Set DRAM_INPUTS="<input_1.npy> [input_2.npy ...]"' >&2; exit 1; }
 	@test -n "$(DRAM_WEIGHTS)" || { echo 'Set DRAM_WEIGHTS="<weight_1.npy> [weight_2.npy ...]"' >&2; exit 1; }
 	@case "$(CORE)" in aftab|biriscv) : ;; *) echo "CORE must be 'aftab' or 'biriscv' (got '$(CORE)')" >&2; exit 1 ;; esac
+	@case "$(UART)" in hw|sw|both) : ;; *) echo "UART must be 'hw', 'sw', or 'both' (got '$(UART)')" >&2; exit 1 ;; esac
 	@test -d "$(HAL_DIR)"          || { echo "HAL_DIR '$(HAL_DIR)' not found" >&2; exit 1; }
 	@test -d "$(BOOT_DIR)/$(CORE)" || { echo "BOOT_DIR '$(BOOT_DIR)/$(CORE)' not found" >&2; exit 1; }
 
@@ -424,6 +427,18 @@ firmware: check-run-vars check-run-tools packages
 			"s/(CONSTANT[[:space:]]+P_uProcessor_in_use[[:space:]]*:[[:space:]]*P_uProcessor_type[[:space:]]*:=[[:space:]]*)P_USE_[A-Z]+;/\1$${NEWVAL};/" \
 			rtl/hdl/packages/MY_Pack_v2.vhd; \
 		grep -n "P_uProcessor_in_use" rtl/hdl/packages/MY_Pack_v2.vhd)
+
+	@echo ">>> [5/6] Selecting UART=$(UART) in rtl/hdl/packages/MY_Pack_v2.vhd"
+	$(call LOG,05-uart-select,\
+		case "$(UART)" in \
+			hw)   NEWVAL=P_HW ;; \
+			sw)   NEWVAL=P_SW ;; \
+			both) NEWVAL=P_BOTH ;; \
+		esac; \
+		sed -i.bak -E \
+			"s/(CONSTANT[[:space:]]+P_TRX_in_use[[:space:]]*:[[:space:]]*P_TRX_type[[:space:]]*:=[[:space:]]*)P_(HW|SW|BOTH);/\\1$${NEWVAL};/" \
+			rtl/hdl/packages/MY_Pack_v2.vhd; \
+		grep -n "P_TRX_in_use" rtl/hdl/packages/MY_Pack_v2.vhd)
 	
 	@echo ">>> [6/6] Generatign dynamic libraries for HMC simulation"
 	$(call LOG,06-library-generation,\
@@ -440,7 +455,7 @@ compile-again:
 
 	@mkdir -p $(BUILD_DIR) $(MEM_INIT_DIR)
 
-	@echo ">>> [3/5] Cross-compiling $(SOFTWARE_DIR)/ for CORE=$(CORE) ($(CROSS)-gcc -> $(BUILD_DIR)/)"
+	@echo ">>> [1/2] Cross-compiling $(SOFTWARE_DIR)/ for CORE=$(CORE) ($(CROSS)-gcc -> $(BUILD_DIR)/)"
 	$(call LOG,03-riscv-compile,\
 		$(CROSS)-gcc \
 			-mabi=ilp32 \
@@ -466,7 +481,7 @@ compile-again:
 	$(call LOG,03-riscv-compile-text, $(CROSS)-objdump -s -l --inlines $(BUILD_DIR)/main.elf > $(BUILD_DIR)/text.txt)
 	$(call LOG,03-riscv-compile-text, $(CROSS)-objdump -d -l --inlines $(BUILD_DIR)/main.elf > $(BUILD_DIR)/code.txt)
 	
-	@echo ">>> [4/5] Text-Converter ($(BUILD_DIR)/text.txt -> $(MEM_INIT_DIR)/)"
+	@echo ">>> [2/2] Text-Converter ($(BUILD_DIR)/text.txt -> $(MEM_INIT_DIR)/)"
 	$(call LOG,04-text-converter,\
 		packages/CNN-Text-Converter/build/Text-Converter \
 			-i $(BUILD_DIR)/text.txt \

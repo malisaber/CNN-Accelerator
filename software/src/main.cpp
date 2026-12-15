@@ -329,7 +329,7 @@ void intr_DMA		(unsigned int intr_addr)
 {
 	// Nothing yet
 	unsigned int which = intr_addr & 0xF;
-	uart.fprint(I-D%u.\n", which);
+	uart.fprint("I-D%u.\n", which);
 	DMA_CallBack(DMA_ZDBT_info[which]);
 }
 
