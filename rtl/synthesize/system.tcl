@@ -168,7 +168,7 @@ if {![file exists $saif_file]} {
 }
 file mkdir [file join $run_dir work] [file join $run_dir syn] [file join $run_dir report]
 if {$fast_synthesis} {
-	compile -map_effort low -area_effort low
+	compile -map_effort high -area_effort high
 } else {
 	compile_ultra
 }
