@@ -13,7 +13,7 @@ package MY_Pack_v2	IS
 	
 
 	TYPE		P_TRX_type						IS	(P_HW, P_SW, P_BOTH);
-	CONSTANT	P_TRX_in_use					:	P_TRX_type			:=	P_SW;
+	CONSTANT	P_TRX_in_use					:	P_TRX_type			:=	P_HW;
 	
 
 	TYPE		P_SEMI_MEM_IF_type				IS	(P_SEMI_MEM_IF_USE_Raw, P_SEMI_MEM_IF_USE_CasHMC);
