@@ -9,6 +9,7 @@ set run_dir [file normalize [pwd]]
 set synth_dir [file dirname [file normalize [info script]]]
 set project_root [file normalize [file join $synth_dir .. ..]]
 set rtl_root [file join $project_root rtl hdl]
+source [file join $synth_dir dc.setup]
 proc collect_rtl_dirs {directory} {
     set result [list $directory]
     foreach child [glob -nocomplain -types d -directory $directory *] {
@@ -16,7 +17,7 @@ proc collect_rtl_dirs {directory} {
     }
     return $result
 }
-set search_path [concat [collect_rtl_dirs $rtl_root] [list $project_root $run_dir]]
+set search_path [concat hdl/packages/MY_Pack_v2.vhd [collect_rtl_dirs $rtl_root] [list $project_root $run_dir] $search_path]
 if {[info exists ::env(CNN_RTL_DIR)]} {
     set search_path [linsert $search_path 0 [file normalize $::env(CNN_RTL_DIR)]]
 }
@@ -31,10 +32,11 @@ if {[info exists ::env(CNN_SAIF_INSTANCE)]} {
     set saif_instance $::env(CNN_SAIF_INSTANCE)
 }
 set my_files_VHDL [concat [glob -nocomplain -directory [file join $rtl_root packages] *.vhd] [glob -nocomplain -directory [file join $rtl_root shared] *.vhd] [glob -nocomplain -directory [file join $rtl_root shared fifo] *.vhd] [glob -nocomplain -directory [file join $rtl_root shared sram] *.vhd] [glob -nocomplain -directory [file join $rtl_root system] *.vhd] [glob -nocomplain -directory [file join $rtl_root system scheduler] *.vhd] [glob -nocomplain -directory [file join $rtl_root system scheduler aftab] *.vhd] [glob -nocomplain -directory [file join $rtl_root system scheduler peripheral] *.vhd] [glob -nocomplain -directory [file join $rtl_root system scheduler biriscv] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator mem-hierarch] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane ua] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane sa] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane pe-sys] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane pe-sys data-provider] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator mpdr] *.vhd] [glob -nocomplain -directory [file join $rtl_root sim] *.vhd]]
+set my_files_VHDL [concat $my_files_VHDL [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane pe-sys pe-arraay] *.vhd]]
 set my_files_VERI [concat [glob -nocomplain -directory [file join $rtl_root shared] *.v] [glob -nocomplain -directory [file join $rtl_root shared sram] *.v] [glob -nocomplain -directory [file join $rtl_root system] *.v] [glob -nocomplain -directory [file join $rtl_root system scheduler biriscv] *.v] [glob -nocomplain -directory [file join $rtl_root sim] *.v]]
 file mkdir [file join $run_dir work] [file join $run_dir syn] [file join $run_dir report]
 define_design_lib work -path [file join $run_dir work]
-set virtual 1													;# 1 if virtual clock, 0 if real clock
+set virtual 0													;# 1 if virtual clock, 0 if real clock
 
 
 
@@ -58,34 +60,32 @@ set topname "SYSTEM"
 
 
 
-set target_library sc7_ch018ull_base_rvt_tt_typ_max_1p80v_25c
 if {[info exists ::env(CNN_TARGET_LIBRARY)]} {
 	set target_library [file normalize $::env(CNN_TARGET_LIBRARY)]
+	set link_library [list * $target_library]
 }
-#set link_library				/home/design/Desktop/DC_LIB/Nandgate45.db
-set link_library		[list /home/design/Desktop/DC_LIB/sram_16_16_freepdk45_TT_1p0V_25C.db	/home/design/Desktop/DC_LIB/sram_16_256_freepdk45_TT_1p0V_25C.db		/home/design/Desktop/DC_LIB/sram_16_1024_freepdk45_TT_1p0V_25C.db		/home/design/Desktop/DC_LIB/sram_16_4096_freepdk45_TT_1p0V_25C.db		/home/design/Desktop/DC_LIB/sram_32_16_freepdk45_TT_1p0V_25C.db]
 
 
 
-set link_library [list * $target_library [file join /home/design/Desktop/DC_LIB sram_16_16_freepdk45_TT_1p0V_25C.db] [file join /home/design/Desktop/DC_LIB sram_16_256_freepdk45_TT_1p0V_25C.db] [file join /home/design/Desktop/DC_LIB sram_16_1024_freepdk45_TT_1p0V_25C.db] [file join /home/design/Desktop/DC_LIB sram_16_4096_freepdk45_TT_1p0V_25C.db] [file join /home/design/Desktop/DC_LIB sram_32_16_freepdk45_TT_1p0V_25C.db]]
 analyze -format vhd		-lib work $my_files_VHDL
 analyze -format verilog	-lib work $my_files_VERI
-elaborate $topname -lib work -update
+elaborate $topname -lib work
 
 
 
 
 		if { $virtual == 0 } {											;# Setup clock
-    create_clock -period $Log_clk_Per_ns $Log_clk				;# Setup clock
+    create_clock -period $Log_clk_Per_ns [get_ports $Log_clk]	;# Setup clock on the design input
 } else {														;# Setup clock
     create_clock -period $Log_clk_Per_ns -name $Log_clk			;# Setup clock
 }
-set_clock_latency $Log_clk_Latency_ns $Log_clk					;# Setup clock latency
-set_output_delay $Log_clk_OutDelay_ns -clock $Log_clk [all_outputs]
+set_clock_latency $Log_clk_Latency_ns [get_clocks $Log_clk]	;# Setup clock latency
+set_output_delay $Log_clk_OutDelay_ns -clock [get_clocks $Log_clk] [all_outputs]
 if { $virtual == 0 } {											;# Set delays on all inputs & outputs with respect to the clock (in ns)
-    set_input_delay $Log_clk_InDelay_ns -clock $Log_clk [all_inputs] 
+    set data_inputs [remove_from_collection [all_inputs] [get_ports $Log_clk]]
+    set_input_delay $Log_clk_InDelay_ns -clock [get_clocks $Log_clk] $data_inputs
 } else {
-    set_input_delay $Log_clk_InDelay_ns -clock $Log_clk [remove_from_collection [all_inputs] $Log_clk]
+    set_input_delay $Log_clk_InDelay_ns -clock [get_clocks $Log_clk] [all_inputs]
 }
 
 
@@ -168,7 +168,7 @@ if {![file exists $saif_file]} {
 }
 file mkdir [file join $run_dir work] [file join $run_dir syn] [file join $run_dir report]
 if {$fast_synthesis} {
-	compile -map_effort high -area_effort high
+	compile -map_effort medium -area_effort medium
 } else {
 	compile_ultra
 }
@@ -177,6 +177,9 @@ read_saif -input $saif_file -instance_name $saif_instance -auto_map_names -verbo
 report_saif > [file join $run_dir report Sys.saif.report]
 
 
+error_info
+link
+check_design
 
 
 write -hierarchy -output  [file join $run_dir syn Sys.ddc]
@@ -198,5 +201,7 @@ report_power -hierarchy -levels 2 				> $REPORT_POWER_L2
 report_power -hierarchy -levels 3 				> $REPORT_POWER_L3
 report_power -hierarchy -levels 4 				> $REPORT_POWER_L4
 report_constraint 								> $REPORT_CONSTRAINT
+
+
 
 exit

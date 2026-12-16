@@ -2,7 +2,6 @@ library IEEE;
 USE IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.NUMERIC_STD.ALL;
 USE work.my_pack_v2.ALL;
-USE IEEE.math_real.ALL;
 
 entity SYSTEM is 
 	GENERIC(

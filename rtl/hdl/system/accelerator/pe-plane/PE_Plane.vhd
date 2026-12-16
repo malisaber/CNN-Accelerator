@@ -1,6 +1,5 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
-USE IEEE.math_real.ALL;
 USE work.my_pack_v2.ALL;
 
 
@@ -512,7 +511,7 @@ begin
 			WHEN	X"D"				=>	row	:=	4;		col	:=	2;
 			WHEN	X"E"				=>	row	:=	4;		col	:=	3;
 			WHEN	X"F"				=>	row	:=	4;		col	:=	4;
-			WHEN	OTHERS				=>	row	:=	1;		col	:=	1;
+			--WHEN	OTHERS				=>	row	:=	1;		col	:=	1;
 		END CASE;
 		IF	INI_SA_UAbar	=	'0'	THEN
 			SIG_UAI_Base_Wen	(row,col)	<=	INI_Base_Wen;

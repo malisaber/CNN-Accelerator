@@ -85,8 +85,8 @@ begin
 				--mem(Eadd)				<=	MAIN_PORT_Data_in(31	DOWNTO	30)	&	MAIN_PORT_Data_in(15);
 				IF Eadd = 0 THEN
 					mem					<=	MAIN_PORT_Data_in(31) & MAIN_PORT_Data_in(3	DOWNTO	0);
-				ELSIF Eadd = 1 THEN
-					ASSERT FALSE REPORT "Simulation finished!" SEVERITY FAILURE;
+				--ELSIF Eadd = 1 THEN
+				--	ASSERT FALSE REPORT "Simulation finished!" SEVERITY FAILURE;
 				END IF;
 			END IF;
 		END IF;

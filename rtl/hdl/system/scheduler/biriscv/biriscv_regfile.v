@@ -67,12 +67,12 @@ generate
 if (SUPPORT_REGFILE_XILINX && SUPPORT_DUAL_ISSUE)
 begin: REGFILE_XILINX
 	
-	//	Added by me
-	initial
-	begin
-	$error("This version is not compatible with Xilinx implementation, Please use the original version insted");
-	end
-	//	End of addition
+	////	Added by me
+	//initial
+	//begin
+	//$error("This version is not compatible with Xilinx implementation, Please use the original version insted");
+	//end
+	////	End of addition
 	
     wire [31:0] ra0_value_w[1:0];
     wire [31:0] rb0_value_w[1:0];
@@ -177,12 +177,12 @@ end
 else if (SUPPORT_REGFILE_XILINX && !SUPPORT_DUAL_ISSUE)
 begin: REGFILE_XILINX_SINGLE
 	
-	//	Added by me
-	initial
-	begin
-	$error("This version is not compatible with Xilinx implementation, Please use the original version insted");
-	end
-	//	End of addition
+	////	Added by me
+	//initial
+	//begin
+	//$error("This version is not compatible with Xilinx implementation, Please use the original version insted");
+	//end
+	////	End of addition
 	
     biriscv_xilinx_2r1w
     u_reg

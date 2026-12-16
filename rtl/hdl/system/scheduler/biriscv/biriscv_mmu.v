@@ -117,7 +117,7 @@ localparam  STATE_UPDATE       = 3;
 //-----------------------------------------------------------------
 generate
 if (SUPPORT_MMU)
-begin
+begin : SUPPORT_MMU_gen
 
     //-----------------------------------------------------------------
     // Registers

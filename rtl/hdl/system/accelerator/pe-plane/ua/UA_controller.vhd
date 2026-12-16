@@ -71,7 +71,7 @@ architecture Behavioral of UA_controller is
 	--	"auto, compact, gray, johnson, one-hot, sequential, speed1, user" 
 	------------------------------------------------------------------------
 	--SIGNAL	p_reset		:	std_logic; 
-	SIGNAL	p_edge		:	std_logic	:=	'1';
+	--SIGNAL	p_edge		:	std_logic	:=	'1';
 	------------------------------------------------------------------------
 	SIGNAL	UM_A_clct	:	std_logic;
 	SIGNAL	UW_A_clct	:	std_logic;
@@ -99,7 +99,7 @@ begin
 	UM_B_Full			<=	MB_status(0)	AND		MB_status(1)	AND		MB_status(2)	AND		MB_status(3);
 	------------------------------------------------------------------------
 	PROCESS (	P_S,		Update_IFM,		Update_WFM,		UM_A_clct,		UW_A_clct,		
-				p_edge,		MB_status,		LL_ack,			Phys_val,		LL_data_rdy,
+							MB_status,		LL_ack,			Phys_val,		LL_data_rdy,
 				colm_eq,	kern_eq,		phys_eq,		chan_eq,		MB_st,			
 				UM_B_Full,	CNT_UPA_PAUSE)
 	BEGIN

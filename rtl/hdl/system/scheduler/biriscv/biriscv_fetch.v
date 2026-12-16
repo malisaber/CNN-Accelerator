@@ -90,7 +90,7 @@ wire [1:0]  branch_priv_w;
 
 generate
 if (SUPPORT_MMU)
-begin
+begin: SUPPORT_MMU_gen
     assign branch_w      = branch_q;
     assign branch_pc_w   = branch_pc_q;
     assign branch_priv_w = branch_priv_q;
@@ -115,7 +115,7 @@ begin
     end
 end
 else
-begin
+begin : SUPPORT_MMU_else_gen
     assign branch_w      = branch_q || branch_request_i;
     assign branch_pc_w   = (branch_q & !branch_request_i) ? branch_pc_q   : branch_pc_i;
     assign branch_priv_w = `PRIV_MACHINE; // don't care
@@ -210,7 +210,7 @@ wire        fetch_resp_drop_w;
 
 generate
 if (SUPPORT_MMU)
-begin
+begin: SUPPORT_MMU_gen
     reg [1:0] priv_f_q;
     reg       branch_d_q;
 
@@ -236,7 +236,7 @@ begin
     assign fetch_resp_drop_w = branch_w | branch_d_q;
 end
 else
-begin
+begin: SUPPORT_MMU_else_gen
     assign icache_pc_w       = (branch_w & ~stall_q) ? branch_pc_w : pc_f_q;
     assign icache_priv_w     = `PRIV_MACHINE; // Don't care
     assign fetch_resp_drop_w = branch_w;

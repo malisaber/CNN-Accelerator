@@ -1,7 +1,6 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE work.my_pack_v2.ALL;
-USE IEEE.math_real.ALL;
 
 entity CNT_FSM_1 is
 	PORT(

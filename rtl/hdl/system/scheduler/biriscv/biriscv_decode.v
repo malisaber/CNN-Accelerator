@@ -89,7 +89,7 @@ wire        enable_muldiv_w     = SUPPORT_MULDIV;
 //-----------------------------------------------------------------
 generate
 if (EXTRA_DECODE_STAGE)
-begin
+begin : EXTRA_DECODE_STAGE_gen
     wire        fetch_in_fault_page_w;
     wire        fetch_in_fault_fetch_w;
     wire [1:0]  fetch_in_pred_branch_w;

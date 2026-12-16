@@ -192,7 +192,7 @@ begin
 					WHEN	"11"		=>	APo_Control(11				DOWNTO	8)	<=	MAIN_PORT_Data_in(31				DOWNTO	28);
 											APo_Control(7				DOWNTO	4)	<=	MAIN_PORT_Data_in(19				DOWNTO	16);
 											APo_Control(3				DOWNTO	0)	<=	MAIN_PORT_Data_in(3					DOWNTO	0);
-					WHEN	OTHERS		=>	NULL;
+					--WHEN	OTHERS		=>	NULL;
 				END CASE;
 			END IF;
 		END IF;

@@ -2,7 +2,6 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE work.my_pack_v2.ALL;
-USE IEEE.math_real.ALL;
 
 entity TXCU is
 	PORT(

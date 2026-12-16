@@ -1,7 +1,6 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.NUMERIC_STD.ALL;
-USE IEEE.math_real.ALL;
 USE work.my_pack_v2.ALL;
 USE work.MEM_MAPS.ALL;
 	
@@ -513,7 +512,7 @@ architecture Behavioral of Scheduler IS
 	--------------------------------------------------------------------------
 	--		SINGALs
 	--------------------------------------------------------------------------
-	SIGNAL	INT_EXT_RST					:	std_logic	:=	'0';	--	Exetrnal Reset
+	--SIGNAL	INT_EXT_RST					:	std_logic	:=	'0';	--	Exetrnal Reset
 	--------------------------------------------------------------------------
 	SIGNAL	MAIN_PORT_Address			:	std_logic_vector(31	DOWNTO	0);
 	SIGNAL	MAIN_PORT_Data_in			:	std_logic_vector(31	DOWNTO	0);
@@ -572,7 +571,7 @@ architecture Behavioral of Scheduler IS
 	--------------------------------------------------------------------------
 	SIGNAL	ERROR						:	std_logic;
 	SIGNAL	ERROR_cmb					:	std_logic;
-	SIGNAL	ERROR_flg					:	std_logic	:=	'0';
+	SIGNAL	ERROR_flg					:	std_logic;
 	SIGNAL	RISCV_rst					:	std_logic;
 	--------------------------------------------------------------------------
 	SIGNAL	uPROC_PORT_rd				:	std_logic;
@@ -1053,10 +1052,10 @@ begin
 		END IF;
 	END PROCESS;
 	--------------------------------------------------------------------------
-	PROCESS(ERROR_flg)
-	BEGIN
-		ASSERT ERROR_flg = '0' REPORT "Error occurred" SEVERITY FAILURE;
-	END PROCESS;
+	--PROCESS(ERROR_flg)
+	--BEGIN
+	--	ASSERT ERROR_flg = '0' REPORT "Error occurred" SEVERITY FAILURE;
+	--END PROCESS;
 	--------------------------------------------------------------------------
 end Behavioral;
 

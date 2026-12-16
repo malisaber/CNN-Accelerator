@@ -1,7 +1,6 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.NUMERIC_STD.ALL;
-USE IEEE.math_real.ALL;
 USE work.my_pack_v2.ALL;
 
 entity Connector_double_mem_map_address is
@@ -81,8 +80,8 @@ begin
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	PROCESS(clk, rst)
-		VARIABLE	req_cntr	:	INTEGER	RANGE 0 TO MASTER_CNT;
-		VARIABLE	slv_cntr	:	INTEGER	RANGE 0 TO SLAVE_CNT;
+		VARIABLE	req_cntr	:	INTEGER	RANGE 0 TO MASTER_CNT-1;
+		VARIABLE	slv_cntr	:	INTEGER	RANGE 0 TO SLAVE_CNT-1;
 	BEGIN
 		IF rst = '1' THEN
 			state			<=	s_idle;
@@ -106,9 +105,10 @@ begin
 												state							<=	s_idle;
 											ELSE
 												IF fre_reqs(req_cntr) = '0' THEN
-													req_cntr					:=	req_cntr + 1;
-													IF req_cntr = MASTER_CNT THEN
+													IF req_cntr = MASTER_CNT-1 THEN
 														req_cntr				:=	0;
+													ELSE
+														req_cntr				:=	req_cntr + 1;
 													END IF;
 												ELSE
 													state						<=	s_finding_slv;
@@ -143,9 +143,10 @@ begin
 												Slave_CS						<=	(OTHERS	=>	'0');
 												MSM								<=	(OTHERS	=>	(OTHERS	=>	'0'));
 												SSM								<=	(OTHERS	=>	(OTHERS	=>	'0'));
-												req_cntr						:=	req_cntr + 1;
-												IF req_cntr = MASTER_CNT THEN
-													req_cntr					:=	0;
+												IF req_cntr = MASTER_CNT-1 THEN
+														req_cntr				:=	0;
+												ELSE
+														req_cntr				:=	req_cntr + 1;
 												END IF;
 												this_done						<=	'1';
 											END IF;

@@ -1,7 +1,6 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.NUMERIC_STD.ALL;
-USE IEEE.math_real.ALL;
 USE work.my_pack_v2.ALL;
 
 entity Connector_complete is
@@ -49,11 +48,14 @@ architecture Behavioral of Connector_complete is
 	SIGNAL	state		:	states;
 	--SIGNAL	N_S			:	states;
 	
-	SIGNAL	all_zero	:	std_logic_vector(SLAVE_CNT-2				DOWNTO 0)	:=	(OTHERS	=>	'0');
+	SIGNAL	all_zero	:	std_logic_vector(SLAVE_CNT-2				DOWNTO 0);
 	SIGNAL	all_reqs	:	std_logic_vector(MASTER_CNT-1				DOWNTO 0);
 	SIGNAL	fre_reqs	:	std_logic_vector(MASTER_CNT-1				DOWNTO 0);
 	SIGNAL	sig_dest	:	std_logic_vector(SLAVE_CNT-2				DOWNTO 0);
 begin
+	--------------------------------------------------------------------------------------
+	--------------------------------------------------------------------------------------
+	all_zero			<=	(OTHERS	=>	'0');
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	Adds				<=	Master_Address;

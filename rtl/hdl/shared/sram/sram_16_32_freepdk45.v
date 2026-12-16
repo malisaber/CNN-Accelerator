@@ -72,29 +72,23 @@ module sram_16_32_freepdk45(
   end
 
 
-  // Memory Write Block Port 0
-  // Write Operation : When web0 = 0, csb0 = 0
-  always @ (negedge clk0)
-  begin : MEM_WRITE0
-    if ( !csb0_reg && !web0_reg ) begin
-        mem[addr0_reg][15:0] = din0_reg[15:0];
-    end
-  end
-
   // Memory Read Block Port 0
   // Read Operation : When web0 = 1, csb0 = 0
   always @ (negedge clk0)
   begin : MEM_READ0
     if (!csb0_reg && web0_reg)
-       dout0 <= #(DELAY) mem[addr0_reg];
+       dout0 <= mem[addr0_reg];
   end
 
-  // Memory Write Block Port 1
-  // Write Operation : When web1 = 0, csb1 = 0
-  always @ (negedge clk1)
-  begin : MEM_WRITE1
-    if ( !csb1_reg && !web1_reg ) begin
-        mem[addr1_reg][15:0] = din1_reg[15:0];
+  // Both ports share a clock in the accelerator wrappers. Keep all memory
+  // writes in one process; port 1 wins if both ports write the same address.
+  always @(negedge clk0)
+  begin : MEM_WRITE
+    if (!csb0_reg && !web0_reg) begin
+        mem[addr0_reg][DATA_WIDTH-1:0] = din0_reg[DATA_WIDTH-1:0];
+    end
+    if (!csb1_reg && !web1_reg) begin
+        mem[addr1_reg][DATA_WIDTH-1:0] = din1_reg[DATA_WIDTH-1:0];
     end
   end
 
@@ -103,7 +97,7 @@ module sram_16_32_freepdk45(
   always @ (negedge clk1)
   begin : MEM_READ1
     if (!csb1_reg && web1_reg)
-       dout1 <= #(DELAY) mem[addr1_reg];
+       dout1 <= mem[addr1_reg];
   end
 
 endmodule

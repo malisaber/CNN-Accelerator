@@ -1,7 +1,6 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.NUMERIC_STD.ALL;
-USE IEEE.math_real.ALL;
 USE work.my_pack_v2.ALL;
 
 entity MPDR_Datapath is
@@ -175,9 +174,9 @@ architecture Behavioral of MPDR_Datapath is
 	------------------------------------------------------------------------
 	--	SIGNALS 
 	------------------------------------------------------------------------
-	SIGNAL	Add_Zero			:	std_logic_vector(P_USA_Add_size-1					DOWNTO	0)	:=	(OTHERS	=>	'0');
-	SIGNAL	Cnt_Zero			:	std_logic_vector(P_USA_Cnt_size-1					DOWNTO	0)	:=	(OTHERS	=>	'0');
-	SIGNAL	Data_Zero			:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0)	:=	(OTHERS	=>	'0');
+	SIGNAL	Add_Zero			:	std_logic_vector(P_USA_Add_size-1					DOWNTO	0);
+	SIGNAL	Cnt_Zero			:	std_logic_vector(P_USA_Cnt_size-1					DOWNTO	0);
+	SIGNAL	Data_Zero			:	std_logic_vector(P_MEMH_word_size-1					DOWNTO	0);
 	------------------------------------------------------------------------
 	SIGNAL	BA_Di				:	std_logic_vector(P_USA_Add_size-1					DOWNTO	0);
 	SIGNAL	BA_Do				:	std_logic_vector(P_USA_Add_size-1					DOWNTO	0);
@@ -224,6 +223,12 @@ architecture Behavioral of MPDR_Datapath is
 	------------------------------------------------------------------------
 	------------------------------------------------------------------------
 begin
+	------------------------------------------------------------------------
+	--	Constants
+	------------------------------------------------------------------------
+	Add_Zero					<=	(OTHERS	=>	'0');
+	Cnt_Zero					<=	(OTHERS	=>	'0');
+	Data_Zero					<=	(OTHERS	=>	'0');
 	------------------------------------------------------------------------
 	------------------------------------------------------------------------
 	--	Instnciation 

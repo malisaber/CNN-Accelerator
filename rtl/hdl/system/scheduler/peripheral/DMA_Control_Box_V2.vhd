@@ -109,7 +109,7 @@ begin
 					WHEN	"10"		=>	TR_Count	<=	MAIN_PORT_Data_in(P_Phy_Cnt_size-1	DOWNTO	0);
 					WHEN	"11"		=>	TR_Start	<=	MAIN_PORT_Data_in(31);
 											TR_Address	<=	MAIN_PORT_Data_in(4	DOWNTO	0);
-					WHEN	OTHERS		=>	NULL;
+					--WHEN	OTHERS		=>	NULL;
 				END CASE;
 			END IF;	
 		END IF;
@@ -126,7 +126,7 @@ begin
 				WHEN	"01"			=>	MAIN_PORT_Data_OUT	<=	TR_Write;
 				WHEN	"10"			=>	MAIN_PORT_Data_OUT	<=	(31	DOWNTO	P_Phy_Cnt_size	=>	'0')	&	TR_Count;
 				WHEN	"11"			=>	MAIN_PORT_Data_OUT	<=	"000" & X"000000" & TR_Address;
-				WHEN	OTHERS			=>	MAIN_PORT_Data_OUT	<=	(OTHERS	=>	'0');
+				--WHEN	OTHERS			=>	MAIN_PORT_Data_OUT	<=	(OTHERS	=>	'0');
 			END CASE;
 		ELSE
 			MAIN_PORT_Data_out			<=	(OTHERS	=>	'Z');

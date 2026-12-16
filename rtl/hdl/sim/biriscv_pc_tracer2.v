@@ -74,26 +74,6 @@ module biriscv_pc_tracer2
     input  [31:0]   exception_pc_i
 );
 
-integer track_fid;
 
-initial
-begin
-    track_fid = $fopen("report/PC_trac_log.log", "w");
-end
-
-always @ (posedge clk_i)
-begin
-    if (!rst_i)
-    begin
-        if (pipe0_valid_i)
-            $fwrite(track_fid, "I %8h@%0t %8h\n", pipe0_pc_i, $time, pipe0_opcode_i);
-
-        if (pipe1_valid_i)
-            $fwrite(track_fid, "I %8h@%0t %8h\n", pipe1_pc_i, $time, pipe1_opcode_i);
-
-        if (|exception_i && (exception_i < 6'h30))
-            $fwrite(track_fid, "X %8h@%0t %2h\n", exception_pc_i, $time, exception_i);
-    end
-end
 
 endmodule

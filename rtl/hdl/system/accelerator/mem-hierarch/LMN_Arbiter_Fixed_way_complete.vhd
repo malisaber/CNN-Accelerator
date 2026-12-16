@@ -1,7 +1,6 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.NUMERIC_STD.ALL;
-USE IEEE.math_real.ALL;
 USE work.my_pack_v2.ALL;
 
 entity LMN_Arbiter_Fixed_way_complete is
@@ -197,7 +196,8 @@ begin
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	PROCESS (busy)
-		VARIABLE	Cntr		:	INTEGER		:=	0;
+		--VARIABLE	Cntr		:	INTEGER		:=	0;
+		VARIABLE	Cntr		:	INTEGER;
 	BEGIN
 		Cntr			:=	0;
 		FOR 			i	IN 0 TO ways-1	LOOP
