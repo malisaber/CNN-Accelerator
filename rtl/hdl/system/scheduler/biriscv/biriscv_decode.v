@@ -87,7 +87,7 @@ wire        enable_muldiv_w     = SUPPORT_MULDIV;
 //-----------------------------------------------------------------
 // 2 cycle frontend latency
 //-----------------------------------------------------------------
-generate
+generate 
 if (EXTRA_DECODE_STAGE)
 begin : EXTRA_DECODE_STAGE_gen
     wire        fetch_in_fault_page_w;
