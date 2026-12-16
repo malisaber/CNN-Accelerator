@@ -17,7 +17,7 @@ proc collect_rtl_dirs {directory} {
     }
     return $result
 }
-set search_path [concat hdl/packages/MY_Pack_v2.vhd [collect_rtl_dirs $rtl_root] [list $project_root $run_dir] $search_path]
+set search_path [concat [collect_rtl_dirs $rtl_root] [list $project_root $run_dir] $search_path]
 if {[info exists ::env(CNN_RTL_DIR)]} {
     set search_path [linsert $search_path 0 [file normalize $::env(CNN_RTL_DIR)]]
 }
@@ -31,7 +31,7 @@ set saif_instance "SIM_SYSTEM/UUT"
 if {[info exists ::env(CNN_SAIF_INSTANCE)]} {
     set saif_instance $::env(CNN_SAIF_INSTANCE)
 }
-set my_files_VHDL [concat [glob -nocomplain -directory [file join $rtl_root packages] *.vhd] [glob -nocomplain -directory [file join $rtl_root shared] *.vhd] [glob -nocomplain -directory [file join $rtl_root shared fifo] *.vhd] [glob -nocomplain -directory [file join $rtl_root shared sram] *.vhd] [glob -nocomplain -directory [file join $rtl_root system] *.vhd] [glob -nocomplain -directory [file join $rtl_root system scheduler] *.vhd] [glob -nocomplain -directory [file join $rtl_root system scheduler aftab] *.vhd] [glob -nocomplain -directory [file join $rtl_root system scheduler peripheral] *.vhd] [glob -nocomplain -directory [file join $rtl_root system scheduler biriscv] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator mem-hierarch] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane ua] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane sa] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane pe-sys] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane pe-sys data-provider] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator mpdr] *.vhd] [glob -nocomplain -directory [file join $rtl_root sim] *.vhd]]
+set my_files_VHDL [concat hdl/packages/MY_Pack_v2.vhd [glob -nocomplain -directory [file join $rtl_root packages] *.vhd] [glob -nocomplain -directory [file join $rtl_root shared] *.vhd] [glob -nocomplain -directory [file join $rtl_root shared fifo] *.vhd] [glob -nocomplain -directory [file join $rtl_root shared sram] *.vhd] [glob -nocomplain -directory [file join $rtl_root system] *.vhd] [glob -nocomplain -directory [file join $rtl_root system scheduler] *.vhd] [glob -nocomplain -directory [file join $rtl_root system scheduler aftab] *.vhd] [glob -nocomplain -directory [file join $rtl_root system scheduler peripheral] *.vhd] [glob -nocomplain -directory [file join $rtl_root system scheduler biriscv] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator mem-hierarch] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane ua] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane sa] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane pe-sys] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane pe-sys data-provider] *.vhd] [glob -nocomplain -directory [file join $rtl_root system accelerator mpdr] *.vhd] [glob -nocomplain -directory [file join $rtl_root sim] *.vhd]]
 set my_files_VHDL [concat $my_files_VHDL [glob -nocomplain -directory [file join $rtl_root system accelerator pe-plane pe-sys pe-arraay] *.vhd]]
 set my_files_VERI [concat [glob -nocomplain -directory [file join $rtl_root shared] *.v] [glob -nocomplain -directory [file join $rtl_root shared sram] *.v] [glob -nocomplain -directory [file join $rtl_root system] *.v] [glob -nocomplain -directory [file join $rtl_root system scheduler biriscv] *.v] [glob -nocomplain -directory [file join $rtl_root sim] *.v]]
 file mkdir [file join $run_dir work] [file join $run_dir syn] [file join $run_dir report]
@@ -154,7 +154,15 @@ set REPORT_SETUP [file join $report_dir Sys.setup.report]
 set REPORT_TIMING10 [file join $report_dir Sys.timing10.report]
 set REPORT_POWER_HIER [file join $report_dir Sys.power.hier.report]
 set REPORT_CONSTRAINT [file join $report_dir Sys.constraint.report]
+set REPORT_LINK [file join $report_dir Sys.link.report]
+set REPORT_ERROR [file join $report_dir Sys.errors.report]
+
+
 check_design > $REPORT_CHECK
+link > $REPORT_LINK
+error_info > $REPORT_ERROR
+
+
 redirect -file $REPORT_SETUP {
     set data_inputs [remove_from_collection [all_inputs] [get_ports $Log_clk]]
     set_input_delay $Log_clk_InDelay_ns -clock $Log_clk $data_inputs
@@ -174,9 +182,8 @@ read_saif -input $saif_file -instance_name $saif_instance -auto_map_names -verbo
 report_saif > [file join $run_dir report Sys.saif.report]
 
 
-error_info
-link
-check_design
+
+
 
 
 write -hierarchy -output  [file join $run_dir syn Sys.ddc]

@@ -1,7 +1,6 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.numeric_std.ALL;
-USE IEEE.math_real.ALL;
 USE std.textio.ALL;
 USE work.my_pack_v2.ALL;
  

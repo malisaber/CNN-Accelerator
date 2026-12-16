@@ -1,7 +1,7 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.NUMERIC_STD.ALL;
-USE IEEE.math_real.ALL;
+USE work.my_pack_v2.ALL;
 
 
 entity FIFO_Controller_V2 is
@@ -20,7 +20,7 @@ entity FIFO_Controller_V2 is
 		DC_clr		:	OUT	std_logic;
 		DC_inc		:	OUT	std_logic;
 		DC_dec		:	OUT	std_logic;
-		DC_val		:	IN	std_logic_vector(integer(ceil(log2(real(depth+1))))-1 DOWNTO 0));
+		DC_val		:	IN	std_logic_vector(ceil_log2(depth+1)-1 DOWNTO 0));
 end FIFO_Controller_V2;
 
 architecture Behavioral of FIFO_Controller_V2 is

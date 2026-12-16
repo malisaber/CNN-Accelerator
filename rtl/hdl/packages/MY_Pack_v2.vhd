@@ -1,13 +1,13 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.numeric_std.ALL;
-USE IEEE.math_real.ALL;
 USE std.textio.ALL;
 --USE work.my_pack_v2.ALL;
  
 
 
 package MY_Pack_v2	IS
+	FUNCTION ceil_log2(value : INTEGER) RETURN INTEGER;
 	TYPE		P_uProcessor_type				IS	(P_USE_BIRISC, P_USE_AFTAB);
 	CONSTANT	P_uProcessor_in_use				:	P_uProcessor_type	:=	P_USE_BIRISC;
 	
@@ -50,7 +50,7 @@ package MY_Pack_v2	IS
 				
 				
 	--		second level constant			
-	CONSTANT	P_shift_cnt						:	INTEGER	:=	integer(ceil(log2(real(P_word_size+1))));
+	CONSTANT	P_shift_cnt						:	INTEGER	:=	ceil_log2(P_word_size+1);
 				
 	
 	--		Transiver FIFO Size
@@ -115,7 +115,7 @@ package MY_Pack_v2	IS
 	CONSTANT	P_size							:	INTEGER	:=	P_Maxs_size + P_Asel_size + P_CFBs_size + P_SRCs_size;
 	CONSTANT	P_size_byte						:	INTEGER	:=	((P_size / P_word_size)+1) * P_word_size;
 	CONSTANT	P_word_cnt_m					:	INTEGER	:=	P_size / P_word_size;
-	CONSTANT	P_word_cnt						:	INTEGER	:=	integer(ceil(log2(real(P_word_cnt_m+1))));
+	CONSTANT	P_word_cnt						:	INTEGER	:=	ceil_log2(P_word_cnt_m+1);
 				
 				
 				
@@ -652,6 +652,16 @@ package MY_Pack_v2	IS
 end MY_Pack_v2;
 
 package body MY_Pack_v2	IS
+	FUNCTION ceil_log2(value : INTEGER) RETURN INTEGER IS
+		VARIABLE remaining : INTEGER := value - 1;
+		VARIABLE result_bits : INTEGER := 0;
+	BEGIN
+		WHILE remaining > 0 LOOP
+			remaining := remaining / 2;
+			result_bits := result_bits + 1;
+		END LOOP;
+		RETURN result_bits;
+	END FUNCTION;
 	----------------------------------------------------------------------------------------
 	----	FUNCTIONs
 	----------------------------------------------------------------------------------------

@@ -210,7 +210,7 @@ wire        fetch_resp_drop_w;
 
 generate
 if (SUPPORT_MMU)
-begin: SUPPORT_MMU_gen
+begin: SUPPORT_MMU_gen_2
     reg [1:0] priv_f_q;
     reg       branch_d_q;
 
@@ -236,7 +236,7 @@ begin: SUPPORT_MMU_gen
     assign fetch_resp_drop_w = branch_w | branch_d_q;
 end
 else
-begin: SUPPORT_MMU_else_gen
+begin: SUPPORT_MMU_else_gen_2
     assign icache_pc_w       = (branch_w & ~stall_q) ? branch_pc_w : pc_f_q;
     assign icache_priv_w     = `PRIV_MACHINE; // Don't care
     assign fetch_resp_drop_w = branch_w;

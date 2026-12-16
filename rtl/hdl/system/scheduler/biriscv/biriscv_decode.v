@@ -203,7 +203,7 @@ end
 // 1 cycle frontend latency
 //-----------------------------------------------------------------
 else
-begin
+begin : SINGLE_DECODE_STAGE_gen
     fetch_fifo
     #( .OPC_INFO_W(2) )
     u_fifo

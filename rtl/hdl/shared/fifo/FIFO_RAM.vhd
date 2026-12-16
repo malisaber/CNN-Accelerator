@@ -1,7 +1,7 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.NUMERIC_STD.ALL;
-USE IEEE.math_real.ALL;
+USE work.my_pack_v2.ALL;
 
 
 entity FIFO_RAM is
@@ -15,8 +15,8 @@ entity FIFO_RAM is
 		wen				:	IN	std_logic;
 		ren				:	IN	std_logic;
 		din				:	IN	std_logic_vector(size -1 DOWNTO 0);
-		wadd			:	IN	std_logic_vector(integer(ceil(log2(real(depth))))-1 DOWNTO 0);
-		Radd			:	IN	std_logic_vector(integer(ceil(log2(real(depth))))-1 DOWNTO 0);
+		wadd			:	IN	std_logic_vector(ceil_log2(depth)-1 DOWNTO 0);
+		Radd			:	IN	std_logic_vector(ceil_log2(depth)-1 DOWNTO 0);
 		dout			:	OUT	std_logic_vector(size -1 DOWNTO 0));
 end FIFO_RAM;
 

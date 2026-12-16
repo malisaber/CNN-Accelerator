@@ -342,20 +342,20 @@ wire [31:0] pipe0_opcode_wb_w2;
 wire		pipe1_valid_wb_w2;
 wire [31:0] pipe1_pc_wb_w2;
 wire [31:0] pipe1_opcode_wb_w2;
-biriscv_pc_tracer2
-u_pc_tracer2
-(
-     .clk_i(clk_i)
-    ,.rst_i(rst_i)
-    ,.pipe0_valid_i(pipe0_valid_wb_w2)
-    ,.pipe0_pc_i(pipe0_pc_wb_w2)
-    ,.pipe0_opcode_i(pipe0_opcode_wb_w2)
-    ,.pipe1_valid_i(pipe1_valid_wb_w2)
-    ,.pipe1_pc_i(pipe1_pc_wb_w2)
-    ,.pipe1_opcode_i(pipe1_opcode_wb_w2)
-    ,.exception_i(csr_writeback_exception_w)
-    ,.exception_pc_i(csr_writeback_exception_pc_w)
-);
+//biriscv_pc_tracer2
+//u_pc_tracer2
+//(
+//     .clk_i(clk_i)
+//    ,.rst_i(rst_i)
+//    ,.pipe0_valid_i(pipe0_valid_wb_w2)
+//    ,.pipe0_pc_i(pipe0_pc_wb_w2)
+//    ,.pipe0_opcode_i(pipe0_opcode_wb_w2)
+//    ,.pipe1_valid_i(pipe1_valid_wb_w2)
+//    ,.pipe1_pc_i(pipe1_pc_wb_w2)
+//    ,.pipe1_opcode_i(pipe1_opcode_wb_w2)
+//    ,.exception_i(csr_writeback_exception_w)
+//    ,.exception_pc_i(csr_writeback_exception_pc_w)
+//);
 
 
 

@@ -1,7 +1,7 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.NUMERIC_STD.ALL;
-USE IEEE.math_real.ALL;
+USE work.my_pack_v2.ALL;
 
 entity FIFO_DataPath_V2 is
 	GENERIC(
@@ -19,7 +19,7 @@ entity FIFO_DataPath_V2 is
 		DC_clr			:	IN	std_logic;
 		DC_inc			:	IN	std_logic;
 		DC_dec			:	IN	std_logic;
-		DC_val			:	OUT	std_logic_vector(integer(ceil(log2(real(depth+1))))-1 DOWNTO 0));
+		DC_val			:	OUT	std_logic_vector(ceil_log2(depth+1)-1 DOWNTO 0));
 end FIFO_DataPath_V2;
 
 architecture Behavioral of FIFO_DataPath_V2 is
@@ -49,8 +49,8 @@ architecture Behavioral of FIFO_DataPath_V2 is
 		wen				:	IN	std_logic;
 		ren				:	IN	std_logic;
 		din				:	IN	std_logic_vector(size -1 DOWNTO 0);
-		wadd			:	IN	std_logic_vector(integer(ceil(log2(real(depth))))-1 DOWNTO 0);
-		Radd			:	IN	std_logic_vector(integer(ceil(log2(real(depth))))-1 DOWNTO 0);
+		wadd			:	IN	std_logic_vector(ceil_log2(depth)-1 DOWNTO 0);
+		Radd			:	IN	std_logic_vector(ceil_log2(depth)-1 DOWNTO 0);
 		dout			:	OUT	std_logic_vector(size -1 DOWNTO 0));
 	END COMPONENT;
 	
@@ -66,8 +66,8 @@ architecture Behavioral of FIFO_DataPath_V2 is
 		val				:	OUT	std_logic_vector(size-1 DOWNTO 0));
 	END COMPONENT;
 	
-	SIGNAL	Radd		:	std_logic_vector(integer(ceil(log2(real(depth))))-1 DOWNTO 0);
-	SIGNAL	Wadd		:	std_logic_vector(integer(ceil(log2(real(depth))))-1 DOWNTO 0);
+	SIGNAL	Radd		:	std_logic_vector(ceil_log2(depth)-1 DOWNTO 0);
+	SIGNAL	Wadd		:	std_logic_vector(ceil_log2(depth)-1 DOWNTO 0);
 	SIGNAL	wco, rco	:	std_logic := 'Z';
 begin
 	--Read_cntr	<=	Radd;
@@ -91,7 +91,7 @@ begin
 	
 	write_pointer		:	Incrementer
 		GENERIC	MAP(
-			size		=>	integer(ceil(log2(real(depth)))),
+			size		=>	ceil_log2(depth),
 			MAX			=>	depth-1)
 		PORT	MAP(
 			clk			=>	clk,
@@ -105,7 +105,7 @@ begin
 	
 	read_pointer		:	Incrementer
 		GENERIC	MAP(
-			size		=>	integer(ceil(log2(real(depth)))),
+			size		=>	ceil_log2(depth),
 			MAX			=>	depth-1)
 		PORT	MAP(
 			clk			=>	clk,
@@ -119,7 +119,7 @@ begin
 	
 	data_cntr			:	inc_dec_v2
 	GENERIC	MAP(
-		size			=>	integer(ceil(log2(real(depth+1)))))
+		size			=>	ceil_log2(depth+1))
 	PORT	MAP(
 		clk				=>	clk,
 		rst				=>	rst,

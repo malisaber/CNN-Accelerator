@@ -499,15 +499,15 @@ architecture Behavioral of Scheduler IS
 		uPROC_PORT_Data_out				:	IN	std_logic_vector(63	DOWNTO	0));
 	END COMPONENT;
 	--------------------------------------------------------------------------
-	COMPONENT	Main_Port_Tracker
-	PORT(
-		clk								:	IN	std_logic;
-		MAIN_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
-		MAIN_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
-		MAIN_PORT_WEN					:	IN	std_logic;
-		MAIN_PORT_OEN					:	IN	std_logic;
-		MAIN_PORT_Data_out				:	IN	std_logic_vector(31	DOWNTO	0));
-	END	COMPONENT;
+	--COMPONENT	Main_Port_Tracker
+	--PORT(
+	--	clk								:	IN	std_logic;
+	--	MAIN_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
+	--	MAIN_PORT_Data_in				:	IN	std_logic_vector(31	DOWNTO	0);
+	--	MAIN_PORT_WEN					:	IN	std_logic;
+	--	MAIN_PORT_OEN					:	IN	std_logic;
+	--	MAIN_PORT_Data_out				:	IN	std_logic_vector(31	DOWNTO	0));
+	--END	COMPONENT;
 	--------------------------------------------------------------------------
 	--------------------------------------------------------------------------
 	--		SINGALs
@@ -959,16 +959,16 @@ begin
 			uPROC_PORT_Address			=>	uPROC_PORT_Address,
 			uPROC_PORT_Data_out			=>	uPROC_PORT_Data_out);
 	END GENERATE;
-	--------------------------------------------------------------------------
-	MP_Tracker							:	Main_Port_Tracker
-	PORT	MAP(
-		clk								=>	clk,
-		MAIN_PORT_Address				=>	MAIN_PORT_Address,
-		MAIN_PORT_Data_in				=>	MAIN_PORT_Data_in,
-		MAIN_PORT_WEN					=>	MAIN_PORT_WEN,
-		MAIN_PORT_OEN					=>	MAIN_PORT_OEN,
-		MAIN_PORT_Data_out				=>	MAIN_PORT_Data_out);
-	--------------------------------------------------------------------------
+	----------------------------------------------------------------------------
+	--MP_Tracker							:	Main_Port_Tracker
+	--PORT	MAP(
+	--	clk								=>	clk,
+	--	MAIN_PORT_Address				=>	MAIN_PORT_Address,
+	--	MAIN_PORT_Data_in				=>	MAIN_PORT_Data_in,
+	--	MAIN_PORT_WEN					=>	MAIN_PORT_WEN,
+	--	MAIN_PORT_OEN					=>	MAIN_PORT_OEN,
+	--	MAIN_PORT_Data_out				=>	MAIN_PORT_Data_out);
+	----------------------------------------------------------------------------
 	PROCESS(MAIN_PORT_Dot_Redy_PLNp,	MAIN_PORT_SEL_This_PLNp)
 		VARIABLE	tmp					:	std_logic;
 	BEGIN

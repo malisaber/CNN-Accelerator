@@ -256,7 +256,7 @@ begin
 			WHEN	"1111"				=>	CMD_MPDR_Base_Wen(3, 3)	<=	Content_Config(5);
 											CMD_MPDR_Cont_Wen(3, 3)	<=	Content_Config(4);
 											CMD_MPDR_IVal_Wen(3, 3)	<=	Content_Config(3);
-			--WHEN	OTHERS				=>	NULL;
+			WHEN	OTHERS				=>	NULL;
 		END CASE;
 		--WAIT ON	TR_Address, TR_Start;
 	END PROCESS;

@@ -89,12 +89,12 @@ architecture Behavioral of BIRISC_Wrapper is
 		mem_i_pc_o						:	OUT	std_logic_vector(31	DOWNTO	0));
 	END	COMPONENT;
 	------------------------------------------------------------------------
-	COMPONENT	uPROC_Port_Tracker
-	PORT(
-		clk								:	IN	std_logic;
-		uPROC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
-		uPROC_PORT_Data_out				:	IN	std_logic_vector(63	DOWNTO	0));
-	END	COMPONENT;
+	--COMPONENT	uPROC_Port_Tracker
+	--PORT(
+	--	clk								:	IN	std_logic;
+	--	uPROC_PORT_Address				:	IN	std_logic_vector(31	DOWNTO	0);
+	--	uPROC_PORT_Data_out				:	IN	std_logic_vector(63	DOWNTO	0));
+	--END	COMPONENT;
 	------------------------------------------------------------------------
 	------------------------------------------------------------------------
 	--	SIGNALs
@@ -184,13 +184,13 @@ begin
 		mem_i_flush_o					=>	uPROC_T_PORT_flush,
 		mem_i_invalidate_o				=>	uPROC_T_PORT_invalidate,
 		mem_i_pc_o						=>	uPROC_T_PORT_Address);
-	------------------------------------------------------------------------
-	uPROC_Tracker						:	uPROC_Port_Tracker
-	PORT	MAP(
-		clk								=>	clk,
-		uPROC_PORT_Address				=>	uPROC_T_PORT_Address,
-		uPROC_PORT_Data_out				=>	uPROC_T_PORT_Data_out);
-	------------------------------------------------------------------------
+	--------------------------------------------------------------------------
+	--uPROC_Tracker						:	uPROC_Port_Tracker
+	--PORT	MAP(
+	--	clk								=>	clk,
+	--	uPROC_PORT_Address				=>	uPROC_T_PORT_Address,
+	--	uPROC_PORT_Data_out				=>	uPROC_T_PORT_Data_out);
+	--------------------------------------------------------------------------
 	------------------------------------------------------------------------
 	uPROC_T_PORT_accept					<=	uPROC_PORT_accept;
 	uPROC_T_PORT_valid					<=	uPROC_PORT_valid;

@@ -67,7 +67,7 @@ begin
 					WHEN	X"D"	=>	bias_H_5	<=	data_in;
 					WHEN	X"E"	=>	bias_H_6	<=	data_in;
 					WHEN	X"F"	=>	bias_H_7	<=	data_in;
-					--WHEN	OTHERS	=>	NULL;	
+					WHEN	OTHERS	=>	NULL;	
 				END CASE;
 			END IF;
 		END IF;

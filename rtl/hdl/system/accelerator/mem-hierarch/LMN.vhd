@@ -1,7 +1,6 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.NUMERIC_STD.ALL;
-USE IEEE.math_real.ALL;
 USE work.my_pack_v2.ALL;
 
 entity LMN is
@@ -493,7 +492,7 @@ architecture Behavioral of LMN is
 	--------------------------------------------------------------------------------------
 	CONSTANT	NOM						:	INTEGER	:=	(2*P_Number_of_Planes)+4;
 	CONSTANT	NOS						:	INTEGER	:=	4;
-	CONSTANT	SM_size					:	INTEGER	:= integer(ceil(log2(real(max(NOM, NOS)))));
+	CONSTANT	SM_size					:	INTEGER	:= ceil_log2(max(NOM, NOS));
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	SIGNAL	MSB_req						:	Unc_1D_array		(NOM-1	DOWNTO	0);

@@ -1,6 +1,5 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
-USE IEEE.math_real.ALL;
 USE work.my_pack_v2.ALL;
 
 entity dataPath_v3 is
@@ -51,7 +50,7 @@ architecture Behavioral of dataPath_v3 is
 		Data_in			:	IN	std_logic_vector(2*size-1 DOWNTO 0);
 		Data_out		:	OUT	std_logic_vector(size-1 DOWNTO 0);
 		mode			:	IN	std_logic;
-		shift_cnt		:	IN	std_logic_vector(integer(ceil(log2(real(size+1))))-1 DOWNTO 0));
+		shift_cnt		:	IN	std_logic_vector(ceil_log2(size+1)-1 DOWNTO 0));
 	END COMPONENT;
 	 
 	

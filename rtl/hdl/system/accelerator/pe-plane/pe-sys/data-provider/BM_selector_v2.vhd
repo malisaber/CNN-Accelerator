@@ -38,7 +38,7 @@ begin
 			WHEN	"01"	=>	clear_Bank_Enc	<=	(clear_Bank & clear_Bank & clear_Bank & clear_Bank) AND "0010";
 			WHEN	"10"	=>	clear_Bank_Enc	<=	(clear_Bank & clear_Bank & clear_Bank & clear_Bank) AND "0100";
 			WHEN	"11"	=>	clear_Bank_Enc	<=	(clear_Bank & clear_Bank & clear_Bank & clear_Bank) AND "1000";
-			--WHEN	OTHERS	=>	clear_Bank_Enc	<=	"0000";
+			WHEN	OTHERS	=>	clear_Bank_Enc	<=	"0000";
 		END CASE;
 		
 		
@@ -55,8 +55,8 @@ begin
 								Row_1_rdy		<=	Bank_stat(2);
 			WHEN	"11"	=>	BM_Dout.Row1	<=	Bank_3_data;
 								Row_1_rdy		<=	Bank_stat(3);
-			--WHEN	OTHERS	=>	BM_Dout.Row1	<=	Bank_0_data;
-			--					Row_1_rdy		<=	Bank_stat(0);
+			WHEN	OTHERS	=>	BM_Dout.Row1	<=	Bank_0_data;
+								Row_1_rdy		<=	Bank_stat(0);
 		END CASE;
 		
 		
@@ -72,8 +72,8 @@ begin
 								Row_2_rdy		<=	Bank_stat(3);
 			WHEN	"11"	=>	BM_Dout.Row2	<=	Bank_0_data;
 								Row_2_rdy		<=	Bank_stat(0);
-			--WHEN	OTHERS	=>	BM_Dout.Row2	<=	Bank_0_data;
-			--					Row_2_rdy		<=	Bank_stat(0);
+			WHEN	OTHERS	=>	BM_Dout.Row2	<=	Bank_0_data;
+								Row_2_rdy		<=	Bank_stat(0);
 		END CASE;
 		
 		
@@ -89,8 +89,8 @@ begin
 								Row_3_rdy		<=	Bank_stat(0);
 			WHEN	"11"	=>	BM_Dout.Row3	<=	Bank_1_data;
 								Row_3_rdy		<=	Bank_stat(1);
-			--WHEN	OTHERS	=>	BM_Dout.Row3	<=	Bank_0_data;
-			--					Row_3_rdy		<=	Bank_stat(0);
+			WHEN	OTHERS	=>	BM_Dout.Row3	<=	Bank_0_data;
+								Row_3_rdy		<=	Bank_stat(0);
 		END CASE;
 		
 		
