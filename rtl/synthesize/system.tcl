@@ -152,10 +152,7 @@ set report_dir [file join $run_dir report]
 set REPORT_CHECK [file join $report_dir Sys.check.report]
 set REPORT_SETUP [file join $report_dir Sys.setup.report]
 set REPORT_TIMING10 [file join $report_dir Sys.timing10.report]
-set REPORT_POWER_L1 [file join $report_dir Sys.powerL1.report]
-set REPORT_POWER_L2 [file join $report_dir Sys.powerL2.report]
-set REPORT_POWER_L3 [file join $report_dir Sys.powerL3.report]
-set REPORT_POWER_L4 [file join $report_dir Sys.powerL4.report]
+set REPORT_POWER_HIER [file join $report_dir Sys.power.hier.report]
 set REPORT_CONSTRAINT [file join $report_dir Sys.constraint.report]
 check_design > $REPORT_CHECK
 redirect -file $REPORT_SETUP {
@@ -196,10 +193,7 @@ report_qor                  					> [file join $run_dir report Sys.qor.report]
 report_cell                 					> [file join $run_dir report Sys.cells.report]
 report_timing -path full -delay max -nworst 10 	> $REPORT_TIMING10
 report_power                					> [file join $run_dir report Sys.power.report]
-report_power -hierarchy -levels 1 				> $REPORT_POWER_L1
-report_power -hierarchy -levels 2 				> $REPORT_POWER_L2
-report_power -hierarchy -levels 3 				> $REPORT_POWER_L3
-report_power -hierarchy -levels 4 				> $REPORT_POWER_L4
+report_power -hierarchy 				> $REPORT_POWER_HIER
 report_constraint 								> $REPORT_CONSTRAINT
 
 
