@@ -21,22 +21,43 @@ module sram_512X16_freepdk45_2rw
 	output	[15:0]	dout1
 	);
 
-	sram_16_512_freepdk45		Mem_Block
-	(
-		// Port 0: RW
-		.clk0	(clk0),
-		.csb0	(csb0),
-		.web0	(web0),
-		.addr0	(addr0),
-		.din0	(din0),
-		.dout0	(dout0),
-		// Port 1: RW
-		.clk1	(clk1),
-		.csb1	(csb1),
-		.web1	(web1),
-		.addr1	(addr1),
-		.din1	(din1),
-		.dout1	(dout1)
+	wire [15:0] bank0_dout0;
+	wire [15:0] bank0_dout1;
+	wire [15:0] bank1_dout0;
+	wire [15:0] bank1_dout1;
+
+	assign dout0 = addr0[8] ? bank1_dout0 : bank0_dout0;
+	assign dout1 = addr1[8] ? bank1_dout1 : bank0_dout1;
+
+	// Each 256-word macro implements one half of the 512-word address space.
+	sram_16_256_freepdk45 Mem_Block0 (
+		.clk0(clk0),
+		.csb0(csb0 | addr0[8]),
+		.web0(web0),
+		.addr0(addr0[7:0]),
+		.din0(din0),
+		.dout0(bank0_dout0),
+		.clk1(clk1),
+		.csb1(csb1 | addr1[8]),
+		.web1(web1),
+		.addr1(addr1[7:0]),
+		.din1(din1),
+		.dout1(bank0_dout1)
+	);
+
+	sram_16_256_freepdk45 Mem_Block1 (
+		.clk0(clk0),
+		.csb0(csb0 | ~addr0[8]),
+		.web0(web0),
+		.addr0(addr0[7:0]),
+		.din0(din0),
+		.dout0(bank1_dout0),
+		.clk1(clk1),
+		.csb1(csb1 | ~addr1[8]),
+		.web1(web1),
+		.addr1(addr1[7:0]),
+		.din1(din1),
+		.dout1(bank1_dout1)
 	);
 
 endmodule
