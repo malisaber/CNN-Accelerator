@@ -1,0 +1,18 @@
+read_lib	sram_16_16_freepdk45_TT_1p0V_25C.lib
+write_lib	sram_16_16_freepdk45_TT_1p0V_25C_lib -f db -o sram_16_16_freepdk45_TT_1p0V_25C.db
+
+
+read_lib	sram_32_16_freepdk45_TT_1p0V_25C.lib
+write_lib	sram_32_16_freepdk45_TT_1p0V_25C_lib -f db -o sram_32_16_freepdk45_TT_1p0V_25C.db
+
+
+read_lib	sram_16_256_freepdk45_TT_1p0V_25C.lib
+write_lib	sram_16_256_freepdk45_TT_1p0V_25C_lib -f db -o sram_16_256_freepdk45_TT_1p0V_25C.db
+
+
+read_lib	sram_16_1024_freepdk45_TT_1p0V_25C.lib
+write_lib	sram_16_1024_freepdk45_TT_1p0V_25C_lib -f db -o sram_16_1024_freepdk45_TT_1p0V_25C.db
+
+
+read_lib	sram_16_4096_freepdk45_TT_1p0V_25C.lib
+write_lib	sram_16_4096_freepdk45_TT_1p0V_25C_lib -f db -o sram_16_4096_freepdk45_TT_1p0V_25C.db

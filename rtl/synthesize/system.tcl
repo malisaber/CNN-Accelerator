@@ -65,6 +65,12 @@ if {[info exists ::env(CNN_TARGET_LIBRARY)]} {
 	set link_library [list * $target_library]
 }
 
+# Add the SRAM Liberty models to the synthesis and linking libraries.
+set sram_lib_dir [file join $synth_dir sram_lib DC_LIB]
+set sram_libraries [glob -nocomplain -directory $sram_lib_dir *.lib]
+set target_library [concat $target_library $sram_libraries]
+set link_library [concat [list *] $target_library]
+
 
 
 analyze -format vhd		-lib work $my_files_VHDL
