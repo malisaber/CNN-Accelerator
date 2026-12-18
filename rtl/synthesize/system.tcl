@@ -1,3 +1,4 @@
+gui_start 
 
 # Set number of cores
 set_host_options -max_cores 128
@@ -41,14 +42,14 @@ set virtual 0													;# 1 if virtual clock, 0 if real clock
 
 
 set Log_clk clk													;# The name of your clock
-set Log_clk_Per_ns 4											;# desire clock period (in ns) (sets speed goal)
+set Log_clk_Per_ns 5											;# desire clock period (in ns) (sets speed goal)
 set Log_clk_Latency_ns 0										;# clock network latency
 set Log_clk_InDelay_ns 0										;# delay from clock to inputs valid
 set Log_clk_OutDelay_ns 0										;# delay from clock to output valid
 
 
 set Mem_clk DNoC_PORT_clk										;# The name of your clock
-set Mem_clk_Per_ns 4											;# desire clock period (in ns) (sets speed goal)
+set Mem_clk_Per_ns 5											;# desire clock period (in ns) (sets speed goal)
 set Mem_clk_Latency_ns 0										;# clock network latency
 set Mem_clk_InDelay_ns 0										;# delay from clock to inputs valid
 set Mem_clk_OutDelay_ns 0										;# delay from clock to output valid
@@ -162,6 +163,7 @@ set REPORT_POWER_HIER [file join $report_dir Sys.power.hier.report]
 set REPORT_CONSTRAINT [file join $report_dir Sys.constraint.report]
 set REPORT_LINK [file join $report_dir Sys.link.report]
 set REPORT_ERROR [file join $report_dir Sys.errors.report]
+set REPORT_VIOLATORS [file join $report_dir Sys.violators.report]
 
 
 check_design > $REPORT_CHECK
@@ -184,6 +186,10 @@ if {$fast_synthesis} {
 	compile_ultra
 }
 
+
+report_constraint -all_violators -verbose 										> $REPORT_VIOLATORS
+report_constraint -all_violators -max_transition -max_capacitance -max_fanout	> [file join $run_dir report Sys.Maxes.report]
+
 read_saif -input $saif_file -instance_name $saif_instance -auto_map_names -verbose
 report_saif > [file join $run_dir report Sys.saif.report]
 
@@ -197,6 +203,9 @@ write -hier -format verilog -out  [file join $run_dir syn Sys.v]
 
 
 
+report_units									> [file join $run_dir report Sys.units.report]
+report_clock									> [file join $run_dir report Sys.clock.report]
+report_timing -delay_type max -max_paths 10		> [file join $run_dir report Sys.timing.delay.report]
 report_timing -nworst 1     					> [file join $run_dir report Sys.timing.report]
 report_area -hierarchy -levels 1 				> [file join $run_dir report Sys.area.L1.report]
 report_area -hierarchy -levels 2 				> [file join $run_dir report Sys.area.L2.report]
