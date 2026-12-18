@@ -200,9 +200,11 @@ report_saif > [file join $run_dir report Sys.saif.report]
 
 write -hierarchy -output  [file join $run_dir syn Sys.ddc]
 write -hier -format verilog -out  [file join $run_dir syn Sys.v]
+write_sdc [file join $run_dir syn Sys.sdc]
 
 
-
+report_resources								> [file join $run_dir report Sys.resources.report]
+report_reference								> [file join $run_dir report Sys.reference.report]
 report_units									> [file join $run_dir report Sys.units.report]
 report_clock									> [file join $run_dir report Sys.clock.report]
 report_timing -delay_type max -max_paths 10		> [file join $run_dir report Sys.timing.delay.report]
@@ -217,6 +219,7 @@ report_timing -path full -delay max -nworst 10 	> $REPORT_TIMING10
 report_power                					> [file join $run_dir report Sys.power.report]
 report_power -hierarchy 				> $REPORT_POWER_HIER
 report_constraint 								> $REPORT_CONSTRAINT
+
 
 
 
