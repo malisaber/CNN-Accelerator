@@ -1,6 +1,6 @@
 
 # Set number of cores
-set_host_options -max_cores 4
+set_host_options -max_cores 128
 
 remove_design -all
 set designer "Ali"
@@ -41,14 +41,14 @@ set virtual 0													;# 1 if virtual clock, 0 if real clock
 
 
 set Log_clk clk													;# The name of your clock
-set Log_clk_Per_ns 1											;# desire clock period (in ns) (sets speed goal)
+set Log_clk_Per_ns 4											;# desire clock period (in ns) (sets speed goal)
 set Log_clk_Latency_ns 0										;# clock network latency
 set Log_clk_InDelay_ns 0										;# delay from clock to inputs valid
 set Log_clk_OutDelay_ns 0										;# delay from clock to output valid
 
 
 set Mem_clk DNoC_PORT_clk										;# The name of your clock
-set Mem_clk_Per_ns 1											;# desire clock period (in ns) (sets speed goal)
+set Mem_clk_Per_ns 4											;# desire clock period (in ns) (sets speed goal)
 set Mem_clk_Latency_ns 0										;# clock network latency
 set Mem_clk_InDelay_ns 0										;# delay from clock to inputs valid
 set Mem_clk_OutDelay_ns 0										;# delay from clock to output valid
@@ -80,7 +80,7 @@ elaborate $topname -lib work
 
 
 
-		if { $virtual == 0 } {											;# Setup clock
+if { $virtual == 0 } {											;# Setup clock
     create_clock -period $Log_clk_Per_ns [get_ports $Log_clk]	;# Setup clock on the design input
 } else {														;# Setup clock
     create_clock -period $Log_clk_Per_ns -name $Log_clk			;# Setup clock
