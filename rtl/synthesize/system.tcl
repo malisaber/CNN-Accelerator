@@ -209,15 +209,18 @@ report_units									> [file join $run_dir report Sys.units.report]
 report_clock									> [file join $run_dir report Sys.clock.report]
 report_timing -delay_type max -max_paths 10		> [file join $run_dir report Sys.timing.delay.report]
 report_timing -nworst 1     					> [file join $run_dir report Sys.timing.report]
-report_area -hierarchy -levels 1 				> [file join $run_dir report Sys.area.L1.report]
-report_area -hierarchy -levels 2 				> [file join $run_dir report Sys.area.L2.report]
-report_area -hierarchy -levels 3 				> [file join $run_dir report Sys.area.L3.report]
-report_area -hierarchy -levels 4 				> [file join $run_dir report Sys.area.L4.report]
+report_area										> [file join $run_dir report Sys.area.report]
+report_area -hierarchy							> [file join $run_dir report Sys.area.hierarchy.report]
+report_area -physical							> [file join $run_dir report Sys.area.physical.report]
 report_qor                  					> [file join $run_dir report Sys.qor.report]
 report_cell                 					> [file join $run_dir report Sys.cells.report]
 report_timing -path full -delay max -nworst 10 	> $REPORT_TIMING10
 report_power                					> [file join $run_dir report Sys.power.report]
-report_power -hierarchy 				> $REPORT_POWER_HIER
+report_power -hierarchy 						> $REPORT_POWER_HIER
+report_power -hierarchy -levels 1				> [file join $run_dir report Sys.power.L4.report]
+report_power -hierarchy -levels 2				> [file join $run_dir report Sys.power.L4.report]
+report_power -hierarchy -levels 3				> [file join $run_dir report Sys.power.L4.report]
+report_power -hierarchy -levels 4				> [file join $run_dir report Sys.power.L4.report]
 report_constraint 								> $REPORT_CONSTRAINT
 
 

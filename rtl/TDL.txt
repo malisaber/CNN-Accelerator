@@ -34,6 +34,8 @@ To Do List:
 ┃╳│	27	│	Compiler -> DATA GEN (Requires Knowing the Weight placement ordering)							│ 	│	VERY HIGH		│	DONE!			│╳┃
 ┃╳│	28	│	Overall  ->	Write a Documentation																│ ☐	│	HIGH			│					│╳┃
 ┃╳│	29	│	Hardware -> Add a register file to each PE for eliminating the inter-channel data comunication	│ ☐	│	VERY HIGH		│					│╳┃
+┃╳│		│					it can be implemented using sram (one sram per column, its add = channels)		│	│					│					│╳┃
+┃╳│		│							it need carefull consideratoin 											│	│					│					│╳┃
 ┃╳│	30	│	Hardware ->	Convert Scheduler_mem_core_verilog	to SRAM modules									│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	31	│	Hardware ->	Convert Simple_2P_RegFile			to SRAM modules									│ ☐	│	VERY HIGH		│					│╳┃
 ┃╳│	32	│	Hardware ->	Reducing the critical path by making wait signal and its responce sequential		│ ☐	│	VERY HIGH		│					│╳┃
