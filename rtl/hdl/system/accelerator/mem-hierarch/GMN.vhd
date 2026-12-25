@@ -99,6 +99,27 @@ architecture Behavioral of GMN is
 	SIGNAL	Slv_SSM						:	Unc_1D_4bit_array	(15	DOWNTO 0);
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
+	SIGNAL GMN_M_wait_read : Unc_1D_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_full : Unc_1D_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_0 : Unc_1D_P_MEMD_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_1 : Unc_1D_P_MEMD_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_2 : Unc_1D_P_MEMD_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_3 : Unc_1D_P_MEMD_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_4 : Unc_1D_P_MEMD_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_5 : Unc_1D_P_MEMD_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_6 : Unc_1D_P_MEMD_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_7 : Unc_1D_P_MEMD_array(15 DOWNTO 0);
+	TYPE GMN_WQ_Count_array IS ARRAY (NATURAL RANGE <>) OF INTEGER RANGE 0 TO 2;
+	SIGNAL GMN_WQ_count : GMN_WQ_Count_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_valid : Unc_1D_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_b0 : Unc_1D_P_MEMD_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_b1 : Unc_1D_P_MEMD_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_b2 : Unc_1D_P_MEMD_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_b3 : Unc_1D_P_MEMD_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_b4 : Unc_1D_P_MEMD_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_b5 : Unc_1D_P_MEMD_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_b6 : Unc_1D_P_MEMD_array(15 DOWNTO 0);
+	SIGNAL GMN_WQ_b7 : Unc_1D_P_MEMD_array(15 DOWNTO 0);
 begin
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
@@ -138,17 +159,93 @@ begin
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	Master_Side_Connection				:	FOR	i	IN	15	DOWNTO	0	GENERATE
-		GMN_M_done		(i)				<=	GMN_S_done		(my_to_uint(Mst_MSM(i)));
-		GMN_M_wait		(i)				<=	GMN_S_wait		(my_to_uint(Mst_MSM(i)));
-		GMN_M_Dout_0	(i)				<=	GMN_S_Din_0		(my_to_uint(Mst_MSM(i)));
-		GMN_M_Dout_1	(i)				<=	GMN_S_Din_1		(my_to_uint(Mst_MSM(i)));
-		GMN_M_Dout_2	(i)				<=	GMN_S_Din_2		(my_to_uint(Mst_MSM(i)));
-		GMN_M_Dout_3	(i)				<=	GMN_S_Din_3		(my_to_uint(Mst_MSM(i)));
-		GMN_M_Dout_4	(i)				<=	GMN_S_Din_4		(my_to_uint(Mst_MSM(i)));
-		GMN_M_Dout_5	(i)				<=	GMN_S_Din_5		(my_to_uint(Mst_MSM(i)));
-		GMN_M_Dout_6	(i)				<=	GMN_S_Din_6		(my_to_uint(Mst_MSM(i)));
-		GMN_M_Dout_7	(i)				<=	GMN_S_Din_7		(my_to_uint(Mst_MSM(i)));
-		GMN_M_Dout_rdy	(i)				<=	GMN_S_Din_rdy	(my_to_uint(Mst_MSM(i)));
+		-- Register the routed response bundle, keeping done/data/valid aligned.
+		PROCESS (clk_w, rst_w)
+		BEGIN
+			IF rst_w = '1' THEN
+				GMN_M_done(i)		<= '0';
+				GMN_M_wait_read(i) <= '1';
+				GMN_M_Dout_0(i)	<= (OTHERS => '0');
+				GMN_M_Dout_1(i)	<= (OTHERS => '0');
+				GMN_M_Dout_2(i)	<= (OTHERS => '0');
+				GMN_M_Dout_3(i)	<= (OTHERS => '0');
+				GMN_M_Dout_4(i)	<= (OTHERS => '0');
+				GMN_M_Dout_5(i)	<= (OTHERS => '0');
+				GMN_M_Dout_6(i)	<= (OTHERS => '0');
+				GMN_M_Dout_7(i)	<= (OTHERS => '0');
+				GMN_M_Dout_rdy(i) <= '0';
+			ELSIF rising_edge(clk_w) THEN
+				GMN_M_done(i)		<= GMN_S_done(my_to_uint(Mst_MSM(i)));
+				GMN_M_wait_read(i) <= GMN_S_wait(my_to_uint(Mst_MSM(i)));
+				GMN_M_Dout_0(i)	<= GMN_S_Din_0(my_to_uint(Mst_MSM(i)));
+				GMN_M_Dout_1(i)	<= GMN_S_Din_1(my_to_uint(Mst_MSM(i)));
+				GMN_M_Dout_2(i)	<= GMN_S_Din_2(my_to_uint(Mst_MSM(i)));
+				GMN_M_Dout_3(i)	<= GMN_S_Din_3(my_to_uint(Mst_MSM(i)));
+				GMN_M_Dout_4(i)	<= GMN_S_Din_4(my_to_uint(Mst_MSM(i)));
+				GMN_M_Dout_5(i)	<= GMN_S_Din_5(my_to_uint(Mst_MSM(i)));
+				GMN_M_Dout_6(i)	<= GMN_S_Din_6(my_to_uint(Mst_MSM(i)));
+				GMN_M_Dout_7(i)	<= GMN_S_Din_7(my_to_uint(Mst_MSM(i)));
+				GMN_M_Dout_rdy(i) <= GMN_S_Din_rdy(my_to_uint(Mst_MSM(i)));
+			END IF;
+		END PROCESS;
+		PROCESS (clk_w, rst_w)
+			VARIABLE sel_slv : INTEGER RANGE 0 TO 15;
+			VARIABLE pop_wq : BOOLEAN;
+			VARIABLE push_wq : BOOLEAN;
+		BEGIN
+			IF rst_w = '1' THEN
+				GMN_WQ_count(i) <= 0;
+				GMN_WQ_0(i) <= (OTHERS => '0'); GMN_WQ_1(i) <= (OTHERS => '0');
+				GMN_WQ_2(i) <= (OTHERS => '0'); GMN_WQ_3(i) <= (OTHERS => '0');
+				GMN_WQ_4(i) <= (OTHERS => '0'); GMN_WQ_5(i) <= (OTHERS => '0');
+				GMN_WQ_6(i) <= (OTHERS => '0'); GMN_WQ_7(i) <= (OTHERS => '0');
+				GMN_WQ_b0(i) <= (OTHERS => '0'); GMN_WQ_b1(i) <= (OTHERS => '0');
+				GMN_WQ_b2(i) <= (OTHERS => '0'); GMN_WQ_b3(i) <= (OTHERS => '0');
+				GMN_WQ_b4(i) <= (OTHERS => '0'); GMN_WQ_b5(i) <= (OTHERS => '0');
+				GMN_WQ_b6(i) <= (OTHERS => '0'); GMN_WQ_b7(i) <= (OTHERS => '0');
+			ELSIF rising_edge(clk_w) THEN
+				sel_slv := my_to_uint(Mst_MSM(i));
+				pop_wq := GMN_WQ_count(i) > 0 AND GMN_S_CS(sel_slv) = '1' AND GMN_S_wait(sel_slv) = '0';
+				push_wq := GMN_WQ_count(i) < 2 AND GMN_M_write(i) = '1' AND GMN_M_Din_rdy(i) = '1';
+				IF pop_wq AND push_wq THEN
+					IF GMN_WQ_count(i) = 1 THEN
+						GMN_WQ_0(i) <= GMN_M_Din_0(i); GMN_WQ_1(i) <= GMN_M_Din_1(i);
+						GMN_WQ_2(i) <= GMN_M_Din_2(i); GMN_WQ_3(i) <= GMN_M_Din_3(i);
+						GMN_WQ_4(i) <= GMN_M_Din_4(i); GMN_WQ_5(i) <= GMN_M_Din_5(i);
+						GMN_WQ_6(i) <= GMN_M_Din_6(i); GMN_WQ_7(i) <= GMN_M_Din_7(i);
+					END IF;
+				ELSIF pop_wq THEN
+					IF GMN_WQ_count(i) = 2 THEN
+						GMN_WQ_0(i) <= GMN_WQ_b0(i); GMN_WQ_1(i) <= GMN_WQ_b1(i);
+						GMN_WQ_2(i) <= GMN_WQ_b2(i); GMN_WQ_3(i) <= GMN_WQ_b3(i);
+						GMN_WQ_4(i) <= GMN_WQ_b4(i); GMN_WQ_5(i) <= GMN_WQ_b5(i);
+						GMN_WQ_6(i) <= GMN_WQ_b6(i); GMN_WQ_7(i) <= GMN_WQ_b7(i);
+						GMN_WQ_count(i) <= 1;
+					ELSE
+						GMN_WQ_count(i) <= 0;
+					END IF;
+				ELSIF push_wq THEN
+					IF GMN_WQ_count(i) = 0 THEN
+						GMN_WQ_0(i) <= GMN_M_Din_0(i); GMN_WQ_1(i) <= GMN_M_Din_1(i);
+						GMN_WQ_2(i) <= GMN_M_Din_2(i); GMN_WQ_3(i) <= GMN_M_Din_3(i);
+						GMN_WQ_4(i) <= GMN_M_Din_4(i); GMN_WQ_5(i) <= GMN_M_Din_5(i);
+						GMN_WQ_6(i) <= GMN_M_Din_6(i); GMN_WQ_7(i) <= GMN_M_Din_7(i);
+						GMN_WQ_count(i) <= 1;
+					ELSE
+						GMN_WQ_b0(i) <= GMN_M_Din_0(i); GMN_WQ_b1(i) <= GMN_M_Din_1(i);
+						GMN_WQ_b2(i) <= GMN_M_Din_2(i); GMN_WQ_b3(i) <= GMN_M_Din_3(i);
+						GMN_WQ_b4(i) <= GMN_M_Din_4(i); GMN_WQ_b5(i) <= GMN_M_Din_5(i);
+						GMN_WQ_b6(i) <= GMN_M_Din_6(i); GMN_WQ_b7(i) <= GMN_M_Din_7(i);
+						GMN_WQ_count(i) <= 2;
+					END IF;
+				END IF;
+			END IF;
+		END PROCESS;
+		GMN_WQ_full(i) <= '1' WHEN GMN_WQ_count(i) = 2 ELSE '0';
+		GMN_WQ_valid(i) <= '1' WHEN GMN_WQ_count(i) > 0 ELSE '0';
+		GMN_M_wait(i) <= '1' WHEN GMN_WQ_full(i) = '1' ELSE
+						'0' WHEN GMN_M_write(i) = '1' AND GMN_M_req(i) = '1' ELSE
+						GMN_M_wait_read(i) WHEN GMN_M_read(i) = '1' ELSE '1';
 	END GENERATE;
 	--------------------------------------------------------------------------------------
 	Slave_Side_Connectoion				:	FOR	i	IN	15	DOWNTO	0	GENERATE
@@ -156,15 +253,15 @@ begin
 		GMN_S_write		(i)				<=	GMN_M_write		(my_to_uint(Slv_SSM(i)));
 		GMN_S_Add		(i)				<=	GMN_M_Add		(my_to_uint(Slv_SSM(i)));
 		GMN_S_Cnt		(i)				<=	GMN_M_Cnt		(my_to_uint(Slv_SSM(i)));
-		GMN_S_Dout_0	(i)				<=	GMN_M_Din_0		(my_to_uint(Slv_SSM(i)));
-		GMN_S_Dout_1	(i)				<=	GMN_M_Din_1		(my_to_uint(Slv_SSM(i)));
-		GMN_S_Dout_2	(i)				<=	GMN_M_Din_2		(my_to_uint(Slv_SSM(i)));
-		GMN_S_Dout_3	(i)				<=	GMN_M_Din_3		(my_to_uint(Slv_SSM(i)));
-		GMN_S_Dout_4	(i)				<=	GMN_M_Din_4		(my_to_uint(Slv_SSM(i)));
-		GMN_S_Dout_5	(i)				<=	GMN_M_Din_5		(my_to_uint(Slv_SSM(i)));
-		GMN_S_Dout_6	(i)				<=	GMN_M_Din_6		(my_to_uint(Slv_SSM(i)));
-		GMN_S_Dout_7	(i)				<=	GMN_M_Din_7		(my_to_uint(Slv_SSM(i)));
-		GMN_S_Dout_rdy	(i)				<=	GMN_M_Din_rdy	(my_to_uint(Slv_SSM(i)));
+		GMN_S_Dout_0(i) <= GMN_WQ_0(my_to_uint(Slv_SSM(i))) WHEN GMN_WQ_valid(my_to_uint(Slv_SSM(i))) = '1' ELSE (OTHERS => '0');
+		GMN_S_Dout_1(i) <= GMN_WQ_1(my_to_uint(Slv_SSM(i))) WHEN GMN_WQ_valid(my_to_uint(Slv_SSM(i))) = '1' ELSE (OTHERS => '0');
+		GMN_S_Dout_2(i) <= GMN_WQ_2(my_to_uint(Slv_SSM(i))) WHEN GMN_WQ_valid(my_to_uint(Slv_SSM(i))) = '1' ELSE (OTHERS => '0');
+		GMN_S_Dout_3(i) <= GMN_WQ_3(my_to_uint(Slv_SSM(i))) WHEN GMN_WQ_valid(my_to_uint(Slv_SSM(i))) = '1' ELSE (OTHERS => '0');
+		GMN_S_Dout_4(i) <= GMN_WQ_4(my_to_uint(Slv_SSM(i))) WHEN GMN_WQ_valid(my_to_uint(Slv_SSM(i))) = '1' ELSE (OTHERS => '0');
+		GMN_S_Dout_5(i) <= GMN_WQ_5(my_to_uint(Slv_SSM(i))) WHEN GMN_WQ_valid(my_to_uint(Slv_SSM(i))) = '1' ELSE (OTHERS => '0');
+		GMN_S_Dout_6(i) <= GMN_WQ_6(my_to_uint(Slv_SSM(i))) WHEN GMN_WQ_valid(my_to_uint(Slv_SSM(i))) = '1' ELSE (OTHERS => '0');
+		GMN_S_Dout_7(i) <= GMN_WQ_7(my_to_uint(Slv_SSM(i))) WHEN GMN_WQ_valid(my_to_uint(Slv_SSM(i))) = '1' ELSE (OTHERS => '0');
+		GMN_S_Dout_rdy(i) <= GMN_WQ_valid(my_to_uint(Slv_SSM(i)));
 	END GENERATE;
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------

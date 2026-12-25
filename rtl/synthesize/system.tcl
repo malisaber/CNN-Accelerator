@@ -135,17 +135,18 @@ if {[info exists ::env(CNN_FAST_SYNTHESIS)] && $::env(CNN_FAST_SYNTHESIS)} {
 	set fast_synthesis 1
 }
 
+
+
 if {$fast_synthesis} {
 	set_fsm_retiming false
-	set_resource_sharing false
 	set_optimize_registers false
 } else {
 	set_fsm_retiming true
-	set_resource_sharing true
 	set_optimize_registers true
 }
 
 # Disable global optimization (to avoid flattening and cross-module logic movement)
+set_resource_sharing false
 set compile_enable_global_optimization false
 
 
@@ -155,20 +156,9 @@ set compile_enable_global_optimization false
 
 current_design $topname
 set auto_wire_load_selection "true"
-set report_dir [file join $run_dir report]
-set REPORT_CHECK [file join $report_dir Sys.check.report]
-set REPORT_SETUP [file join $report_dir Sys.setup.report]
-set REPORT_TIMING10 [file join $report_dir Sys.timing10.report]
-set REPORT_POWER_HIER [file join $report_dir Sys.power.hier.report]
-set REPORT_CONSTRAINT [file join $report_dir Sys.constraint.report]
-set REPORT_LINK [file join $report_dir Sys.link.report]
-set REPORT_ERROR [file join $report_dir Sys.errors.report]
-set REPORT_VIOLATORS [file join $report_dir Sys.violators.report]
+set REPORT_SETUP [file join $run_dir report Sys.setup.report]
 
 
-check_design > $REPORT_CHECK
-link > $REPORT_LINK
-error_info > $REPORT_ERROR
 
 
 redirect -file $REPORT_SETUP {
@@ -186,42 +176,45 @@ if {$fast_synthesis} {
 	compile_ultra
 }
 
-
-report_constraint -all_violators -verbose 										> $REPORT_VIOLATORS
-report_constraint -all_violators -max_transition -max_capacitance -max_fanout	> [file join $run_dir report Sys.Maxes.report]
-
 read_saif -input $saif_file -instance_name $saif_instance -auto_map_names -verbose
-report_saif > [file join $run_dir report Sys.saif.report]
 
 
 
 
 
+check_design																	>	[file join $run_dir report Sys.check.report]
+link																			>	[file join $run_dir report Sys.link.report]
+error_info																		>	[file join $run_dir report Sys.errors.report]
 
-write -hierarchy -output  [file join $run_dir syn Sys.ddc]
-write -hier -format verilog -out  [file join $run_dir syn Sys.v]
-write_sdc [file join $run_dir syn Sys.sdc]
+
+write -hierarchy -output  															[file join $run_dir syn Sys.ddc]
+write -hier -format verilog -out													[file join $run_dir syn Sys.v]
+write_sdc 																			[file join $run_dir syn Sys.sdc]
 
 
-report_resources								> [file join $run_dir report Sys.resources.report]
-report_reference								> [file join $run_dir report Sys.reference.report]
-report_units									> [file join $run_dir report Sys.units.report]
-report_clock									> [file join $run_dir report Sys.clock.report]
-report_timing -delay_type max -max_paths 10		> [file join $run_dir report Sys.timing.delay.report]
-report_timing -nworst 1     					> [file join $run_dir report Sys.timing.report]
-report_area										> [file join $run_dir report Sys.area.report]
-report_area -hierarchy							> [file join $run_dir report Sys.area.hierarchy.report]
-report_area -physical							> [file join $run_dir report Sys.area.physical.report]
-report_qor                  					> [file join $run_dir report Sys.qor.report]
-report_cell                 					> [file join $run_dir report Sys.cells.report]
-report_timing -path full -delay max -nworst 10 	> $REPORT_TIMING10
-report_power                					> [file join $run_dir report Sys.power.report]
-report_power -hierarchy 						> $REPORT_POWER_HIER
-report_power -hierarchy -levels 1				> [file join $run_dir report Sys.power.L4.report]
-report_power -hierarchy -levels 2				> [file join $run_dir report Sys.power.L4.report]
-report_power -hierarchy -levels 3				> [file join $run_dir report Sys.power.L4.report]
-report_power -hierarchy -levels 4				> [file join $run_dir report Sys.power.L4.report]
-report_constraint 								> $REPORT_CONSTRAINT
+report_saif																		>	[file join $run_dir report Sys.saif.report]
+report_constraint -all_violators -verbose 										>	[file join $run_dir report Sys.violators.report]
+report_constraint -all_violators -max_transition -max_capacitance -max_fanout	>	[file join $run_dir report Sys.Maxes.report]
+report_resources																>	[file join $run_dir report Sys.resources.report]
+report_reference																>	[file join $run_dir report Sys.reference.report]
+report_units																	>	[file join $run_dir report Sys.units.report]
+report_clock																	>	[file join $run_dir report Sys.clock.report]
+report_timing -path full -delay_type max -max_paths 128							>	[file join $run_dir report Sys.timing.delay.report]
+report_timing -nworst 1     													>	[file join $run_dir report Sys.timing.report]
+report_timing -path full -delay max -nworst 128									>	[file join $run_dir report Sys.timing128.report]
+report_timing -path full -delay max -nworst 1024								>	[file join $run_dir report Sys.timing1024.report]
+report_area																		>	[file join $run_dir report Sys.area.report]
+report_area -hierarchy															>	[file join $run_dir report Sys.area.hierarchy.report]
+report_area -physical															>	[file join $run_dir report Sys.area.physical.report]
+report_qor                  													>	[file join $run_dir report Sys.qor.report]
+report_cell                 													>	[file join $run_dir report Sys.cells.report]
+report_power                													>	[file join $run_dir report Sys.power.report]
+report_power -hierarchy 														>	[file join $run_dir report Sys.power.hier.report]
+report_power -hierarchy -levels 1												>	[file join $run_dir report Sys.power.L4.report]
+report_power -hierarchy -levels 2												>	[file join $run_dir report Sys.power.L4.report]
+report_power -hierarchy -levels 3												>	[file join $run_dir report Sys.power.L4.report]
+report_power -hierarchy -levels 4												>	[file join $run_dir report Sys.power.L4.report]
+report_constraint 																>	[file join $run_dir report Sys.constraint.report]
 
 
 

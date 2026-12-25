@@ -121,7 +121,8 @@ begin
 											stop_out							<=	'1';
 											watch_dog							:=	(OTHERS	=>	'1');
 											
-				WHEN	s_finding_slv	=>	FOR i IN SLAVE_CNT-2 DOWNTO 0 LOOP
+				WHEN	s_finding_slv	=>	destination					:= (OTHERS => '0');
+												FOR i IN SLAVE_CNT-2 DOWNTO 0 LOOP
 												IF	(unsigned(Adds(req_cntr))	>=	unsigned(Mins(i)))	AND
 													(unsigned(Adds(req_cntr))	<=	unsigned(Maxs(i)))	THEN
 													destination(i)				:=	'1';

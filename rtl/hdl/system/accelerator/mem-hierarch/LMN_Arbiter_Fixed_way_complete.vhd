@@ -129,7 +129,7 @@ begin
 			ELSIF clk = '1' AND clk'EVENT THEN
 				IF this_busy(i) = '1' THEN
 					busy(i)	<=	'1';
-				ELSIF (busy(i-1) = '0') AND (this_done(i) = '1') THEN
+				ELSIF (this_done(i) = '1') AND ((i = ways) OR (busy(i-1) = '0')) THEN
 					busy(i)	<=	'0';
 				END IF;
 			END IF;

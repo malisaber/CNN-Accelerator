@@ -83,6 +83,25 @@ architecture Behavioral of LMN_Master is
 	SIGNAL	load_cmd	:	std_logic;
 	SIGNAL	load_Data	:	std_logic;
 	SIGNAL	clar_CD		:	std_logic;
+	-- Two-beat elastic stage for native write data.
+	SIGNAL	write_q_count : INTEGER RANGE 0 TO 2;
+	SIGNAL	write_q_full : std_logic;
+	SIGNAL	write_q_b0	: std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
+	SIGNAL	write_q_b1	: std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
+	SIGNAL	write_q_b2	: std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
+	SIGNAL	write_q_b3	: std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
+	SIGNAL	write_q_b4	: std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
+	SIGNAL	write_q_b5	: std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
+	SIGNAL	write_q_b6	: std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
+	SIGNAL	write_q_b7	: std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
+	SIGNAL	write_q_0	:	std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
+	SIGNAL	write_q_1	:	std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
+	SIGNAL	write_q_2	:	std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
+	SIGNAL	write_q_3	:	std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
+	SIGNAL	write_q_4	:	std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
+	SIGNAL	write_q_5	:	std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
+	SIGNAL	write_q_6	:	std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
+	SIGNAL	write_q_7	:	std_logic_vector(P_MEMH_word_size-1 DOWNTO 0);
 	
 begin
 	--------------------------------------------------------------------------------------
@@ -99,10 +118,9 @@ begin
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
-	PROCESS (P_S, NAT_push, BUS_grant, BUS_done, BUS_wait)
+	PROCESS (P_S, NAT_push, BUS_grant, BUS_done)
 	BEGIN
 		NAT_ready		<=	'0';
-		NAT_wait		<=	'1';
 		N_S				<=	P_S;
 		BUS_req			<=	'0';
 		NAT_ack			<=	'0';
@@ -132,7 +150,6 @@ begin
 			WHEN	accept	=>	BUS_req		<=	'1';
 			WHEN	trans	=>	BUS_req		<=	'1';
 								load_Data	<=	'1';
-								NAT_wait	<=	BUS_wait;
 			WHEN	cmpTR0	=>	NULL;
 			WHEN	cmpTR1	=>	NULL;
 			WHEN	cmpTR2	=>	NULL;
@@ -173,6 +190,10 @@ begin
 	BUS_write		<=	REG_write;
 	BUS_Add			<=	REG_Add;
 	BUS_cnt			<=	REG_Cnt;
+	NAT_wait		<= '1' WHEN P_S /= trans ELSE
+						'1' WHEN REG_write = '1' AND write_q_full = '1' ELSE
+						'0' WHEN REG_write = '1' ELSE BUS_wait;
+	write_q_full <= '1' WHEN write_q_count = 2 ELSE '0';
 	
 	NAT_data_out_0	<=	BUS_MD_in_0		WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
 	NAT_data_out_1	<=	BUS_MD_in_1		WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
@@ -183,15 +204,70 @@ begin
 	NAT_data_out_6	<=	BUS_MD_in_6		WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
 	NAT_data_out_7	<=	BUS_MD_in_7		WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
 	NAT_data_rdy	<=	BUS_MD_in_rdy	WHEN	load_Data = '1'	ELSE	'0';
-	BUS_MD_out_0	<=	NAT_data_in_0	WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
-	BUS_MD_out_1	<=	NAT_data_in_1	WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
-	BUS_MD_out_2	<=	NAT_data_in_2	WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
-	BUS_MD_out_3	<=	NAT_data_in_3	WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
-	BUS_MD_out_4	<=	NAT_data_in_4	WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
-	BUS_MD_out_5	<=	NAT_data_in_5	WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
-	BUS_MD_out_6	<=	NAT_data_in_6	WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
-	BUS_MD_out_7	<=	NAT_data_in_7	WHEN	load_Data = '1'	ELSE	(OTHERS => '0');
-	BUS_MD_out_rdy	<=	NAT_data_wen	WHEN	load_Data = '1'	ELSE	'0';
+	PROCESS (clk, rst)
+		VARIABLE pop_q : BOOLEAN;
+		VARIABLE push_q : BOOLEAN;
+	BEGIN
+		IF rst = '1' THEN
+			write_q_count <= 0;
+			write_q_0 <= (OTHERS => '0'); write_q_1 <= (OTHERS => '0');
+			write_q_2 <= (OTHERS => '0'); write_q_3 <= (OTHERS => '0');
+			write_q_4 <= (OTHERS => '0'); write_q_5 <= (OTHERS => '0');
+			write_q_6 <= (OTHERS => '0'); write_q_7 <= (OTHERS => '0');
+			write_q_b0 <= (OTHERS => '0'); write_q_b1 <= (OTHERS => '0');
+			write_q_b2 <= (OTHERS => '0'); write_q_b3 <= (OTHERS => '0');
+			write_q_b4 <= (OTHERS => '0'); write_q_b5 <= (OTHERS => '0');
+			write_q_b6 <= (OTHERS => '0'); write_q_b7 <= (OTHERS => '0');
+		ELSIF rising_edge(clk) THEN
+			IF clar_CD = '1' THEN
+				write_q_count <= 0;
+			ELSE
+				pop_q := write_q_count > 0 AND load_Data = '1' AND BUS_wait = '0';
+				push_q := write_q_count < 2 AND load_Data = '1' AND REG_write = '1' AND NAT_data_wen = '1';
+				IF pop_q AND push_q THEN
+					IF write_q_count = 1 THEN
+						write_q_0 <= NAT_data_in_0; write_q_1 <= NAT_data_in_1;
+						write_q_2 <= NAT_data_in_2; write_q_3 <= NAT_data_in_3;
+						write_q_4 <= NAT_data_in_4; write_q_5 <= NAT_data_in_5;
+						write_q_6 <= NAT_data_in_6; write_q_7 <= NAT_data_in_7;
+					END IF;
+				ELSIF pop_q THEN
+					IF write_q_count = 2 THEN
+						write_q_0 <= write_q_b0; write_q_1 <= write_q_b1;
+						write_q_2 <= write_q_b2; write_q_3 <= write_q_b3;
+						write_q_4 <= write_q_b4; write_q_5 <= write_q_b5;
+						write_q_6 <= write_q_b6; write_q_7 <= write_q_b7;
+						write_q_count <= 1;
+					ELSE
+						write_q_count <= 0;
+					END IF;
+				ELSIF push_q THEN
+					IF write_q_count = 0 THEN
+						write_q_0 <= NAT_data_in_0; write_q_1 <= NAT_data_in_1;
+						write_q_2 <= NAT_data_in_2; write_q_3 <= NAT_data_in_3;
+						write_q_4 <= NAT_data_in_4; write_q_5 <= NAT_data_in_5;
+						write_q_6 <= NAT_data_in_6; write_q_7 <= NAT_data_in_7;
+						write_q_count <= 1;
+					ELSE
+						write_q_b0 <= NAT_data_in_0; write_q_b1 <= NAT_data_in_1;
+						write_q_b2 <= NAT_data_in_2; write_q_b3 <= NAT_data_in_3;
+						write_q_b4 <= NAT_data_in_4; write_q_b5 <= NAT_data_in_5;
+						write_q_b6 <= NAT_data_in_6; write_q_b7 <= NAT_data_in_7;
+						write_q_count <= 2;
+					END IF;
+				END IF;
+			END IF;
+		END IF;
+	END PROCESS;
+	BUS_MD_out_0 <= write_q_0 WHEN write_q_count > 0 AND load_Data = '1' ELSE (OTHERS => '0');
+	BUS_MD_out_1 <= write_q_1 WHEN write_q_count > 0 AND load_Data = '1' ELSE (OTHERS => '0');
+	BUS_MD_out_2 <= write_q_2 WHEN write_q_count > 0 AND load_Data = '1' ELSE (OTHERS => '0');
+	BUS_MD_out_3 <= write_q_3 WHEN write_q_count > 0 AND load_Data = '1' ELSE (OTHERS => '0');
+	BUS_MD_out_4 <= write_q_4 WHEN write_q_count > 0 AND load_Data = '1' ELSE (OTHERS => '0');
+	BUS_MD_out_5 <= write_q_5 WHEN write_q_count > 0 AND load_Data = '1' ELSE (OTHERS => '0');
+	BUS_MD_out_6 <= write_q_6 WHEN write_q_count > 0 AND load_Data = '1' ELSE (OTHERS => '0');
+	BUS_MD_out_7 <= write_q_7 WHEN write_q_count > 0 AND load_Data = '1' ELSE (OTHERS => '0');
+	BUS_MD_out_rdy <= '1' WHEN write_q_count > 0 AND load_Data = '1' ELSE '0';
 	
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------

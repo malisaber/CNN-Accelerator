@@ -639,33 +639,25 @@ begin
 	bank_gen_32768X16		:	IF	((width = 15)	AND	(size = 16))	GENERATE
 		add1				<=	my_to_uint(MEM_1_Add(14 DOWNTO 12));
 		add2				<=	my_to_uint(MEM_2_Add(14 DOWNTO 12));
-		PROCESS					(MEM_1_wen,	add1)
+		PROCESS (MEM_1_wen, add1)
+			VARIABLE bank_wen : std_logic_vector(7 DOWNTO 0);
 		BEGIN
-			CASE	add1	IS
-				WHEN	0		=>	Vwen1_b	<=	NOT	("00000001"	AND	(7 DOWNTO 0 => MEM_1_wen));
-				WHEN	1		=>	Vwen1_b	<=	NOT	("00000010"	AND	(7 DOWNTO 0 => MEM_1_wen));
-				WHEN	2		=>	Vwen1_b	<=	NOT	("00000100"	AND	(7 DOWNTO 0 => MEM_1_wen));
-				WHEN	3		=>	Vwen1_b	<=	NOT	("00001000"	AND	(7 DOWNTO 0 => MEM_1_wen));
-				WHEN	4		=>	Vwen1_b	<=	NOT	("00010000"	AND	(7 DOWNTO 0 => MEM_1_wen));
-				WHEN	5		=>	Vwen1_b	<=	NOT	("00100000"	AND	(7 DOWNTO 0 => MEM_1_wen));
-				WHEN	6		=>	Vwen1_b	<=	NOT	("01000000"	AND	(7 DOWNTO 0 => MEM_1_wen));
-				WHEN	7		=>	Vwen1_b	<=	NOT	("10000000"	AND	(7 DOWNTO 0 => MEM_1_wen));
-				WHEN	OTHERS	=>	Vwen1_b	<=	NOT	("00000000"	AND	(7 DOWNTO 0 => MEM_1_wen));
+			bank_wen := (OTHERS => '1');
+			CASE add1 IS
+				WHEN 0 TO 7 => bank_wen(add1) := NOT MEM_1_wen;
+				WHEN OTHERS => NULL;
 			END CASE;
+			Vwen1_b <= bank_wen;
 		END PROCESS;
-		PROCESS					(MEM_2_wen,	add2)
+		PROCESS (MEM_2_wen, add2)
+			VARIABLE bank_wen : std_logic_vector(7 DOWNTO 0);
 		BEGIN
-			CASE	add2	IS
-				WHEN	0		=>	Vwen2_b	<=	NOT	("00000001"	AND	(7 DOWNTO 0 => MEM_2_wen));
-				WHEN	1		=>	Vwen2_b	<=	NOT	("00000010"	AND	(7 DOWNTO 0 => MEM_2_wen));
-				WHEN	2		=>	Vwen2_b	<=	NOT	("00000100"	AND	(7 DOWNTO 0 => MEM_2_wen));
-				WHEN	3		=>	Vwen2_b	<=	NOT	("00001000"	AND	(7 DOWNTO 0 => MEM_2_wen));
-				WHEN	4		=>	Vwen2_b	<=	NOT	("00010000"	AND	(7 DOWNTO 0 => MEM_2_wen));
-				WHEN	5		=>	Vwen2_b	<=	NOT	("00100000"	AND	(7 DOWNTO 0 => MEM_2_wen));
-				WHEN	6		=>	Vwen2_b	<=	NOT	("01000000"	AND	(7 DOWNTO 0 => MEM_2_wen));
-				WHEN	7		=>	Vwen2_b	<=	NOT	("10000000"	AND	(7 DOWNTO 0 => MEM_2_wen));
-				WHEN	OTHERS	=>	Vwen2_b	<=	NOT	("00000000"	AND	(7 DOWNTO 0 => MEM_2_wen));
+			bank_wen := (OTHERS => '1');
+			CASE add2 IS
+				WHEN 0 TO 7 => bank_wen(add2) := NOT MEM_2_wen;
+				WHEN OTHERS => NULL;
 			END CASE;
+			Vwen2_b <= bank_wen;
 		END PROCESS;
 		Bank_Gen			:	FOR	i	IN	0	TO	7	GENERATE
 			sram_32768X16	:	sram_4096X16_freepdk45_2rw

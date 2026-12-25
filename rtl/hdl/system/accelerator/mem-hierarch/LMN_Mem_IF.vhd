@@ -63,8 +63,8 @@ architecture Behavioral of LMN_Mem_IF is
 	SIGNAL	P_S							:	FSM;
 	SIGNAL	N_S							:	FSM;
 	
-	SIGNAL	Addr						:	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0);
-	SIGNAL	cntr						:	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0);
+	SIGNAL	Addr						:	std_logic_vector(P_Phy_Add_size-1	DOWNTO 0) := (OTHERS => '0');
+	SIGNAL	cntr						:	std_logic_vector(P_Phy_Cnt_size-1	DOWNTO 0) := (OTHERS => '0');
 	SIGNAL	load						:	std_logic;
 	SIGNAL	cnt							:	std_logic;
 	SIGNAL	eq							:	std_logic;
@@ -102,7 +102,7 @@ begin
 		END CASE;			
 					
 		CASE P_S IS			
-			WHEN	idle				=>							BUS_done		<=	'1';
+			WHEN	idle				=>							IF BUS_CS = '0' THEN BUS_done <= '1'; END IF;
 			WHEN	LD					=>							load			<=	'1';
 			WHEN	mem					=>							SDout_rdy		<=	BUS_read;
 																	BUS_wait		<=	'0';

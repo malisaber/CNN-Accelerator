@@ -499,6 +499,7 @@ architecture Behavioral of LMN is
 	SIGNAL	MSB_grant					:	Unc_1D_array		(NOM-1	DOWNTO	0);
 	SIGNAL	MSB_done					:	Unc_1D_array		(NOM-1	DOWNTO	0);
 	SIGNAL	MSB_wait					:	Unc_1D_array		(NOM-1	DOWNTO	0);
+	SIGNAL	MSB_wait_read				:	Unc_1D_array		(NOM-1	DOWNTO	0);
 	SIGNAL	MSB_read					:	Unc_1D_array		(NOM-1	DOWNTO	0);
 	SIGNAL	MSB_write					:	Unc_1D_array		(NOM-1	DOWNTO	0);
 	SIGNAL	MSB_Add						:	Unc_1D_P_Addr_array	(NOM-1	DOWNTO	0);
@@ -521,6 +522,15 @@ architecture Behavioral of LMN is
 	SIGNAL	MSB_Dout_6					:	Unc_1D_P_MEMD_array	(NOM-1	DOWNTO	0);
 	SIGNAL	MSB_Dout_7					:	Unc_1D_P_MEMD_array	(NOM-1	DOWNTO	0);
 	SIGNAL	MSB_Dout_rdy				:	Unc_1D_array		(NOM-1	DOWNTO	0);
+	SIGNAL	MSB_WQ_full				:	Unc_1D_array		(NOM-1	DOWNTO	0);
+	SIGNAL	MSB_WQ_0					:	Unc_1D_P_MEMD_array (NOM-1 DOWNTO 0);
+	SIGNAL	MSB_WQ_1					:	Unc_1D_P_MEMD_array (NOM-1 DOWNTO 0);
+	SIGNAL	MSB_WQ_2					:	Unc_1D_P_MEMD_array (NOM-1 DOWNTO 0);
+	SIGNAL	MSB_WQ_3					:	Unc_1D_P_MEMD_array (NOM-1 DOWNTO 0);
+	SIGNAL	MSB_WQ_4					:	Unc_1D_P_MEMD_array (NOM-1 DOWNTO 0);
+	SIGNAL	MSB_WQ_5					:	Unc_1D_P_MEMD_array (NOM-1 DOWNTO 0);
+	SIGNAL	MSB_WQ_6					:	Unc_1D_P_MEMD_array (NOM-1 DOWNTO 0);
+	SIGNAL	MSB_WQ_7					:	Unc_1D_P_MEMD_array (NOM-1 DOWNTO 0);
 	--------------------------------------------------------------------------------------
 	SIGNAL	SSB_CS						:	Unc_1D_array		(NOS-1	DOWNTO	0);
 	SIGNAL	SSB_done					:	Unc_1D_array		(NOS-1	DOWNTO	0);
@@ -591,6 +601,17 @@ architecture Behavioral of LMN is
 	SIGNAL	SSB_SSM						:	Unc_1D_4bit_array	(NOS-1	DOWNTO 0);
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
+	TYPE LMN_WQ_Count_array IS ARRAY (NATURAL RANGE <>) OF INTEGER RANGE 0 TO 2;
+	SIGNAL MSB_WQ_count : LMN_WQ_Count_array(NOM-1 DOWNTO 0);
+	SIGNAL MSB_WQ_valid : Unc_1D_array(NOM-1 DOWNTO 0);
+	SIGNAL MSB_WQ_b0 : Unc_1D_P_MEMD_array(NOM-1 DOWNTO 0);
+	SIGNAL MSB_WQ_b1 : Unc_1D_P_MEMD_array(NOM-1 DOWNTO 0);
+	SIGNAL MSB_WQ_b2 : Unc_1D_P_MEMD_array(NOM-1 DOWNTO 0);
+	SIGNAL MSB_WQ_b3 : Unc_1D_P_MEMD_array(NOM-1 DOWNTO 0);
+	SIGNAL MSB_WQ_b4 : Unc_1D_P_MEMD_array(NOM-1 DOWNTO 0);
+	SIGNAL MSB_WQ_b5 : Unc_1D_P_MEMD_array(NOM-1 DOWNTO 0);
+	SIGNAL MSB_WQ_b6 : Unc_1D_P_MEMD_array(NOM-1 DOWNTO 0);
+	SIGNAL MSB_WQ_b7 : Unc_1D_P_MEMD_array(NOM-1 DOWNTO 0);
 begin
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
@@ -1191,43 +1212,123 @@ begin
 		END GENERATE;
 	END GENERATE;
 	--------------------------------------------------------------------------------------
-	PROCESS (	MSB_MSM,		SSB_SSM,		MSB_read,		MSB_write,			
-				SSB_Dout_0,		SSB_Dout_1,		SSB_Dout_2,		SSB_Dout_3,
-				SSB_Dout_4,		SSB_Dout_5,		SSB_Dout_6,		SSB_Dout_7,
-				MSB_Dout_0,		MSB_Dout_1,		MSB_Dout_2,		MSB_Dout_3,	
-				MSB_Dout_4,		MSB_Dout_5,		MSB_Dout_6,		MSB_Dout_7,	
-				MSB_Dout_rdy,	SSB_done,		SSB_wait,		SSB_Dout_rdy,
-				MSB_Add,		MSB_Cnt)
+	-- Registered response mux at the LMN hierarchy boundary.  Control and
+	-- payload are sampled together for each master.
+	PROCESS (clk, rst)
 	BEGIN
-		----------------------------------------------------------------------------------
-		FOR	i	IN NOM-1	DOWNTO	0	LOOP
-			MSB_done	(i)				<=	SSB_done	(my_to_uint(MSB_MSM(i)));
-			MSB_wait	(i)				<=	SSB_wait	(my_to_uint(MSB_MSM(i)));
-			MSB_Din_0	(i)				<=	SSB_Dout_0	(my_to_uint(MSB_MSM(i)));
-			MSB_Din_1	(i)				<=	SSB_Dout_1	(my_to_uint(MSB_MSM(i)));
-			MSB_Din_2	(i)				<=	SSB_Dout_2	(my_to_uint(MSB_MSM(i)));
-			MSB_Din_3	(i)				<=	SSB_Dout_3	(my_to_uint(MSB_MSM(i)));
-			MSB_Din_4	(i)				<=	SSB_Dout_4	(my_to_uint(MSB_MSM(i)));
-			MSB_Din_5	(i)				<=	SSB_Dout_5	(my_to_uint(MSB_MSM(i)));
-			MSB_Din_6	(i)				<=	SSB_Dout_6	(my_to_uint(MSB_MSM(i)));
-			MSB_Din_7	(i)				<=	SSB_Dout_7	(my_to_uint(MSB_MSM(i)));
-			MSB_Din_rdy	(i)				<=	SSB_Dout_rdy(my_to_uint(MSB_MSM(i)));
-		END LOOP;
-		----------------------------------------------------------------------------------
+		IF rst = '1' THEN
+			MSB_done		<= (OTHERS => '0');
+			MSB_wait_read <= (OTHERS => '1');
+			MSB_Din_0		<= (OTHERS => (OTHERS => '0'));
+			MSB_Din_1		<= (OTHERS => (OTHERS => '0'));
+			MSB_Din_2		<= (OTHERS => (OTHERS => '0'));
+			MSB_Din_3		<= (OTHERS => (OTHERS => '0'));
+			MSB_Din_4		<= (OTHERS => (OTHERS => '0'));
+			MSB_Din_5		<= (OTHERS => (OTHERS => '0'));
+			MSB_Din_6		<= (OTHERS => (OTHERS => '0'));
+			MSB_Din_7		<= (OTHERS => (OTHERS => '0'));
+			MSB_Din_rdy	<= (OTHERS => '0');
+		ELSIF rising_edge(clk) THEN
+			FOR i IN NOM-1 DOWNTO 0 LOOP
+				MSB_done	(i) <= SSB_done	(my_to_uint(MSB_MSM(i)));
+				MSB_wait_read(i) <= SSB_wait(my_to_uint(MSB_MSM(i)));
+				MSB_Din_0	(i) <= SSB_Dout_0	(my_to_uint(MSB_MSM(i)));
+				MSB_Din_1	(i) <= SSB_Dout_1	(my_to_uint(MSB_MSM(i)));
+				MSB_Din_2	(i) <= SSB_Dout_2	(my_to_uint(MSB_MSM(i)));
+				MSB_Din_3	(i) <= SSB_Dout_3	(my_to_uint(MSB_MSM(i)));
+				MSB_Din_4	(i) <= SSB_Dout_4	(my_to_uint(MSB_MSM(i)));
+				MSB_Din_5	(i) <= SSB_Dout_5	(my_to_uint(MSB_MSM(i)));
+				MSB_Din_6	(i) <= SSB_Dout_6	(my_to_uint(MSB_MSM(i)));
+				MSB_Din_7	(i) <= SSB_Dout_7	(my_to_uint(MSB_MSM(i)));
+				MSB_Din_rdy(i) <= SSB_Dout_rdy(my_to_uint(MSB_MSM(i)));
+			END LOOP;
+		END IF;
+	END PROCESS;
+	----------------------------------------------------------------------------------
+	-- Each master has a two-beat write queue.  Its full bit is local,
+	-- registered backpressure; payload stays fixed until its selected slave
+	-- accepts the beat.
+	LMN_Write_Queue_Gen : FOR i IN NOM-1 DOWNTO 0 GENERATE
+		PROCESS (clk, rst)
+			VARIABLE sel_slv : INTEGER RANGE 0 TO NOS-1;
+			VARIABLE pop_wq : BOOLEAN;
+			VARIABLE push_wq : BOOLEAN;
+		BEGIN
+			IF rst = '1' THEN
+				MSB_WQ_count(i) <= 0;
+				MSB_WQ_0(i) <= (OTHERS => '0'); MSB_WQ_1(i) <= (OTHERS => '0');
+				MSB_WQ_2(i) <= (OTHERS => '0'); MSB_WQ_3(i) <= (OTHERS => '0');
+				MSB_WQ_4(i) <= (OTHERS => '0'); MSB_WQ_5(i) <= (OTHERS => '0');
+				MSB_WQ_6(i) <= (OTHERS => '0'); MSB_WQ_7(i) <= (OTHERS => '0');
+				MSB_WQ_b0(i) <= (OTHERS => '0'); MSB_WQ_b1(i) <= (OTHERS => '0');
+				MSB_WQ_b2(i) <= (OTHERS => '0'); MSB_WQ_b3(i) <= (OTHERS => '0');
+				MSB_WQ_b4(i) <= (OTHERS => '0'); MSB_WQ_b5(i) <= (OTHERS => '0');
+				MSB_WQ_b6(i) <= (OTHERS => '0'); MSB_WQ_b7(i) <= (OTHERS => '0');
+			ELSIF rising_edge(clk) THEN
+				sel_slv := my_to_uint(MSB_MSM(i));
+				pop_wq := MSB_WQ_count(i) > 0 AND SSB_CS(sel_slv) = '1' AND SSB_wait(sel_slv) = '0';
+				push_wq := MSB_WQ_count(i) < 2 AND MSB_write(i) = '1' AND MSB_Dout_rdy(i) = '1';
+				IF pop_wq AND push_wq THEN
+					IF MSB_WQ_count(i) = 1 THEN
+						MSB_WQ_0(i) <= MSB_Dout_0(i); MSB_WQ_1(i) <= MSB_Dout_1(i);
+						MSB_WQ_2(i) <= MSB_Dout_2(i); MSB_WQ_3(i) <= MSB_Dout_3(i);
+						MSB_WQ_4(i) <= MSB_Dout_4(i); MSB_WQ_5(i) <= MSB_Dout_5(i);
+						MSB_WQ_6(i) <= MSB_Dout_6(i); MSB_WQ_7(i) <= MSB_Dout_7(i);
+					END IF;
+				ELSIF pop_wq THEN
+					IF MSB_WQ_count(i) = 2 THEN
+						MSB_WQ_0(i) <= MSB_WQ_b0(i); MSB_WQ_1(i) <= MSB_WQ_b1(i);
+						MSB_WQ_2(i) <= MSB_WQ_b2(i); MSB_WQ_3(i) <= MSB_WQ_b3(i);
+						MSB_WQ_4(i) <= MSB_WQ_b4(i); MSB_WQ_5(i) <= MSB_WQ_b5(i);
+						MSB_WQ_6(i) <= MSB_WQ_b6(i); MSB_WQ_7(i) <= MSB_WQ_b7(i);
+						MSB_WQ_count(i) <= 1;
+					ELSE
+						MSB_WQ_count(i) <= 0;
+					END IF;
+				ELSIF push_wq THEN
+					IF MSB_WQ_count(i) = 0 THEN
+						MSB_WQ_0(i) <= MSB_Dout_0(i); MSB_WQ_1(i) <= MSB_Dout_1(i);
+						MSB_WQ_2(i) <= MSB_Dout_2(i); MSB_WQ_3(i) <= MSB_Dout_3(i);
+						MSB_WQ_4(i) <= MSB_Dout_4(i); MSB_WQ_5(i) <= MSB_Dout_5(i);
+						MSB_WQ_6(i) <= MSB_Dout_6(i); MSB_WQ_7(i) <= MSB_Dout_7(i);
+						MSB_WQ_count(i) <= 1;
+					ELSE
+						MSB_WQ_b0(i) <= MSB_Dout_0(i); MSB_WQ_b1(i) <= MSB_Dout_1(i);
+						MSB_WQ_b2(i) <= MSB_Dout_2(i); MSB_WQ_b3(i) <= MSB_Dout_3(i);
+						MSB_WQ_b4(i) <= MSB_Dout_4(i); MSB_WQ_b5(i) <= MSB_Dout_5(i);
+						MSB_WQ_b6(i) <= MSB_Dout_6(i); MSB_WQ_b7(i) <= MSB_Dout_7(i);
+						MSB_WQ_count(i) <= 2;
+					END IF;
+				END IF;
+			END IF;
+		END PROCESS;
+		MSB_WQ_full(i) <= '1' WHEN MSB_WQ_count(i) = 2 ELSE '0';
+		MSB_WQ_valid(i) <= '1' WHEN MSB_WQ_count(i) > 0 ELSE '0';
+		MSB_wait(i) <= '1' WHEN MSB_WQ_full(i) = '1' ELSE
+						'0' WHEN MSB_write(i) = '1' AND MSB_req(i) = '1' ELSE
+						MSB_wait_read(i) WHEN MSB_read(i) = '1' ELSE '1';
+	END GENERATE;
+	-- Request-side mux remains combinational.
+	PROCESS (SSB_SSM, MSB_read, MSB_write, MSB_Add, MSB_Cnt,
+			 MSB_WQ_valid, MSB_WQ_0, MSB_WQ_1, MSB_WQ_2, MSB_WQ_3,
+			 MSB_WQ_4, MSB_WQ_5, MSB_WQ_6, MSB_WQ_7)
+	BEGIN
 		FOR	i	IN NOS-1	DOWNTO	0	LOOP
+			-- Only the buffered beat is visible to the slave.  This keeps its
+			-- payload stable while the slave's registered wait is asserted.
 			SSB_read	(i)				<=	MSB_read	(my_to_uint(SSB_SSM(i)));
 			SSB_write	(i)				<=	MSB_write	(my_to_uint(SSB_SSM(i)));
 			SSB_Add		(i)				<=	MSB_Add		(my_to_uint(SSB_SSM(i)));
 			SSB_Cnt		(i)				<=	MSB_Cnt		(my_to_uint(SSB_SSM(i)));
-			SSB_Din_0	(i)				<=	MSB_Dout_0	(my_to_uint(SSB_SSM(i)));
-			SSB_Din_1	(i)				<=	MSB_Dout_1	(my_to_uint(SSB_SSM(i)));
-			SSB_Din_2	(i)				<=	MSB_Dout_2	(my_to_uint(SSB_SSM(i)));
-			SSB_Din_3	(i)				<=	MSB_Dout_3	(my_to_uint(SSB_SSM(i)));
-			SSB_Din_4	(i)				<=	MSB_Dout_4	(my_to_uint(SSB_SSM(i)));
-			SSB_Din_5	(i)				<=	MSB_Dout_5	(my_to_uint(SSB_SSM(i)));
-			SSB_Din_6	(i)				<=	MSB_Dout_6	(my_to_uint(SSB_SSM(i)));
-			SSB_Din_7	(i)				<=	MSB_Dout_7	(my_to_uint(SSB_SSM(i)));
-			SSB_Din_rdy	(i)				<=	MSB_Dout_rdy(my_to_uint(SSB_SSM(i)));
+			SSB_Din_0	(i)				<=	MSB_WQ_0	(my_to_uint(SSB_SSM(i)));
+			SSB_Din_1	(i)				<=	MSB_WQ_1	(my_to_uint(SSB_SSM(i)));
+			SSB_Din_2	(i)				<=	MSB_WQ_2	(my_to_uint(SSB_SSM(i)));
+			SSB_Din_3	(i)				<=	MSB_WQ_3	(my_to_uint(SSB_SSM(i)));
+			SSB_Din_4	(i)				<=	MSB_WQ_4	(my_to_uint(SSB_SSM(i)));
+			SSB_Din_5	(i)				<=	MSB_WQ_5	(my_to_uint(SSB_SSM(i)));
+			SSB_Din_6	(i)				<=	MSB_WQ_6	(my_to_uint(SSB_SSM(i)));
+			SSB_Din_7	(i)				<=	MSB_WQ_7	(my_to_uint(SSB_SSM(i)));
+			SSB_Din_rdy	(i)				<=	MSB_WQ_valid(my_to_uint(SSB_SSM(i)));
 		END LOOP;
 		----------------------------------------------------------------------------------
 	END PROCESS;
