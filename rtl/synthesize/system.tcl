@@ -1,7 +1,7 @@
 gui_start 
 
 # Set number of cores
-set_host_options -max_cores 128
+set_host_options -max_cores 16
 
 remove_design -all
 set designer "Ali"
@@ -193,30 +193,32 @@ write_sdc 																			[file join $run_dir syn Sys.sdc]
 
 
 report_saif																		>	[file join $run_dir report Sys.saif.report]
-report_constraint -all_violators -verbose 										>	[file join $run_dir report Sys.violators.report]
-report_constraint -all_violators -max_transition -max_capacitance -max_fanout	>	[file join $run_dir report Sys.Maxes.report]
+check_timing -verbose															>	[file join $run_dir report Sys.check_timing.report]
 report_resources																>	[file join $run_dir report Sys.resources.report]
 report_reference																>	[file join $run_dir report Sys.reference.report]
 report_units																	>	[file join $run_dir report Sys.units.report]
 report_clock																	>	[file join $run_dir report Sys.clock.report]
 report_timing -path full -delay_type max -max_paths 128							>	[file join $run_dir report Sys.timing.delay.report]
+report_timing -path full -delay_type min -max_paths 128 						>	[file join $run_dir report Sys.timing.min.report]
 report_timing -nworst 1     													>	[file join $run_dir report Sys.timing.report]
 report_timing -path full -delay max -nworst 128									>	[file join $run_dir report Sys.timing128.report]
 report_timing -path full -delay max -nworst 1024								>	[file join $run_dir report Sys.timing1024.report]
 report_area																		>	[file join $run_dir report Sys.area.report]
-report_area -hierarchy															>	[file join $run_dir report Sys.area.hierarchy.report]
+report_area -hierarchy															>	[file join $run_dir report Sys.area.per_module.report]
 report_area -physical															>	[file join $run_dir report Sys.area.physical.report]
 report_qor                  													>	[file join $run_dir report Sys.qor.report]
 report_cell                 													>	[file join $run_dir report Sys.cells.report]
 report_power                													>	[file join $run_dir report Sys.power.report]
 report_power -hierarchy 														>	[file join $run_dir report Sys.power.hier.report]
-report_power -hierarchy -levels 1												>	[file join $run_dir report Sys.power.L4.report]
-report_power -hierarchy -levels 2												>	[file join $run_dir report Sys.power.L4.report]
-report_power -hierarchy -levels 3												>	[file join $run_dir report Sys.power.L4.report]
+report_power -hierarchy -levels 1												>	[file join $run_dir report Sys.power.L1.report]
+report_power -hierarchy -levels 2												>	[file join $run_dir report Sys.power.L2.report]
+report_power -hierarchy -levels 3												>	[file join $run_dir report Sys.power.L3.report]
 report_power -hierarchy -levels 4												>	[file join $run_dir report Sys.power.L4.report]
 report_constraint 																>	[file join $run_dir report Sys.constraint.report]
+report_constraint -all_violators -verbose 										>	[file join $run_dir report Sys.violators.report]
+report_constraint -all_violators -max_transition -max_capacitance -max_fanout	>	[file join $run_dir report Sys.Maxes.report]
 
 
 
 
-exit
+# exit

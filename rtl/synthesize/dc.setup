@@ -8,10 +8,14 @@ set search_path [concat [list /eda2/synopsys/syn-vL-2016.03-SP1/libraries/syn /e
 #-----------------------------------------------
 # Setup libraries
 #-----------------------------------------------
-set     target_library      "sc7_ch018ull_base_rvt_tt_typ_max_1p80v_25c.db"
-set     synthetic_library   "sc7_ch018ull_base_rvt.sdb"
+# Original target library:
+# set     target_library      "sc7_ch018ull_base_rvt_tt_typ_max_1p80v_25c.db"
+# Original synthetic and symbol libraries:
+# set     synthetic_library   "sc7_ch018ull_base_rvt.sdb"
+# set     symbol_library      "sc7_ch018ull_base_rvt.sdb"
+set     target_library      [file normalize [file join [file dirname [info script]] sram_lib DC_LIB Nandgate45.db]]
+set     synthetic_library   {}
 set     link_library        "* $target_library"
-set     symbol_library      "sc7_ch018ull_base_rvt.sdb"
 
 #-----------------------------------------------
 # Define Work Library Location
