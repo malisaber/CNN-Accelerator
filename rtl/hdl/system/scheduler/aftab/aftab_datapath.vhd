@@ -675,7 +675,7 @@ BEGIN
 		MAP(
 		Cin       => '0',
 		A         => outPC,
-		B => (31 DOWNTO 3 => '0') & "100",
+		B => (3 TO 31 => '0') & "100",
 		addResult => inc4PC,
 		carryOut  => OPEN);
 	mux10 :	writeData <= inc4PC WHEN selInc4PC = '1' ELSE

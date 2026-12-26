@@ -67,6 +67,24 @@ entity MPDR_Datapath is
 end MPDR_Datapath;
 
 architecture Behavioral of MPDR_Datapath is
+	-- Keep numeric_std comparisons away from unresolved SRAM data during
+	-- simulation startup. For binary operands, this is the usual unsigned
+	-- comparison; for metavalue operands, preserve the previous false result.
+	FUNCTION unsigned_gt_known(
+		a : std_logic_vector;
+		b : std_logic_vector) RETURN BOOLEAN IS
+	BEGIN
+		-- synopsys translate_off
+		FOR i IN a'RANGE LOOP
+			IF (a(i) /= '0' AND a(i) /= '1') OR
+				(b(i) /= '0' AND b(i) /= '1') THEN
+				RETURN FALSE;
+			END IF;
+		END LOOP;
+		-- synopsys translate_on
+		RETURN UNSIGNED(a) > UNSIGNED(b);
+	END FUNCTION;
+
 	------------------------------------------------------------------------
 	------------------------------------------------------------------------
 	--	Components 
@@ -453,14 +471,14 @@ begin
 			MPU_Main_Di_7		<=	MPU_Hand_Do_7;
 		ElSE
 
-			IF unsigned(MPU_Hand_Do_0) > unsigned(MPU_Main_Do_0) THEN	MPU_Main_Di_0	<=	MPU_Hand_Do_0;	ELSE	MPU_Main_Di_0	<=	MPU_Main_Do_0;	END IF;
-			IF unsigned(MPU_Hand_Do_1) > unsigned(MPU_Main_Do_1) THEN	MPU_Main_Di_1	<=	MPU_Hand_Do_1;	ELSE	MPU_Main_Di_1	<=	MPU_Main_Do_1;	END IF;
-			IF unsigned(MPU_Hand_Do_2) > unsigned(MPU_Main_Do_2) THEN	MPU_Main_Di_2	<=	MPU_Hand_Do_2;	ELSE	MPU_Main_Di_2	<=	MPU_Main_Do_2;	END IF;
-			IF unsigned(MPU_Hand_Do_3) > unsigned(MPU_Main_Do_3) THEN	MPU_Main_Di_3	<=	MPU_Hand_Do_3;	ELSE	MPU_Main_Di_3	<=	MPU_Main_Do_3;	END IF;
-			IF unsigned(MPU_Hand_Do_4) > unsigned(MPU_Main_Do_4) THEN	MPU_Main_Di_4	<=	MPU_Hand_Do_4;	ELSE	MPU_Main_Di_4	<=	MPU_Main_Do_4;	END IF;
-			IF unsigned(MPU_Hand_Do_5) > unsigned(MPU_Main_Do_5) THEN	MPU_Main_Di_5	<=	MPU_Hand_Do_5;	ELSE	MPU_Main_Di_5	<=	MPU_Main_Do_5;	END IF;
-			IF unsigned(MPU_Hand_Do_6) > unsigned(MPU_Main_Do_6) THEN	MPU_Main_Di_6	<=	MPU_Hand_Do_6;	ELSE	MPU_Main_Di_6	<=	MPU_Main_Do_6;	END IF;
-			IF unsigned(MPU_Hand_Do_7) > unsigned(MPU_Main_Do_7) THEN	MPU_Main_Di_7	<=	MPU_Hand_Do_7;	ELSE	MPU_Main_Di_7	<=	MPU_Main_Do_7;	END IF;
+			IF unsigned_gt_known(MPU_Hand_Do_0, MPU_Main_Do_0) THEN	MPU_Main_Di_0	<=	MPU_Hand_Do_0;	ELSE	MPU_Main_Di_0	<=	MPU_Main_Do_0;	END IF;
+			IF unsigned_gt_known(MPU_Hand_Do_1, MPU_Main_Do_1) THEN	MPU_Main_Di_1	<=	MPU_Hand_Do_1;	ELSE	MPU_Main_Di_1	<=	MPU_Main_Do_1;	END IF;
+			IF unsigned_gt_known(MPU_Hand_Do_2, MPU_Main_Do_2) THEN	MPU_Main_Di_2	<=	MPU_Hand_Do_2;	ELSE	MPU_Main_Di_2	<=	MPU_Main_Do_2;	END IF;
+			IF unsigned_gt_known(MPU_Hand_Do_3, MPU_Main_Do_3) THEN	MPU_Main_Di_3	<=	MPU_Hand_Do_3;	ELSE	MPU_Main_Di_3	<=	MPU_Main_Do_3;	END IF;
+			IF unsigned_gt_known(MPU_Hand_Do_4, MPU_Main_Do_4) THEN	MPU_Main_Di_4	<=	MPU_Hand_Do_4;	ELSE	MPU_Main_Di_4	<=	MPU_Main_Do_4;	END IF;
+			IF unsigned_gt_known(MPU_Hand_Do_5, MPU_Main_Do_5) THEN	MPU_Main_Di_5	<=	MPU_Hand_Do_5;	ELSE	MPU_Main_Di_5	<=	MPU_Main_Do_5;	END IF;
+			IF unsigned_gt_known(MPU_Hand_Do_6, MPU_Main_Do_6) THEN	MPU_Main_Di_6	<=	MPU_Hand_Do_6;	ELSE	MPU_Main_Di_6	<=	MPU_Main_Do_6;	END IF;
+			IF unsigned_gt_known(MPU_Hand_Do_7, MPU_Main_Do_7) THEN	MPU_Main_Di_7	<=	MPU_Hand_Do_7;	ELSE	MPU_Main_Di_7	<=	MPU_Main_Do_7;	END IF;
 
 		END IF;
 	END PROCESS;

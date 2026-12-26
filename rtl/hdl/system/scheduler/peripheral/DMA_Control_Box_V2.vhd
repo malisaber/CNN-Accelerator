@@ -124,7 +124,7 @@ begin
 			CASE	MAIN_PORT_Address(3	DOWNTO 2)	IS
 				WHEN	"00"			=>	MAIN_PORT_Data_OUT	<=	TR_Read;
 				WHEN	"01"			=>	MAIN_PORT_Data_OUT	<=	TR_Write;
-				WHEN	"10"			=>	MAIN_PORT_Data_OUT	<=	(31	DOWNTO	P_Phy_Cnt_size	=>	'0')	&	TR_Count;
+				WHEN	"10"			=>	MAIN_PORT_Data_OUT	<=	(P_Phy_Cnt_size	TO	31	=>	'0')	&	TR_Count;
 				WHEN	"11"			=>	MAIN_PORT_Data_OUT	<=	"000" & X"000000" & TR_Address;
 				WHEN	OTHERS			=>	MAIN_PORT_Data_OUT	<=	(OTHERS	=>	'0');
 			END CASE;
