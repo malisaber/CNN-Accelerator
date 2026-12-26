@@ -519,7 +519,7 @@ end
 // No MMU support
 //-----------------------------------------------------------------
 else
-begin
+begin : NO_MMU_SUPPORT
     assign fetch_out_rd_o         = fetch_in_rd_i;
     assign fetch_out_pc_o         = fetch_in_pc_i;
     assign fetch_out_flush_o      = fetch_in_flush_i;

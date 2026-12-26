@@ -65,6 +65,7 @@ entity GMN is
 end GMN;
 
 architecture Behavioral of GMN is
+	SIGNAL GMN_S_CS_i : Unc_1D_array(15 DOWNTO 0);
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	COMPONENT	LMN_Arbiter_Fixed_way_double_address
@@ -141,8 +142,9 @@ begin
 		Slave_max_add_1					=>	P_GMN_MMAP_Max_1,
 		Slave_min_add_2					=>	P_GMN_MMAP_Min_2,
 		Slave_max_add_2					=>	P_GMN_MMAP_Max_2,
-		Slave_CS						=>	GMN_S_CS,
+		Slave_CS						=>	GMN_S_CS_i,
 		Slave_SSM						=>	Arb_SSM);
+	GMN_S_CS <= GMN_S_CS_i;
 	--------------------------------------------------------------------------------------
 	--------------------------------------------------------------------------------------
 	Arb_Master_Side_Gen					:	FOR	i	IN	15	DOWNTO	0	GENERATE
@@ -205,7 +207,7 @@ begin
 				GMN_WQ_b6(i) <= (OTHERS => '0'); GMN_WQ_b7(i) <= (OTHERS => '0');
 			ELSIF rising_edge(clk_w) THEN
 				sel_slv := my_to_uint(Mst_MSM(i));
-				pop_wq := GMN_WQ_count(i) > 0 AND GMN_S_CS(sel_slv) = '1' AND GMN_S_wait(sel_slv) = '0';
+				pop_wq := GMN_WQ_count(i) > 0 AND GMN_S_CS_i(sel_slv) = '1' AND GMN_S_wait(sel_slv) = '0';
 				push_wq := GMN_WQ_count(i) < 2 AND GMN_M_write(i) = '1' AND GMN_M_Din_rdy(i) = '1';
 				IF pop_wq AND push_wq THEN
 					IF GMN_WQ_count(i) = 1 THEN
