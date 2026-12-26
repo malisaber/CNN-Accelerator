@@ -137,11 +137,19 @@ if {[info exists ::env(CNN_FAST_SYNTHESIS)] && $::env(CNN_FAST_SYNTHESIS)} {
 
 
 
-if {$fast_synthesis} {
-	set_fsm_retiming false
+if {$fast_synthesis} 
+{
+	set fsm_retiming false
+} else 
+{
+	set fsm_retiming true
+}
+
+if {$fast_synthesis} 
+{
 	set_optimize_registers false
-} else {
-	set_fsm_retiming true
+} else 
+{
 	set_optimize_registers true
 }
 
@@ -173,7 +181,7 @@ file mkdir [file join $run_dir work] [file join $run_dir syn] [file join $run_di
 if {$fast_synthesis} {
 	compile -map_effort medium -area_effort medium
 } else {
-	compile_ultra
+	compile_ultra -no_autoungroup
 }
 
 read_saif -input $saif_file -instance_name $saif_instance -auto_map_names -verbose
